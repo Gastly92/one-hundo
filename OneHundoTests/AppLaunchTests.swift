@@ -139,6 +139,58 @@ final class AppLaunchTests: XCTestCase {
     XCTAssertEqual(try count(welcome), 0)
   }
 
+  /// The hidden jump buttons only in UI
+  /// tests that ask for them.
+  func testJumps() {
+    XCTAssertFalse(
+      start(["-uiTesting"]).jumpable
+    )
+    XCTAssertTrue(
+      start([
+        "-uiTesting", "-screenJumps",
+      ]).jumpable
+    )
+    XCTAssertFalse(
+      start(["-screenJumps"]).jumpable
+    )
+  }
+
+  /// A jump's reset leaves what a launch on
+  /// that screen would: the sample data, or
+  /// nothing.
+  func testResetRefillsPerScreen() throws {
+    let store = try AppStore.open(
+      inMemory: true
+    )
+    let context = store.mainContext
+    let all = FetchDescriptor<Challenge>()
+    try AppLaunch.reset(
+      context, for: .challengeList
+    )
+    XCTAssertEqual(
+      try context.fetchCount(all), 4
+    )
+    // Again: still the sample, not twice.
+    try AppLaunch.reset(
+      context, for: .challengeList
+    )
+    XCTAssertEqual(
+      try context.fetchCount(all), 4
+    )
+    try AppLaunch.reset(
+      context, for: .welcome
+    )
+    XCTAssertEqual(
+      try context.fetchCount(all), 0
+    )
+    XCTAssertEqual(
+      try context.fetchCount(
+        FetchDescriptor<Attempt>()
+      ),
+      0
+    )
+  }
+
   func testStoreErrorScreenFails() {
     let error = start([
       "-uiTesting",

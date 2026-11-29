@@ -199,6 +199,25 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   in new UI tests.
   `testLongPressLogsToday` taps first on
   purpose, so this path runs every time.
+- A launch takes 10-15 s on CI: the iOS
+  simulator keeps the 3-core runners busy
+  the whole run (measured in
+  gastly92/novarena PR #33), so UI tests
+  launch as little as they can.
+  `LocalizationTests` checks every screen
+  in one launch: with `-screenJumps`,
+  `ScreenHost` shows hidden buttons
+  (`ScreenJumps`) that reset the sample
+  data for a screen (`AppLaunch.reset`,
+  as a launch on it would) and build it
+  afresh. Only the store error, which
+  needs a store that failed at launch,
+  gets its own. Don't end a UI test, or a
+  step of one, with `app.terminate()`:
+  the next launch closes the app anyway,
+  and an explicit terminate now and then
+  hung, then failed the run ("Failed to
+  terminate").
 - Snapshot tests (`SnapshotTests`) take a
   picture of every `ScreenID` in light,
   dark and large text (on a screen three

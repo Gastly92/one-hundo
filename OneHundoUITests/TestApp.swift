@@ -45,6 +45,32 @@ extension XCUIApplication {
     return start(arguments: show + arguments)
   }
 
+  /// The launch argument that gives the app
+  /// its hidden screen buttons
+  /// (`ScreenHost`).
+  static let jumps = ["-screenJumps"]
+
+  /// The hidden button that shows `screen`.
+  static func jumpID(
+    _ screen: ScreenID
+  ) -> String {
+    "show-\(screen.rawValue)"
+  }
+
+  /// Whether the app shows `screen`: its
+  /// hidden button (`jumps`) says so.
+  @MainActor
+  func shows(_ screen: ScreenID) -> Bool {
+    let match = NSPredicate(
+      format: "identifier == %@ AND "
+        + "value == 'shown'",
+      Self.jumpID(screen)
+    )
+    return buttons.matching(match)
+      .firstMatch
+      .appears(within: 5)
+  }
+
   /// A static text, by label or identifier.
   @MainActor
   func text(_ id: String) -> XCUIElement {
