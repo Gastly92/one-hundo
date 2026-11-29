@@ -17,6 +17,10 @@ struct AppLaunch {
   /// app (`-showScreen <id>`, UI tests
   /// only).
   let screen: ScreenID?
+  /// In UI tests, with `-screenJumps`:
+  /// hidden buttons show any screen without
+  /// relaunching (`ScreenHost`).
+  let jumpable: Bool
   /// Where reminders go. UI tests get none
   /// (no permission prompt).
   let notifier: any Notifier
@@ -76,6 +80,8 @@ struct AppLaunch {
     // in-memory store, so every run starts
     // clean.
     isUITesting = args.contains("-uiTesting")
+    jumpable = isUITesting
+      && args.contains("-screenJumps")
     let inMemory = isUITesting
     if isUITesting {
       notifier = SilentNotifier()
@@ -124,6 +130,28 @@ struct AppLaunch {
       into: context,
       variant: Self.sample(for: shown)
     )
+  }
+
+  /// Empties `context`, then fills it as a
+  /// launch on `screen` would, so a jump
+  /// (`ScreenHost`) shows the screen as a
+  /// fresh launch does. Deleting a challenge
+  /// deletes its attempts.
+  static func reset(
+    _ context: ModelContext,
+    for screen: ScreenID
+  ) throws {
+    let all = FetchDescriptor<Challenge>()
+    for challenge in try context.fetch(all) {
+      context.delete(challenge)
+    }
+    if seededScreens.contains(screen) {
+      SampleData.insert(
+        into: context,
+        variant: sample(for: screen)
+      )
+    }
+    try context.save()
   }
 
   /// The screen named after `-showScreen`,

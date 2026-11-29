@@ -35,7 +35,10 @@ struct OneHundoApp: App {
     case .success(let container):
       Group {
         if let screen = launch.screen {
-          ScreenHost(screen: screen)
+          ScreenHost(
+            screen: screen,
+            jumpable: launch.jumpable
+          )
         } else {
           RootView(
             notifier: launch.notifier,

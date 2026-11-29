@@ -8,7 +8,15 @@ import SwiftUI
 /// in `Views/Screens/` must appear here; CI
 /// (`check-screens.sh`) fails otherwise.
 struct ScreenHost: View {
-  let screen: ScreenID
+  @State private var screen: ScreenID
+  /// Counts jumps, so jumping to the screen
+  /// already shown builds it afresh too.
+  @State private var jumps = 0
+  /// For UI tests: hidden buttons, one a
+  /// screen, that show it afresh, with its
+  /// sample data, without relaunching the
+  /// app (a launch takes 10-15 s on CI).
+  let jumpable: Bool
 
   @Query(sort: \Challenge.createdDate)
   private var challenges: [Challenge]
@@ -71,8 +79,31 @@ struct ScreenHost: View {
     disk is full.
     """
 
-  @ViewBuilder
+  init(
+    screen: ScreenID,
+    jumpable: Bool = false
+  ) {
+    _screen = State(initialValue: screen)
+    self.jumpable = jumpable
+  }
+
   var body: some View {
+    // Built afresh on each jump, so no
+    // state carries over.
+    page
+      .id("\(screen.rawValue) \(jumps)")
+      .overlay(alignment: .topLeading) {
+        if jumpable {
+          ScreenJumps(
+            screen: $screen, jumps: $jumps
+          )
+        }
+      }
+  }
+
+  /// The screen's view.
+  @ViewBuilder
+  private var page: some View {
     switch screen {
     case .welcome:
       // The list with no challenges yet.

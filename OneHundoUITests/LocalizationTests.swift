@@ -38,30 +38,63 @@ final class LocalizationTests: XCTestCase {
   ]
 
   /// Every screen in the app (`ScreenID`),
-  /// each opened directly with sample data.
+  /// each with its sample data, in one
+  /// launch: the rest are shown with the
+  /// app's hidden jump buttons
+  /// (`App.jumps`), as a launch takes 10-15
+  /// s on CI's busy runners. The store
+  /// error needs a store that failed at
+  /// launch, so it gets its own.
   @MainActor
   func testEveryScreen() {
-    for screen in ScreenID.allCases {
-      let app = App.start(
-        screen: screen,
-        arguments: Self.pseudo
-      )
-      let text = app.staticTexts.firstMatch
-      guard text.appears(within: 10) else {
-        XCTFail("[\(screen)] showed no text")
+    let screens = ScreenID.allCases.filter {
+      $0 != .storeError
+    }
+    let app = App.start(
+      screen: screens[0],
+      arguments: Self.pseudo + App.jumps
+    )
+    for screen in screens {
+      if screen != screens[0] {
+        app.button(App.jumpID(screen)).tap()
+      }
+      guard app.shows(screen) else {
+        XCTFail("[\(screen)] didn't show")
         continue
       }
-      // The whole screen in one read. Asking
-      // for each element's label and frame
-      // took hundreds of round trips a
-      // screen, and one timed out when CI's
-      // runner stalled.
-      do {
-        check(try app.snapshot(), on: screen)
-      } catch {
-        XCTFail("[\(screen)] \(error)")
-      }
-      app.terminate()
+      checkShown(app, on: screen)
+    }
+    // No app.terminate(): the next launch
+    // closes this one. A separate terminate
+    // now and then hung on CI, then failed
+    // the run.
+    let failed = App.start(
+      screen: .storeError,
+      arguments: Self.pseudo
+    )
+    checkShown(failed, on: .storeError)
+  }
+
+  /// Checks the screen `app` shows.
+  @MainActor
+  private func checkShown(
+    _ app: XCUIApplication,
+    on screen: ScreenID
+  ) {
+    let text = app.staticTexts.firstMatch
+    guard text.appears(within: 10) else {
+      XCTFail("[\(screen)] showed no text")
+      return
+    }
+    // The whole screen in one read. Asking
+    // for each element's label and frame
+    // took hundreds of round trips a
+    // screen, and one timed out when CI's
+    // runner stalled.
+    do {
+      check(try app.snapshot(), on: screen)
+    } catch {
+      XCTFail("[\(screen)] \(error)")
     }
   }
 
