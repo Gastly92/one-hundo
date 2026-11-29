@@ -1,6 +1,7 @@
 # View lines no screen draws, checked by
 # .github/scripts/unpictured.sh. Each
-# ScreenID is opened on its own, so only
+# ScreenID is shown on its own (in one
+# launch, jumping between them), so only
 # what a screen shows runs; lines here are
 # expected not to. A file name, then its
 # lines (indented, as trimmed text), with
@@ -170,6 +171,13 @@ NumberEntry.swift
   text = String(newValue)
   value + delta, to: range
   value = NumberText.clamp(
+
+# Only while the app isn't in front:
+# the localization check reaches the tabs
+# by a jump, with the app already open
+# (the UI tests' launches run it).
+RootView.swift
+  return nil
 
 # UI tests open the store
 # error through the real failure
