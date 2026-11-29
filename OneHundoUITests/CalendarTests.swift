@@ -10,7 +10,7 @@ final class CalendarTests: XCTestCase {
   /// today).
   @MainActor
   func testDayListsItsChallenges() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     app.tabBars.buttons["Calendar"].tap()
     let today = Calendar.current.component(
       .day, from: Date()
@@ -52,7 +52,7 @@ final class CalendarTests: XCTestCase {
 
   @MainActor
   func testChangeMonth() {
-    let app = App.start()
+    let app = App.show(.tabsEmpty)
     app.tabBars.buttons["Calendar"].tap()
     let title = app.text("monthTitle")
     XCTAssertTrue(title.appears(within: 10))

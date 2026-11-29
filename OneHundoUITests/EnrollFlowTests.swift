@@ -7,7 +7,7 @@ final class EnrollFlowTests: XCTestCase {
 
   @MainActor
   func testStartPushUpsShowsCard() {
-    let app = App.start()
+    let app = App.show(.tabsEmpty)
 
     let first = app.button("welcomeStart")
     XCTAssertTrue(first.appears(within: 10))

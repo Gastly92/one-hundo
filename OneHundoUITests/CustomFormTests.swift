@@ -7,7 +7,7 @@ final class CustomFormTests: XCTestCase {
 
   @MainActor
   func testCreatePlankInSeconds() {
-    let app = App.start()
+    let app = App.show(.tabsEmpty)
     let first = app.button("welcomeStart")
     XCTAssertTrue(first.appears(within: 10))
     first.tap()

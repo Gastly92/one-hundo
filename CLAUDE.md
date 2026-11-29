@@ -203,17 +203,28 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   simulator keeps the 3-core runners busy
   the whole run (measured in
   gastly92/novarena PR #33), so UI tests
-  launch as little as they can.
+  launch as little as they can. With
+  `-screenJumps`, `ScreenHost` shows a
+  hidden toggle (`ScreenJumps`) opening a
+  button for each screen, which resets
+  the sample data for it
+  (`AppLaunch.reset`, as a launch on it
+  would) and builds it afresh. UI tests
+  open a screen with `App.show(screen)`:
+  the first launches, the rest jump
+  within that app, launching again only
+  if a jump fails (e.g. a sheet left
+  open). Tests of the whole app start
+  from `.tabs` (sample data) or
+  `.tabsEmpty`; one test of the empty
+  list keeps a real first launch, the
+  app's normal path.
   `LocalizationTests` checks every screen
-  in one launch: with `-screenJumps`,
-  `ScreenHost` shows hidden buttons
-  (`ScreenJumps`) that reset the sample
-  data for a screen (`AppLaunch.reset`,
-  as a launch on it would) and build it
-  afresh. Only the store error, which
-  needs a store that failed at launch,
-  gets its own. Don't end a UI test, or a
-  step of one, with `app.terminate()`:
+  in one launch the same way; only the
+  store error, which needs a store that
+  failed at launch, gets its own.
+  Don't end a UI test, or a step of
+  one, with `app.terminate()`:
   the next launch closes the app anyway,
   and an explicit terminate now and then
   hung, then failed the run ("Failed to
