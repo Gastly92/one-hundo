@@ -7,7 +7,7 @@ final class DetailScreenTests: XCTestCase {
 
   @MainActor
   func testLogThenReplaceSameDay() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
 
     // Push-ups started 3 days ago at 8,
     // logged 10 yesterday: "Try 11 today".
@@ -74,7 +74,7 @@ final class DetailScreenTests: XCTestCase {
 
   @MainActor
   func testHistoryRowEditsAttempt() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
 
     // Push-ups has attempts of 8 (start) and
     // 10 (yesterday).
@@ -100,7 +100,7 @@ final class DetailScreenTests: XCTestCase {
 
   @MainActor
   func testHistoryMenuEditsAndDeletes() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pushUps = app.card("pushups")
     XCTAssertTrue(
       pushUps.appears(within: 10)
@@ -128,7 +128,7 @@ final class DetailScreenTests: XCTestCase {
   /// form tips, closed until tapped.
   @MainActor
   func testChartAndTips() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pushUps = app.card("pushups")
     XCTAssertTrue(
       pushUps.appears(within: 10)
@@ -156,7 +156,7 @@ final class DetailScreenTests: XCTestCase {
   /// below it, and closes it again.
   @MainActor
   func testDayOpensCalendar() {
-    let app = App.start(screen: .logAttempt)
+    let app = App.show(.logAttempt)
     let day = app.button("logDate")
     XCTAssertTrue(day.appears(within: 10))
     let calendar = app.datePickers.firstMatch

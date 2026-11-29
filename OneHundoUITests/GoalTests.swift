@@ -11,7 +11,7 @@ final class GoalTests: XCTestCase {
 
   @MainActor
   func testReachGoalAndKeepGoing() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     // Push-ups: logged 10 yesterday, goal
     // 100.
     let pushUps = app.card("pushups")

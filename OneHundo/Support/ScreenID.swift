@@ -29,6 +29,9 @@ enum ScreenID: String, CaseIterable {
   case newGoalLow, addInProgress, dayMissed
   case detailToday, settingsNoReminder
   case tabs, customTimed, customIcon
+  // The tabs with no challenges yet, as on
+  // a first launch.
+  case tabsEmpty
   case editAttempt, logTimed, logResult
   case goalReached, newGoal, logCalendar
   case challengeSettings, customSettings

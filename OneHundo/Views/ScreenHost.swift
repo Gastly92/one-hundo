@@ -152,7 +152,7 @@ struct ScreenHost: View {
           scrollTo: IconSection.shapes
         )
       }
-    case .tabs:
+    case .tabs, .tabsEmpty:
       // The app as it opens, with its tab
       // bar.
       RootView(

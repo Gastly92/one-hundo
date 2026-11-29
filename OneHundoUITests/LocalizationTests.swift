@@ -55,10 +55,8 @@ final class LocalizationTests: XCTestCase {
       arguments: Self.pseudo + App.jumps
     )
     for screen in screens {
-      if screen != screens[0] {
-        app.button(App.jumpID(screen)).tap()
-      }
-      guard app.shows(screen) else {
+      if screen != screens[0],
+        !app.jump(to: screen) {
         XCTFail("[\(screen)] didn't show")
         continue
       }

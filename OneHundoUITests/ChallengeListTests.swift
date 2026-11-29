@@ -25,7 +25,7 @@ final class ChallengeListTests: XCTestCase {
 
   @MainActor
   func testSeededChallengesShowAsCards() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pushUps = app.card("pushups")
     XCTAssertTrue(
       pushUps.appears(within: 10)
@@ -67,7 +67,7 @@ final class ChallengeListTests: XCTestCase {
 
   @MainActor
   func testAddTileOpensAddChallenge() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let tile = app.button("addTile")
     XCTAssertTrue(tile.appears(within: 10))
     // The title bar stays plain: no buttons.
@@ -80,7 +80,7 @@ final class ChallengeListTests: XCTestCase {
 
   @MainActor
   func testLongPressDeletesChallenge() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pullUps = app.card("pullups")
     XCTAssertTrue(
       pullUps.appears(within: 10)
@@ -113,7 +113,7 @@ final class ChallengeListTests: XCTestCase {
 
   @MainActor
   func testLongPressLogsToday() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pushUps = app.card("pushups")
     XCTAssertTrue(
       pushUps.appears(within: 10)
@@ -138,7 +138,7 @@ final class ChallengeListTests: XCTestCase {
 
   @MainActor
   func testTabTitlesLineUp() {
-    let app = App.start()
+    let app = App.show(.tabsEmpty)
     let first = title("Challenges", app)
     XCTAssertTrue(first.appears(within: 10))
     let before = first.frame

@@ -7,7 +7,7 @@ final class SettingsTests: XCTestCase {
 
   @MainActor
   func testChangeGoal() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     // Push-ups: 10 of 100.
     let pushUps = app.card("pushups")
     XCTAssertTrue(
@@ -51,7 +51,7 @@ final class SettingsTests: XCTestCase {
 
   @MainActor
   func testDeleteChallenge() {
-    let app = App.start(seeded: true)
+    let app = App.show(.tabs)
     let pullUps = app.card("pullups")
     XCTAssertTrue(
       pullUps.appears(within: 10)
