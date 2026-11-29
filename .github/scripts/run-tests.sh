@@ -8,7 +8,7 @@
 #     builds the app and tests once;
 #   run-tests.sh test <shard>
 #     runs one shard of the tests on that
-#     build (main, localization).
+#     build (main, ui, localization).
 # The shards run in parallel, each on its own
 # runner with one simulator (the 3-core
 # runner can't run two: tried in #21, the
@@ -164,19 +164,37 @@ fi
 
 # Which tests each shard runs: the slow
 # localization check (every screen) on its
-# own, and main takes the rest.
-shard="${2:?shard: main or localization}"
+# own; ui takes the heaviest UI test
+# classes (editing history, the custom
+# form, settings), and main the unit and
+# snapshot tests with the other UI tests,
+# so the two take about as long.
+shard="${2:?shard: main, ui or localization}"
 ui=OneHundoUITests
 check="$ui/LocalizationTests"
+heavy=(
+  DetailScreenTests
+  CustomFormTests
+  SettingsTests
+)
 case "$shard" in
   localization) only=(
     "-only-testing:$check"
   ) ;;
-  main) only=(
-    -only-testing:OneHundoTests
-    "-only-testing:$ui"
-    "-skip-testing:$check"
-  ) ;;
+  ui)
+    only=()
+    for name in "${heavy[@]}"; do
+      only+=("-only-testing:$ui/$name")
+    done ;;
+  main)
+    only=(
+      -only-testing:OneHundoTests
+      "-only-testing:$ui"
+      "-skip-testing:$check"
+    )
+    for name in "${heavy[@]}"; do
+      only+=("-skip-testing:$ui/$name")
+    done ;;
   *)
     echo "::error::Unknown shard $shard"
     exit 1 ;;

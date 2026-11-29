@@ -241,7 +241,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [main, localization]
+        shard: [main, ui, localization]
     # Write access only to commit recorded
     # snapshot images to the PR branch.
     permissions:

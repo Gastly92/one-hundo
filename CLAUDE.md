@@ -25,15 +25,18 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   doesn't know it, and re-record the
   snapshots). It generates the project and
   builds the tests once, then runs them in
-  two shards on separate runners in
-  parallel (`run-tests.sh`; one simulator
-  each, as the runner is too small for two),
+  three shards on separate runners in
+  parallel (`run-tests.sh`: `main`, `ui`
+  for the heaviest UI test classes, and
+  `localization`; one simulator each, as
+  the runner is too small for two),
   and a `Coverage` job merges the shards'
   results. A Release device build runs in
   its own job alongside. The CI summary shows
   how long building and each shard took.
-  When adding a slow test class, check the
-  shards stay balanced.
+  When adding a slow UI test class, check
+  `main` and `ui` stay balanced (the
+  `heavy` list in `run-tests.sh`).
   Docs-only PRs (`*.md`, `docs/`, `site/`)
   skip the macOS jobs. The `CI Gate` job is
   the single pass/fail check for a PR; keep
