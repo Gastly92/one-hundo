@@ -268,11 +268,13 @@ if [ "$status" -ne 0 ]; then
 fi
 
 # Each test's result and errors, and any
-# long-press retried after a stall (see
-# `menuItem` in OneHundoUITests).
+# long-press or field tap retried after a
+# stall (see `menuItem` and `focus` in
+# OneHundoUITests).
 shown='Test Case .*(passed|failed)'
 shown+='|error:|\*\* TEST'
 shown+='|Long-press read as a tap'
+shown+='|Tap on a field lost'
 grep -E "($shown)" build/test.log || true
 
 echo "Tests ($shard):" \

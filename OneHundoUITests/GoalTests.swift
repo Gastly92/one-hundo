@@ -107,9 +107,10 @@ final class GoalTests: XCTestCase {
     // Right of the centered number, so the
     // cursor lands after it.
     let end = CGVector(dx: 0.95, dy: 0.5)
-    field
-      .coordinate(withNormalizedOffset: end)
-      .tap()
+    let spot = field.coordinate(
+      withNormalizedOffset: end
+    )
+    app.focus(field) { _ in spot.tap() }
     let delete = XCUIKeyboardKey.delete
       .rawValue
     field.typeText(
