@@ -27,24 +27,44 @@ xcrun simctl bootstatus "$udid" -b
 app=build/Build/Products
 app+=/Debug-iphonesimulator/OneHundo.app
 xcrun simctl install "$udid" "$app"
+# $1: file name, $2: display (1 outer,
+# 3 inner).
 shot() {
-  sleep 8
   xcrun simctl io "$udid" screenshot \
-    "probe/$1.png"
-  sips -g pixelWidth -g pixelHeight \
-    "probe/$1.png"
+    --display="$2" "probe/$1.png" || true
 }
-xcrun simctl launch "$udid" \
-  com.gastly92.onehundo -uiTesting \
-  -seedSampleData -showScreen tabs
-shot onehundo
-xcrun simctl terminate "$udid" \
-  com.gastly92.onehundo || true
-xcrun simctl launch "$udid" \
-  com.apple.Preferences
-shot settings
-xcrun simctl spawn "$udid" log show \
-  --last 2m --predicate \
-  'process == "OneHundo"' --style compact \
-  | grep -i -E 'scene|window|size' \
-  | tail -n 40 || true
+# $1: display to power on, $2: off.
+fold() {
+  xcrun simctl io "$udid" screenConfig \
+    --display="$1" power on || true
+  xcrun simctl io "$udid" screenConfig \
+    --display="$2" power off || true
+  sleep 5
+}
+open() {
+  xcrun simctl terminate "$udid" "$1" \
+    2>/dev/null || true
+  xcrun simctl launch "$udid" "$@"
+  sleep 10
+}
+one=(com.gastly92.onehundo -uiTesting
+  -seedSampleData -showScreen tabs)
+xcrun simctl io "$udid" enumerate \
+  | grep -i -E 'display|power|screen' \
+  | head -n 40 || true
+open "${one[@]}"
+shot onehundo-asis-outer 1
+shot onehundo-asis-inner 3
+# Open: inner on, outer off.
+fold 3 1
+open "${one[@]}"
+shot onehundo-open 3
+open com.apple.Preferences
+shot settings-open 3
+# Closed: outer on, inner off.
+fold 1 3
+open "${one[@]}"
+shot onehundo-closed 1
+for f in probe/*.png; do
+  sips -g pixelWidth -g pixelHeight "$f"
+done
