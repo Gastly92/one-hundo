@@ -212,6 +212,43 @@ extension XCUIApplication {
     return item
   }
 
+  /// Taps `field` (`by` says how) and
+  /// waits for the keyboard, which typing
+  /// needs.
+  ///
+  /// A tap during a CI stall (see
+  /// `menuItem`) can be lost: no keyboard,
+  /// and typing fails ("Neither element nor
+  /// any descendant has keyboard focus").
+  /// Only that sign, the keyboard missing,
+  /// gets another tap (up to
+  /// `stallRetries`). `missFirst` skips
+  /// the first tap, so a test can check
+  /// this path.
+  @MainActor
+  func focus(
+    _ field: XCUIElement,
+    missFirst: Bool = false,
+    by tap: Press = { $0.tap() }
+  ) {
+    let keys = keyboards.firstMatch
+    if !missFirst { tap(field) }
+    for _ in 0..<Self.stallRetries {
+      if keys.appears() {
+        return
+      }
+      print("""
+        Tap on a field lost (app \
+        stalled): tapping again.
+        """)
+      tap(field)
+    }
+    XCTAssertTrue(
+      keys.appears(),
+      "Every tap on the field was lost"
+    )
+  }
+
   /// Whether `item` is in the menu. The
   /// screen a tap opens can have a button
   /// with the same label (the challenge

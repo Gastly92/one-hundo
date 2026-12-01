@@ -32,7 +32,9 @@ final class CustomFormTests: XCTestCase {
     XCTAssertTrue(app.text("seconds").exists)
 
     let name = app.field("customName")
-    name.tap()
+    // The first tap misses on purpose, so
+    // the stall path runs every time.
+    app.focus(name, missFirst: true)
     // Return closes the keyboard: open, it
     // lifts Start to mid-screen, where the
     // swipes below would land on it.

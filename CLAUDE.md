@@ -202,6 +202,13 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   in new UI tests.
   `testLongPressLogsToday` taps first on
   purpose, so this path runs every time.
+  `app.focus(field)` does the same for a
+  tap lost in a stall: it taps again only
+  while the keyboard is missing, logging
+  "Tap on a field lost";
+  `testCreatePlankInSeconds` skips its
+  first tap so that path runs too. Tap
+  text fields with it before typing.
 - A launch takes 10-15 s on CI: the iOS
   simulator keeps the 3-core runners busy
   the whole run (measured in
