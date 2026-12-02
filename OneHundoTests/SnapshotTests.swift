@@ -9,7 +9,7 @@ import XCTest
 /// compared with the committed images in
 /// `__Snapshots__/`. A screen that looks
 /// different fails until its images are
-/// recorded again (see CLAUDE.md).
+/// recorded again (see AGENTS.md).
 ///
 /// Run again in each translation before a
 /// release (`run-tests.sh test screens`,
