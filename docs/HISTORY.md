@@ -6,8 +6,8 @@ kept as a record of how the app was built
 and why. It was built as a series of small
 PRs; each left the app working and passed
 CI, so any merged state could go to
-TestFlight. It's finished: work after 1.0
-is in `docs/ROADMAP.md`.
+TestFlight. It's finished: what the app
+does now is in `docs/PRODUCT.md`.
 
 ## Approach
 

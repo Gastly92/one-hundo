@@ -4,9 +4,10 @@ One Hundo: a SwiftUI iOS fitness-challenge
 tracker (e.g. 100 push-ups a day). The owner
 develops entirely from an iPhone via Claude
 Code; there is no Mac. What the app does:
-`docs/PRODUCT.md`. Features after 1.0:
-`docs/ROADMAP.md`. Keep both updated as
-features land. How 1.0 was built (a
+`docs/PRODUCT.md`; keep it updated as
+features land. A feature built over
+several PRs gets its own plan doc (like
+`docs/ICLOUD.md`). How 1.0 was built (a
 finished record): `docs/HISTORY.md`.
 iCloud sync (1.1): `docs/ICLOUD.md`.
 
@@ -241,9 +242,10 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   terminate").
 - Snapshot tests (`SnapshotTests`) take a
   picture of every `ScreenID` in light,
-  dark and large text (on a screen three
+  dark, large text (on a screen three
   phones tall, so long screens show in
-  full), on a fixed day
+  full) and on the iPhone Duo's inner
+  screen, on a fixed day
   (`\.now` environment value; views read
   "today" from it, not `Date()`). Images live
   in `OneHundoTests/__Snapshots__/`. CI
@@ -292,7 +294,8 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   (`project.yml` scheme, `App.start`).
 - `AppStoreTests` draws the App Store
   screenshots the same way (large and
-  medium iPhone sizes,
+  medium iPhone sizes and the iPhone
+  Duo's inner and outer screens, `Duo`;
   light, `Showcase` data, framed and
   captioned by `Poster`); the listing's
   text is in `docs/APPSTORE.md`, and

@@ -74,6 +74,24 @@ the built-in ones (no form tips).
   white text on it stays readable.
 - Each challenge keeps its own color.
 
+## iPhone Duo
+
+Apps built with Xcode 27.1 or later fill
+the iPhone Duo's inner screen (older
+builds show with black borders); One
+Hundo is from 1.1.3. Closed, iOS puts
+the status bar and tab bar in a column
+down the right side of the outer
+screen. The App Store screenshots
+include both Duo screens
+(`docs/APPSTORE.md`), and the snapshots
+draw every screen on the inner one. How
+iOS shows the portrait-only app on the
+inner screen hasn't been seen on a real
+Duo (the simulator's inner screen stayed
+dark on CI); check it when one is at
+hand.
+
 ## Screens
 
 The app has two tabs at the bottom:
@@ -359,8 +377,3 @@ learned building it: `docs/ICLOUD.md`.
   Connect), only from people who share
   analytics with developers in iOS
   Settings.
-
-## Later
-
-Planned features after 1.0 are in
-`docs/ROADMAP.md`.

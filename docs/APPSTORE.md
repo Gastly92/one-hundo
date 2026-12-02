@@ -9,8 +9,9 @@ does, and update it as features change.
 
 ## Screenshots
 
-Seven iPhone screenshots, in the two
-sizes App Store Connect takes (its
+Seven screenshots, in the two iPhone
+sizes and the two iPhone Duo sizes App
+Store Connect takes (its
 [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)):
 
 - Medium, 1206 × 2622 (`…-medium.png`):
@@ -19,6 +20,25 @@ sizes App Store Connect takes (its
 - Large, 1320 × 2868: "iPhone with
   Dynamic Island (large display)", e.g.
   17 Pro Max and Air.
+- Duo inner, 2007 × 2853 (`…-duo.png`):
+  "iPhone Duo", inner display (open).
+- Duo outer, 1398 × 2034
+  (`…-duo-outer.png`): "iPhone Duo",
+  outer display (closed).
+
+Duo screenshots are optional until April
+2027, then required for apps built with
+the iOS 27.1 SDK or later (ours, since
+1.1.3); with them, the product page shows
+a "made for iPhone Duo" badge. Their
+screens are drawn at the Duo's own sizes
+(669 × 951 and 466 × 678 points, `Duo`
+in `OneHundoTests`). The inner one's
+status bar has no Dynamic Island (where
+the Duo's sits isn't known); the outer
+one has no status bar, as iOS puts it
+down the right side there. The inner
+screen hasn't been seen on a real Duo.
 
 The medium ones are the large ones scaled
 down (the shapes differ by 0.07%). Each is a
@@ -160,8 +180,8 @@ Save the pictures first:
 2. Tap a picture, then the download
    button (or "Raw"), long-press the
    image and tap "Save to Photos". Do all
-   fourteen (seven of each size), in
-   order (1 to 7).
+   28 (seven of each size), in order
+   (1 to 7).
 3. Do the same for
    `docs/appstore/header.png`.
 
@@ -178,10 +198,12 @@ Submission"). Tap Save now and then.
    Dynamic Island (large display)" and
    upload the other seven (1320 × 2868).
    Leave the other sizes empty: Apple
-   scales ours for older iPhones. Leave
-   iPhone Duo empty too (needed only from
-   April 2027, for apps built with the
-   iOS 27.1 SDK). The header isn't in
+   scales ours for older iPhones.
+   Then open "iPhone Duo": upload the
+   seven `-duo` files to the inner
+   display and the seven `-duo-outer`
+   files to the outer display (required
+   from April 2027). The header isn't in
    Media Manager: if the version page
    shows "Header and Search Results",
    it goes on that Header tab (optional).

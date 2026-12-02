@@ -5,9 +5,7 @@ A daily tracker for fitness challenges like
 phone with Claude Code and GitHub Actions.
 [On the App Store](https://apps.apple.com/app/id6818800020).
 See [docs/PRODUCT.md](docs/PRODUCT.md) for
-what the app does and
-[docs/ROADMAP.md](docs/ROADMAP.md) for
-what's next.
+what the app does.
 
 Every PR and push to `main` runs
 `.github/workflows/ios-build.yml` on a macOS
