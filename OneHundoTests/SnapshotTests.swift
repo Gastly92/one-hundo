@@ -11,6 +11,12 @@ import XCTest
 /// different fails until its images are
 /// recorded again (see CLAUDE.md).
 ///
+/// Run again in each translation before a
+/// release (`run-tests.sh test screens`,
+/// docs/RELEASE.md), light and large text
+/// are drawn to look at, not compared or
+/// committed.
+///
 /// Pictures are drawn in the app's window:
 /// iOS 26's glass bars only show their real
 /// colors there (offscreen, small titles
@@ -85,6 +91,39 @@ final class SnapshotTests: XCTestCase {
     ("duo", traits(.light), duo),
   ]
 
+  /// The app's language in this run:
+  /// English, or a translation when
+  /// run-tests.sh draws the screens with
+  /// the app launched in it.
+  private static let language = Bundle.main
+    .preferredLocalizations.first ?? "en"
+
+  /// The looks drawn in another language,
+  /// to see its text fit; the others only
+  /// change colors and width.
+  private static let translated: Set = [
+    "light", "large",
+  ]
+
+  /// Where another language's pictures
+  /// are saved (run-tests.sh sets it).
+  private static let previews = ProcessInfo
+    .processInfo
+    .environment["SCREEN_PREVIEWS"]
+
+  /// An image's name: "tabs-light", or
+  /// "tabs-ko-light" in Korean.
+  private static func name(
+    _ screen: ScreenID,
+    _ look: String
+  ) -> String {
+    let lang = language == "en"
+      ? nil : language
+    return [screen.rawValue, lang, look]
+      .compactMap(\.self)
+      .joined(separator: "-")
+  }
+
   /// sRGB color: in the app's window images
   /// are otherwise wide color (Display P3),
   /// which compares unreliably once saved.
@@ -109,29 +148,77 @@ final class SnapshotTests: XCTestCase {
     guard try SnapshotOS.matches() else {
       return
     }
+    // Launched in a language the app
+    // lacks, it falls back to English.
+    let asked = Locale.preferredLanguages
+      .first ?? "en"
+    XCTAssert(
+      asked.hasPrefix(Self.language),
+      "The app has no \(asked) strings"
+    )
     for screen in ScreenID.allCases {
       let view = try page(screen)
       for (look, traits, layout)
-        in Self.looks {
-        // Nearly every pixel must match:
-        // 0.01% (~130 on a phone) may
-        // differ, as runners now and then
-        // draw up to ~36 pixels a shade off.
-        // 1% (0.99) let a changed date
-        // format pass.
-        assertSnapshot(
-          of: view,
-          as: .image(
-            drawHierarchyInKeyWindow: true,
-            precision: 0.9999,
-            perceptualPrecision: 0.98,
-            layout: layout,
-            traits: traits
-          ),
-          named: "\(screen.rawValue)-\(look)"
+        in Self.looks
+        where Self.language == "en"
+          || Self.translated.contains(look) {
+        draw(
+          view,
+          named: Self.name(screen, look),
+          layout: layout,
+          traits: traits
         )
       }
     }
+  }
+
+  /// Draws one look of a screen: compared
+  /// with its committed image in English,
+  /// or saved to `previews` in another
+  /// language.
+  private func draw<Page: View>(
+    _ view: Page,
+    named name: String,
+    layout: SwiftUISnapshotLayout,
+    traits: UITraitCollection
+  ) {
+    // Nearly every pixel must match: 0.01%
+    // (~130 on a phone) may differ, as
+    // runners now and then draw up to ~36
+    // pixels a shade off. 1% (0.99) let a
+    // changed date format pass.
+    let image = Snapshotting<Page, UIImage>
+      .image(
+        drawHierarchyInKeyWindow: true,
+        precision: 0.9999,
+        perceptualPrecision: 0.98,
+        layout: layout,
+        traits: traits
+      )
+    let test = "testEveryScreen"
+    guard Self.language != "en" else {
+      assertSnapshot(
+        of: view,
+        as: image,
+        named: name,
+        testName: test
+      )
+      return
+    }
+    guard let folder = Self.previews else {
+      XCTFail("No SCREEN_PREVIEWS folder")
+      return
+    }
+    // Always saved; its "recorded" note
+    // isn't a failure.
+    _ = verifySnapshot(
+      of: view,
+      as: image,
+      named: name,
+      record: .all,
+      snapshotDirectory: folder,
+      testName: test
+    )
   }
 
   /// The screen as `ScreenHost` shows it,

@@ -61,7 +61,8 @@ jobs:
       run: .github/scripts/check-lines.py
 
   # Every String Catalog key is still used
-  # by some Swift string.
+  # by some Swift string, and translated
+  # into every language the catalog has.
   strings:
     name: String catalog
     runs-on: ubuntu-latest
@@ -189,6 +190,14 @@ jobs:
     - name: Build
       id: build
       run: .github/scripts/run-tests.sh build
+
+    # Every string the compiler found to
+    # translate is in the String Catalog,
+    # and the app has each of its languages.
+    - name: Compiled strings
+      run: >-
+        .github/scripts/compiled-strings.py
+        build/test
 
     - uses: actions/cache/save@v6
       if: github.ref == 'refs/heads/main'

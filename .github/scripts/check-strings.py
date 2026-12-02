@@ -3,8 +3,13 @@
 (OneHundo/Localizable.xcstrings) has a key
 no Swift code uses any more, so leftover
 entries (and their translations) don't pile
-up. Without Xcode here nothing marks keys
-stale, so this checks by hand.
+up, or a key lacks a translation into any
+language the catalog has (e.g. Korean).
+Without Xcode here nothing marks keys stale
+or untranslated, so this checks by hand.
+(compiled-strings.py, after CI's build,
+checks every key the compiler found is in
+the catalog.)
 
 A key is used when some string literal in
 OneHundo/ reads the same once each
@@ -129,6 +134,79 @@ def key_text(key):
     return text.replace("%%", "%")
 
 
+def leaves(loc):
+    """Each text of one language's entry:
+    its string, or every plural form."""
+    if "stringUnit" in loc:
+        return [loc["stringUnit"]]
+    found = []
+    for forms in loc.get(
+        "variations", {}
+    ).values():
+        for form in forms.values():
+            found += leaves(form)
+    return found
+
+
+def specs(text):
+    """The kinds of a text's placeholders,
+    in any order: a translation may reorder
+    them (%2$@ before %1$lld)."""
+    found = SPEC.finditer(text)
+    return sorted(m.group(3) for m in found)
+
+
+def problems(key, lang, units):
+    """What's wrong with one language's
+    texts for `key`, if anything."""
+    if not units:
+        return [f"No {lang} translation:"
+                f" {key!r}"]
+    found = []
+    for unit in units:
+        value = unit.get("value", "")
+        if unit.get("state") \
+                != "translated":
+            found.append(
+                f"{lang} not marked"
+                f" translated: {key!r}")
+        elif specs(value) != specs(key):
+            found.append(
+                f"{lang} placeholders"
+                f" differ: {key!r} ->"
+                f" {value!r}")
+    return found
+
+
+def untranslated(keys, source):
+    """Problems with each key's
+    translations: missing, not marked
+    translated, or placeholders that don't
+    match the key's. Keys without words
+    (e.g. "%lld") need none."""
+    langs = sorted({
+        lang
+        for entry in keys.values()
+        for lang in entry.get(
+            "localizations", {}
+        )
+    } - {source})
+    found = []
+    for key, entry in keys.items():
+        words = SPEC.sub("", key)
+        if not any(map(str.isalpha, words)):
+            continue
+        locs = entry.get("localizations")
+        for lang in langs:
+            units = leaves(
+                (locs or {}).get(lang, {})
+            )
+            found += problems(
+                key, lang, units
+            )
+    return langs, found
+
+
 def read(path):
     with open(path, encoding="utf-8") as f:
         return f.read()
@@ -153,9 +231,20 @@ def main():
     if unused:
         print("Delete these keys, or fix the"
               " code that should use them.")
+    langs, missing = untranslated(
+        keys, catalog["sourceLanguage"]
+    )
+    for problem in missing:
+        print(problem)
+    if missing:
+        print("Translate these in"
+              f" {CATALOG}.")
+    if unused or missing:
         return 1
+    names = ", ".join(langs) or "nothing"
     print(f"All {len(keys)} catalog keys"
-          " are used.")
+          " are used and translated into"
+          f" {names}.")
     return 0
 
 

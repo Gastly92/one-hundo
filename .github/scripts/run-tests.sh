@@ -8,7 +8,10 @@
 #     builds the app and tests once;
 #   run-tests.sh test <shard>
 #     runs one shard of the tests on that
-#     build (main, ui, localization).
+#     build (main, ui, localization), or
+#     draws every screen in each
+#     translation (screens: before a
+#     release, docs/RELEASE.md).
 # The shards run in parallel, each on its own
 # runner with one simulator (the 3-core
 # runner can't run two: tried in #21, the
@@ -169,7 +172,7 @@ fi
 # form, settings), and main the unit and
 # snapshot tests with the other UI tests,
 # so the two take about as long.
-shard="${2:?shard: main, ui or localization}"
+shard="${2:?main, ui, localization, screens}"
 ui=OneHundoUITests
 check="$ui/LocalizationTests"
 heavy=(
@@ -195,6 +198,7 @@ case "$shard" in
     for name in "${heavy[@]}"; do
       only+=("-skip-testing:$ui/$name")
     done ;;
+  screens) only=() ;;
   *)
     echo "::error::Unknown shard $shard"
     exit 1 ;;
@@ -231,6 +235,115 @@ run() {
     -resultBundlePath build/test.xcresult \
     > build/test.log 2>&1 || status=$?
 }
+
+# Signs of a stalled runner (see the
+# retries below).
+stuck='failed to initialize for UI testing'
+gone='Unable to find a device matching'
+started="Test Case '-["
+
+# Each test's result and errors, and any
+# long-press or field tap retried after a
+# stall (see `menuItem` and `focus` in
+# OneHundoUITests).
+shown='Test Case .*(passed|failed)'
+shown+='|error:|\*\* TEST'
+shown+='|Long-press read as a tap'
+shown+='|Tap on a field lost'
+
+# Each failed test's log, folded.
+failures() {
+  awk '
+    /Test Case .* started/ { buf = "" }
+    { buf = buf "\n" $0 }
+    /Test Case .* failed/ {
+      print "::group::" $0
+      print buf
+      print "::endgroup::"
+    }' "$1"
+  tail -n 60 "$1"
+}
+
+status=0
+
+# The screens "shard" (a manual workflow
+# before a release: docs/RELEASE.md) draws
+# every screen in each language the String
+# Catalog has besides English, to look at:
+# the snapshot tests, with the app
+# launched in that language, save light
+# and large text images
+# ("<screen>-<lang>-...") to
+# build/screens/<lang>, which the workflow
+# uploads; they aren't compared or
+# committed. The test plan's language and
+# region are swapped in place: a renamed
+# copy found no simulator (Xcode reads the
+# plan's file name).
+draw() {
+  local result="build/$lang.xcresult"
+  rm -rf "$result"
+  drawn=0
+  xcodebuild test-without-building \
+    -xctestrun "$plan" \
+    -destination "id=$device" \
+    "-only-testing:$snaps" \
+    -resultBundlePath "$result" \
+    > "build/$lang.log" 2>&1 || drawn=$?
+}
+langs() {
+  python3 -c '
+import json
+c = json.load(open(
+  "OneHundo/Localizable.xcstrings"))
+langs = {l for e in c["strings"].values()
+  for l in e.get("localizations", {})}
+print(*sorted(langs - {c["sourceLanguage"]}))
+'
+}
+if [ "$shard" = screens ]; then
+  snaps=OneHundoTests/SnapshotTests
+  cp "$plan" build/english.xctestrun
+  for lang in $(langs); do
+    export TEST_RUNNER_SCREEN_PREVIEWS=\
+"$PWD/build/screens/$lang"
+    cp build/english.xctestrun "$plan"
+    sed -i '' -e "s/(en)/($lang)/" \
+      -e "s/en_US/$lang/" "$plan"
+    if ! grep -qF "($lang)" "$plan"; then
+      echo "::error::No language" \
+        "arguments to swap in $plan"
+      exit 1
+    fi
+    start=$SECONDS
+    draw
+    # As for the tests below: only if the
+    # simulator dropped out before any
+    # test ran.
+    log="build/$lang.log"
+    if [ "$drawn" -ne 0 ] \
+      && grep -qF "$gone" "$log" \
+      && ! grep -qF "$started" "$log"; then
+      echo "::warning::The simulator was" \
+        "gone; booting one and drawing" \
+        "the $lang screens once more."
+      echo "Simulator rebooted ($lang)" \
+        >> "$summary"
+      pick
+      xcrun simctl boot "$device" || true
+      draw
+    fi
+    grep -E "($shown)" "$log" || true
+    echo "Screens in $lang:" \
+      "$((SECONDS - start)) s" >> "$summary"
+    if [ "$drawn" -ne 0 ]; then
+      failures "$log"
+      status=$drawn
+    fi
+  done
+  cp build/english.xctestrun "$plan"
+  exit "$status"
+fi
 run
 
 # On CI's simulators the UI test runner
@@ -241,9 +354,6 @@ run
 # Only then, run the shard once more (on a
 # freshly picked, booted simulator if it
 # dropped out). Any other failure stands.
-stuck='failed to initialize for UI testing'
-gone='Unable to find a device matching'
-started="Test Case '-["
 log=build/test.log
 if [ "$status" -ne 0 ]; then
   if grep -qF "$stuck" "$log" \
@@ -267,28 +377,13 @@ if [ "$status" -ne 0 ]; then
   fi
 fi
 
-# Each test's result and errors, and any
-# long-press or field tap retried after a
-# stall (see `menuItem` and `focus` in
-# OneHundoUITests).
-shown='Test Case .*(passed|failed)'
-shown+='|error:|\*\* TEST'
-shown+='|Long-press read as a tap'
-shown+='|Tap on a field lost'
 grep -E "($shown)" build/test.log || true
 
 echo "Tests ($shard):" \
   "$((SECONDS - start)) s" >> "$summary"
 
 if [ "$status" -ne 0 ]; then
-  awk '
-    /Test Case .* started/ { buf = "" }
-    { buf = buf "\n" $0 }
-    /Test Case .* failed/ {
-      print "::group::" $0
-      print buf
-      print "::endgroup::"
-    }' build/test.log
-  tail -n 60 build/test.log
+  failures build/test.log
 fi
+
 exit "$status"

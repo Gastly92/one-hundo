@@ -74,6 +74,25 @@ the built-in ones (no form tips).
   white text on it stays readable.
 - Each challenge keeps its own color.
 
+## Languages
+
+English and, from 1.2.0, Korean (a best
+effort, to be checked by native
+speakers). iOS picks the app's language
+from the phone's preferred languages; an
+iPhone set to Korean shows the app in
+Korean with nothing to set up, and
+Settings > One Hundo > Language picks
+another one for this app alone. Dates
+and numbers follow the phone's region.
+Built-in challenges' names follow the
+language shown; a custom challenge keeps
+the name typed. The app's name stays
+"One Hundo", and the App Store listing
+is in English only. Before each
+release, the translated screens are
+looked over (`docs/RELEASE.md`).
+
 ## iPhone Duo
 
 Apps built with Xcode 27.1 or later fill
