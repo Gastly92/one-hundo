@@ -163,7 +163,7 @@ struct CalendarView: View {
       // A day's size, so a row of blanks
       // is as tall as a row of days.
       CalendarDay(
-        day: month.start,
+        number: 1,
         entries: [],
         isToday: false
       )
@@ -181,8 +181,11 @@ struct CalendarView: View {
     let entries = CalendarLog.entries(
       for: challenges, on: day, in: cal
     )
+    let number = cal.component(
+      .day, from: day
+    )
     let label = CalendarDay(
-      day: day,
+      number: number,
       entries: entries,
       isToday: cal.isDate(
         day, inSameDayAs: now
@@ -191,9 +194,6 @@ struct CalendarView: View {
     if entries.isEmpty {
       label
     } else {
-      let number = cal.component(
-        .day, from: day
-      )
       NavigationLink(value: day) { label }
         .buttonStyle(.plain)
         .testID("day.\(number)")

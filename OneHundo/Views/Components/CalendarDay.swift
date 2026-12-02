@@ -5,7 +5,10 @@ import SwiftUI
 /// that day (in its color, up to
 /// `CalendarLog.markers`).
 struct CalendarDay: View {
-  let day: Date
+  /// The day of the month. Just the
+  /// number: a date's day reads "26일" in
+  /// Korean, which crowded the grid.
+  let number: Int
   let entries: [DayEntry]
   let isToday: Bool
 
@@ -27,7 +30,7 @@ struct CalendarDay: View {
       // over two lines at large text. Every
       // day has the same weight, so they
       // shrink alike.
-      Text(day, format: .dateTime.day())
+      Text(number, format: .number)
         .lineLimit(1)
         .minimumScaleFactor(0.5)
         .foregroundStyle(
