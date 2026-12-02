@@ -154,9 +154,8 @@ struct Poster: View {
   /// grey rim like the phone's metal edge
   /// (so it shows around a dark screen).
   private var framed: some View {
-    let corners = phone.around(Self.bezel)
     let rim = UnevenRoundedRectangle(
-      cornerRadii: corners
+      cornerRadii: phone.around(Self.bezel)
     )
     return Image(uiImage: screen)
       .resizable()
@@ -189,13 +188,7 @@ struct Poster: View {
       .padding(Self.bezel)
       .background(.black, in: rim)
       .overlay {
-        // Circular, as the rim has always
-        // been drawn.
-        UnevenRoundedRectangle(
-          cornerRadii: corners,
-          style: .circular
-        )
-        .strokeBorder(
+        rim.strokeBorder(
           Color(white: 0.5),
           lineWidth: 4
         )
