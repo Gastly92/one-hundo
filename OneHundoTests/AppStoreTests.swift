@@ -211,10 +211,14 @@ final class AppStoreTests: XCTestCase {
     on device: Device
   ) throws {
     let name = page.shot.name + output.suffix
+    // Named for the test, not this helper
+    // (the library's default), as the
+    // files always were.
     assertSnapshot(
       of: page,
       as: Self.poster(output, on: device),
-      named: name
+      named: name,
+      testName: "testScreenshots"
     )
     try check(name, output.pixels)
   }
