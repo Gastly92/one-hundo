@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """After CI's build: fails when a string the
 compiler found to translate isn't in the
-String Catalog (OneHundo/Localizable.xcstrings),
-so it would show in English in every other
+String Catalog
+(OneHundo/Localizable.xcstrings), so it
+would show in English in every other
 language, or when the built app lacks a
 language the catalog has.
 
@@ -43,7 +44,8 @@ def compiled(root):
     """Every key the compiler emitted for
     the app target (not the tests)."""
     files = [
-        f for f in root.rglob("*.stringsdata")
+        f
+        for f in root.rglob("*.stringsdata")
         if TARGET in f.parts
     ]
     if not files:
@@ -52,11 +54,14 @@ def compiled(root):
     keys = {}
     for path in files:
         try:
-            data = json.loads(path.read_text())
+            text = path.read_text()
+            data = json.loads(text)
             tables = data["tables"]
         except (ValueError, KeyError) as err:
-            print(path.read_text()[:500])
-            sys.exit(f"Can't read {path}: {err}")
+            print(text[:500])
+            sys.exit(
+                f"Can't read {path}: {err}"
+            )
         for entry in tables.get(
             "Localizable", []
         ):
@@ -106,9 +111,9 @@ def main():
     if not apps:
         print(f"No built {APP} under {root}")
     if missing:
-        print("Add each missing key with its"
-              " translations, as the compiler"
-              " wrote it.")
+        print("Add each missing key with"
+              " its translations, as the"
+              " compiler wrote it.")
     if missing or absent or not apps:
         return 1
     print(f"All {len(keys)} compiled strings"
