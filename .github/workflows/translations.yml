@@ -13,6 +13,9 @@ name: Translated screens
 # it.
 on:
   workflow_dispatch:
+  # TEMPORARY: to test before it's on main.
+  push:
+    branches: [claude/stoic-mayer-eb6dyu]
 
 permissions:
   contents: read
