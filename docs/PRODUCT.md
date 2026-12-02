@@ -377,8 +377,3 @@ learned building it: `docs/ICLOUD.md`.
   Connect), only from people who share
   analytics with developers in iOS
   Settings.
-
-## Later
-
-Planned features after 1.0 are in
-`docs/ROADMAP.md`.

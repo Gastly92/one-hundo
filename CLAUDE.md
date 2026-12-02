@@ -4,9 +4,10 @@ One Hundo: a SwiftUI iOS fitness-challenge
 tracker (e.g. 100 push-ups a day). The owner
 develops entirely from an iPhone via Claude
 Code; there is no Mac. What the app does:
-`docs/PRODUCT.md`. Features after 1.0:
-`docs/ROADMAP.md`. Keep both updated as
-features land. How 1.0 was built (a
+`docs/PRODUCT.md`; keep it updated as
+features land. A feature built over
+several PRs gets its own plan doc (like
+`docs/ICLOUD.md`). How 1.0 was built (a
 finished record): `docs/HISTORY.md`.
 iCloud sync (1.1): `docs/ICLOUD.md`.
 
