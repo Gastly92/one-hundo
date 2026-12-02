@@ -296,64 +296,79 @@ if [ "$status" -ne 0 ]; then
   failures build/test.log
 fi
 
-# The localization shard draws every
-# screen in Korean too, for whoever
+# The localization shard also draws every
+# screen in each language the String
+# Catalog has besides English, for whoever
 # changes the strings to look at: the
-# snapshot tests with the app launched in
-# Korean save light and large text images
-# ("<screen>-ko-...") to build/screens-ko,
-# which CI uploads; they aren't compared or
-# committed. The test plan's language and
-# region are swapped in place: a renamed
-# copy found no simulator (Xcode reads the
-# plan's file name).
-korean() {
-  rm -rf build/korean.xcresult
-  ko=0
+# snapshot tests, with the app launched in
+# that language, save light and large text
+# images ("<screen>-<lang>-...") to
+# build/screens/<lang>, which CI uploads;
+# they aren't compared or committed. The
+# test plan's language and region are
+# swapped in place: a renamed copy found
+# no simulator (Xcode reads the plan's
+# file name).
+draw() {
+  local result="build/$lang.xcresult"
+  rm -rf "$result"
+  drawn=0
   xcodebuild test-without-building \
     -xctestrun "$plan" \
     -destination "id=$device" \
     "-only-testing:$snaps" \
-    -resultBundlePath build/korean.xcresult \
-    > build/korean.log 2>&1 || ko=$?
+    -resultBundlePath "$result" \
+    > "build/$lang.log" 2>&1 || drawn=$?
+}
+langs() {
+  python3 -c '
+import json
+c = json.load(open(
+  "OneHundo/Localizable.xcstrings"))
+langs = {l for e in c["strings"].values()
+  for l in e.get("localizations", {})}
+print(*sorted(langs - {c["sourceLanguage"]}))
+'
 }
 if [ "$shard" = localization ]; then
-  export TEST_RUNNER_SCREEN_PREVIEWS=\
-"$PWD/build/screens-ko"
-  cp "$plan" build/english.xctestrun
-  sed -i '' -e 's/(en)/(ko)/' \
-    -e 's/en_US/ko_KR/' "$plan"
-  if ! grep -qF '(ko)' "$plan" \
-    || ! grep -qF ko_KR "$plan"; then
-    echo "::error::No language arguments" \
-      "to swap in $plan"
-    exit 1
-  fi
-  start=$SECONDS
   snaps=OneHundoTests/SnapshotTests
-  korean
-  # As above: the simulator dropped out
-  # before any test ran.
-  if [ "$ko" -ne 0 ] \
-    && grep -qF "$gone" build/korean.log \
-    && ! grep -qF "$started" \
-      build/korean.log; then
-    echo "::warning::The simulator was" \
-      "gone; booting one and drawing the" \
-      "Korean screens once more."
-    echo "Simulator rebooted (Korean)" \
-      >> "$summary"
-    pick
-    xcrun simctl boot "$device" || true
-    korean
-  fi
+  cp "$plan" build/english.xctestrun
+  for lang in $(langs); do
+    export TEST_RUNNER_SCREEN_PREVIEWS=\
+"$PWD/build/screens/$lang"
+    cp build/english.xctestrun "$plan"
+    sed -i '' -e "s/(en)/($lang)/" \
+      -e "s/en_US/$lang/" "$plan"
+    if ! grep -qF "($lang)" "$plan"; then
+      echo "::error::No language" \
+        "arguments to swap in $plan"
+      exit 1
+    fi
+    start=$SECONDS
+    draw
+    # As above: the simulator dropped out
+    # before any test ran.
+    log="build/$lang.log"
+    if [ "$drawn" -ne 0 ] \
+      && grep -qF "$gone" "$log" \
+      && ! grep -qF "$started" "$log"; then
+      echo "::warning::The simulator was" \
+        "gone; booting one and drawing" \
+        "the $lang screens once more."
+      echo "Simulator rebooted ($lang)" \
+        >> "$summary"
+      pick
+      xcrun simctl boot "$device" || true
+      draw
+    fi
+    grep -E "($shown)" "$log" || true
+    echo "Screens in $lang:" \
+      "$((SECONDS - start)) s" >> "$summary"
+    if [ "$drawn" -ne 0 ]; then
+      failures "$log"
+      status=$drawn
+    fi
+  done
   cp build/english.xctestrun "$plan"
-  grep -E "($shown)" build/korean.log || true
-  echo "Korean screens:" \
-    "$((SECONDS - start)) s" >> "$summary"
-  if [ "$ko" -ne 0 ]; then
-    failures build/korean.log
-    status=$ko
-  fi
 fi
 exit "$status"

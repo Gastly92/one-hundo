@@ -122,23 +122,27 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
     aren't in the catalog (they'd show in
     English), and if the app lacks a
     language's folder. A new language
-    needs only its translations: both
-    checks pick it up from the catalog.
+    needs only its translations: these
+    checks and the screens below pick it
+    up from the catalog.
   - `LocalizationTests` runs every `ScreenID`
     in a pseudo-language that brackets
     translatable text, and fails on
     unbracketed text.
   - The localization shard also draws
-    every screen in Korean, light and
-    large text (`SnapshotTests` with the
-    app launched in Korean,
+    every screen in each language the
+    catalog has besides English, light
+    and large text (`SnapshotTests` with
+    the app launched in it,
     `run-tests.sh`), uploaded as the
-    `screens-ko` artifact; they're not
-    compared or committed. After changing
-    strings or a screen's layout,
-    download it and look at every image
-    for text that's cut off, overlaps or
-    wraps badly, and fix what's off.
+    `screens` artifact (a folder per
+    language); they're not compared or
+    committed. After changing strings or
+    a screen's layout, download it and
+    look at every image for text that's
+    cut off, overlaps or wraps badly, and
+    fix what's off. Each language adds
+    about 6 minutes to that shard.
 - SwiftLint runs in CI with `--strict`
   (warnings fail). Config: `.swiftlint.yml`.
   Every opt-in rule is on; the few turned

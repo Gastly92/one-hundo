@@ -11,7 +11,7 @@ import XCTest
 /// different fails until its images are
 /// recorded again (see CLAUDE.md).
 ///
-/// In a second run in Korean
+/// Run again in each translation
 /// (`run-tests.sh`), light and large text
 /// are drawn to look at, not compared or
 /// committed: CI uploads them.
@@ -91,9 +91,9 @@ final class SnapshotTests: XCTestCase {
   ]
 
   /// The app's language in this run:
-  /// English, or Korean when run-tests.sh
-  /// runs these tests again with the app
-  /// launched in Korean.
+  /// English, or a translation when
+  /// run-tests.sh runs these tests again
+  /// with the app launched in it.
   private static let language = Bundle.main
     .preferredLocalizations.first ?? "en"
 
