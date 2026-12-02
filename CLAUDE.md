@@ -128,14 +128,17 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
     in a pseudo-language that brackets
     translatable text, and fails on
     unbracketed text.
-  - The main shard draws the snapshots
-    again in Korean (light and large
-    text, `<screen>-ko-…`), launching
-    with a copy of the test plan in
-    Korean (`run-tests.sh`). Look at them
-    for text that's cut off or wraps
-    badly. Another language would get the
-    same run.
+  - The localization shard also draws
+    every screen in Korean, light and
+    large text (`SnapshotTests` with the
+    app launched in Korean,
+    `run-tests.sh`), uploaded as the
+    `screens-ko` artifact; they're not
+    compared or committed. After changing
+    strings or a screen's layout,
+    download it and look at every image
+    for text that's cut off, overlaps or
+    wraps badly, and fix what's off.
 - SwiftLint runs in CI with `--strict`
   (warnings fail). Config: `.swiftlint.yml`.
   Every opt-in rule is on; the few turned

@@ -5,13 +5,16 @@ import TestSupport
 import XCTest
 
 /// A picture of every screen (`ScreenID`) in
-/// light mode, dark mode and large text
-/// (and light and large text in Korean, in
-/// a second run: `run-tests.sh`),
+/// light mode, dark mode and large text,
 /// compared with the committed images in
 /// `__Snapshots__/`. A screen that looks
 /// different fails until its images are
 /// recorded again (see CLAUDE.md).
+///
+/// In a second run in Korean
+/// (`run-tests.sh`), light and large text
+/// are drawn to look at, not compared or
+/// committed: CI uploads them.
 ///
 /// Pictures are drawn in the app's window:
 /// iOS 26's glass bars only show their real
@@ -101,6 +104,12 @@ final class SnapshotTests: XCTestCase {
     "light", "large",
   ]
 
+  /// Where another language's pictures
+  /// are saved (run-tests.sh sets it).
+  private static let previews = ProcessInfo
+    .processInfo
+    .environment["SCREEN_PREVIEWS"]
+
   /// An image's name: "tabs-light", or
   /// "tabs-ko-light" in Korean.
   private static func name(
@@ -152,25 +161,63 @@ final class SnapshotTests: XCTestCase {
         in Self.looks
         where Self.language == "en"
           || Self.translated.contains(look) {
-        // Nearly every pixel must match:
-        // 0.01% (~130 on a phone) may
-        // differ, as runners now and then
-        // draw up to ~36 pixels a shade off.
-        // 1% (0.99) let a changed date
-        // format pass.
-        assertSnapshot(
-          of: view,
-          as: .image(
-            drawHierarchyInKeyWindow: true,
-            precision: 0.9999,
-            perceptualPrecision: 0.98,
-            layout: layout,
-            traits: traits
-          ),
-          named: Self.name(screen, look)
+        draw(
+          view,
+          named: Self.name(screen, look),
+          layout: layout,
+          traits: traits
         )
       }
     }
+  }
+
+  /// Draws one look of a screen: compared
+  /// with its committed image in English,
+  /// or saved to `previews` in another
+  /// language.
+  private func draw<Page: View>(
+    _ view: Page,
+    named name: String,
+    layout: SwiftUISnapshotLayout,
+    traits: UITraitCollection
+  ) {
+    // Nearly every pixel must match: 0.01%
+    // (~130 on a phone) may differ, as
+    // runners now and then draw up to ~36
+    // pixels a shade off. 1% (0.99) let a
+    // changed date format pass.
+    let image = Snapshotting<Page, UIImage>
+      .image(
+        drawHierarchyInKeyWindow: true,
+        precision: 0.9999,
+        perceptualPrecision: 0.98,
+        layout: layout,
+        traits: traits
+      )
+    let test = "testEveryScreen"
+    guard Self.language != "en" else {
+      assertSnapshot(
+        of: view,
+        as: image,
+        named: name,
+        testName: test
+      )
+      return
+    }
+    guard let folder = Self.previews else {
+      XCTFail("No SCREEN_PREVIEWS folder")
+      return
+    }
+    // Always saved; its "recorded" note
+    // isn't a failure.
+    _ = verifySnapshot(
+      of: view,
+      as: image,
+      named: name,
+      record: .all,
+      snapshotDirectory: folder,
+      testName: test
+    )
   }
 
   /// The screen as `ScreenHost` shows it,

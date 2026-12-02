@@ -296,15 +296,17 @@ if [ "$status" -ne 0 ]; then
   failures build/test.log
 fi
 
-# The main shard draws the snapshots once
-# more in Korean, to see each screen's
-# text fit in another language: the same
-# tests (SnapshotTests names the images
-# "<screen>-ko-..."), with the app
-# launched in Korean. The test plan's
-# language and region are swapped in
-# place: a renamed copy found no simulator
-# (Xcode reads the plan's file name).
+# The localization shard draws every
+# screen in Korean too, for whoever
+# changes the strings to look at: the
+# snapshot tests with the app launched in
+# Korean save light and large text images
+# ("<screen>-ko-...") to build/screens-ko,
+# which CI uploads; they aren't compared or
+# committed. The test plan's language and
+# region are swapped in place: a renamed
+# copy found no simulator (Xcode reads the
+# plan's file name).
 korean() {
   rm -rf build/korean.xcresult
   ko=0
@@ -315,7 +317,9 @@ korean() {
     -resultBundlePath build/korean.xcresult \
     > build/korean.log 2>&1 || ko=$?
 }
-if [ "$shard" = main ]; then
+if [ "$shard" = localization ]; then
+  export TEST_RUNNER_SCREEN_PREVIEWS=\
+"$PWD/build/screens-ko"
   cp "$plan" build/english.xctestrun
   sed -i '' -e 's/(en)/(ko)/' \
     -e 's/en_US/ko_KR/' "$plan"
@@ -336,7 +340,7 @@ if [ "$shard" = main ]; then
       build/korean.log; then
     echo "::warning::The simulator was" \
       "gone; booting one and drawing the" \
-      "Korean snapshots once more."
+      "Korean screens once more."
     echo "Simulator rebooted (Korean)" \
       >> "$summary"
     pick
@@ -345,7 +349,7 @@ if [ "$shard" = main ]; then
   fi
   cp build/english.xctestrun "$plan"
   grep -E "($shown)" build/korean.log || true
-  echo "Korean snapshots:" \
+  echo "Korean screens:" \
     "$((SECONDS - start)) s" >> "$summary"
   if [ "$ko" -ne 0 ]; then
     failures build/korean.log
