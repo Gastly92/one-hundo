@@ -301,36 +301,55 @@ fi
 # text fit in another language: the same
 # tests (SnapshotTests names the images
 # "<screen>-ko-..."), with the app
-# launched in Korean. A copy of the test
-# plan with the scheme's language and
-# region swapped, next to it (its paths
-# are relative to its folder).
+# launched in Korean. The test plan's
+# language and region are swapped in
+# place: a renamed copy found no simulator
+# (Xcode reads the plan's file name).
+korean() {
+  rm -rf build/korean.xcresult
+  ko=0
+  xcodebuild test-without-building \
+    -xctestrun "$plan" \
+    -destination "id=$device" \
+    "-only-testing:$snaps" \
+    -resultBundlePath build/korean.xcresult \
+    > build/korean.log 2>&1 || ko=$?
+}
 if [ "$shard" = main ]; then
-  ko="${plan%.xctestrun}-ko.xctestrun"
-  sed -e 's/(en)/(ko)/' \
-    -e 's/en_US/ko_KR/' "$plan" > "$ko"
-  if ! grep -qF '(ko)' "$ko" \
-    || ! grep -qF ko_KR "$ko"; then
+  cp "$plan" build/english.xctestrun
+  sed -i '' -e 's/(en)/(ko)/' \
+    -e 's/en_US/ko_KR/' "$plan"
+  if ! grep -qF '(ko)' "$plan" \
+    || ! grep -qF ko_KR "$plan"; then
     echo "::error::No language arguments" \
       "to swap in $plan"
     exit 1
   fi
   start=$SECONDS
-  rm -rf build/korean.xcresult
-  korean=0
   snaps=OneHundoTests/SnapshotTests
-  xcodebuild test-without-building \
-    -xctestrun "$ko" \
-    -destination "id=$device" \
-    "-only-testing:$snaps" \
-    -resultBundlePath build/korean.xcresult \
-    > build/korean.log 2>&1 || korean=$?
+  korean
+  # As above: the simulator dropped out
+  # before any test ran.
+  if [ "$ko" -ne 0 ] \
+    && grep -qF "$gone" build/korean.log \
+    && ! grep -qF "$started" \
+      build/korean.log; then
+    echo "::warning::The simulator was" \
+      "gone; booting one and drawing the" \
+      "Korean snapshots once more."
+    echo "Simulator rebooted (Korean)" \
+      >> "$summary"
+    pick
+    xcrun simctl boot "$device" || true
+    korean
+  fi
+  cp build/english.xctestrun "$plan"
   grep -E "($shown)" build/korean.log || true
   echo "Korean snapshots:" \
     "$((SECONDS - start)) s" >> "$summary"
-  if [ "$korean" -ne 0 ]; then
+  if [ "$ko" -ne 0 ]; then
     failures build/korean.log
-    status=$korean
+    status=$ko
   fi
 fi
 exit "$status"
