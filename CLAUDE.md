@@ -82,8 +82,9 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
   it was removed. Check VoiceOver and the
   largest text size on the phone by hand
   when screens change.
-- All user-facing text must be translatable
-  (English only for now):
+- All user-facing text must be translated
+  (English and Korean; see Languages in
+  `docs/PRODUCT.md`):
   - In views, pass literals to `Text`,
     `Label`, `Button`, etc. Helper parameters
     that reach `Text` are
@@ -95,18 +96,46 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
     sentences (no gluing words together). A
     SwiftLint rule flags plain sentences
     there.
+  - Every string goes in
+    `OneHundo/Localizable.xcstrings` with
+    its Korean (`ko`) translation, in the
+    same PR; edit its JSON by hand (no
+    Xcode here). The key is the string as
+    the compiler writes it: an
+    interpolated `Int` is `%lld`, anything
+    else `%@`. A translation may reorder
+    them (`%2$@ … %1$lld`). Best effort is
+    fine; native speakers check later.
   - Words that change with a number ("1 day"
-    / "2 days") get plural forms in
-    `OneHundo/Localizable.xcstrings`; edit
-    its JSON by hand (no Xcode here).
+    / "2 days") get plural forms in English
+    (`one`, `other`); Korean has only
+    `other`.
   - CI's `String catalog` job
     (`.github/scripts/check-strings.py`)
     fails on catalog keys no Swift string
-    uses any more; delete them with the code.
+    uses any more (delete them with the
+    code), and on a key missing any
+    language the catalog has or with
+    placeholders that don't match. After
+    the build, `compiled-strings.py` fails
+    on strings the compiler found that
+    aren't in the catalog (they'd show in
+    English), and if the app lacks a
+    language's folder. A new language
+    needs only its translations: both
+    checks pick it up from the catalog.
   - `LocalizationTests` runs every `ScreenID`
     in a pseudo-language that brackets
     translatable text, and fails on
     unbracketed text.
+  - The main shard draws the snapshots
+    again in Korean (light and large
+    text, `<screen>-ko-…`), launching
+    with a copy of the test plan in
+    Korean (`run-tests.sh`). Look at them
+    for text that's cut off or wraps
+    badly. Another language would get the
+    same run.
 - SwiftLint runs in CI with `--strict`
   (warnings fail). Config: `.swiftlint.yml`.
   Every opt-in rule is on; the few turned

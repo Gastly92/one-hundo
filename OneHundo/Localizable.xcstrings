@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ today  →  %@ tomorrow  →  %@ goal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %1$@  →  내일 %2$@  →  목표 %3$@"
+          }
+        }
+      }
+    },
     "%lld days": {
       "comment": "A number of days, e.g. in \"about 95 days\".",
       "localizations": {
@@ -17,6 +27,18 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld일"
                 }
               }
             }
@@ -44,6 +66,28 @@
               }
             }
           }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld분"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more each day": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일 %lld씩 더"
+          }
         }
       }
     },
@@ -66,6 +110,1388 @@
                 }
               }
             }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld초"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "100 push-ups, sit-ups, or anything else, one small step a day.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔굽혀펴기, 윗몸일으키기, 무엇이든 100개. 하루에 한 걸음씩."
+          }
+        }
+      }
+    },
+    "Add challenge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지 추가"
+          }
+        }
+      }
+    },
+    "At this pace you'd hit %lld in about %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 속도라면 약 %2$@ 후에 %1$lld에 도달해요."
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전"
+          }
+        }
+      }
+    },
+    "Back and arms. Even one is a great start.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "등과 팔. 한 개만 해도 훌륭한 시작이에요."
+          }
+        }
+      }
+    },
+    "Bend your knees and keep your feet flat.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무릎을 굽히고 발바닥을 바닥에 붙여요."
+          }
+        }
+      }
+    },
+    "Blue": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파랑"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "캘린더"
+          }
+        }
+      }
+    },
+    "Can't open your challenges": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지를 열 수 없어요"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "취소"
+          }
+        }
+      }
+    },
+    "Challenges": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지"
+          }
+        }
+      }
+    },
+    "Circle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닫기"
+          }
+        }
+      }
+    },
+    "Come up with control, not momentum.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반동 없이 천천히 올라와요."
+          }
+        }
+      }
+    },
+    "Completed": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료됨"
+          }
+        }
+      }
+    },
+    "Core strength, one rep at a time.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번에 하나씩, 코어 힘을 길러요."
+          }
+        }
+      }
+    },
+    "Count": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "횟수"
+          }
+        }
+      }
+    },
+    "Cross your arms over your chest; don't pull on your neck.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔은 가슴 앞에서 교차하고, 목을 당기지 마세요."
+          }
+        }
+      }
+    },
+    "Custom challenge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나만의 챌린지"
+          }
+        }
+      }
+    },
+    "Daily reminder": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일 알림"
+          }
+        }
+      }
+    },
+    "Daily step": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루 증가량"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜"
+          }
+        }
+      }
+    },
+    "Day": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "날짜"
+          }
+        }
+      }
+    },
+    "Days logged": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록한 날"
+          }
+        }
+      }
+    },
+    "Decrease": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "줄이기"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삭제"
+          }
+        }
+      }
+    },
+    "Delete %@?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 챌린지를 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Delete challenge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지 삭제"
+          }
+        }
+      }
+    },
+    "Diamond": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다이아몬드"
+          }
+        }
+      }
+    },
+    "Do as many as you can in one go. Say that's 5.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번에 최대한 많이 해 보세요. 5개라고 해 볼게요."
+          }
+        }
+      }
+    },
+    "Do one more each day": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일 하나씩 더"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "Done: %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료: %@"
+          }
+        }
+      }
+    },
+    "Each day's target is your last result plus this.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일의 목표치는 마지막 기록에 이만큼 더한 값이에요."
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수정"
+          }
+        }
+      }
+    },
+    "Edit attempt": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 수정"
+          }
+        }
+      }
+    },
+    "Edit this attempt": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기록 수정"
+          }
+        }
+      }
+    },
+    "Edit today": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 기록 수정"
+          }
+        }
+      }
+    },
+    "Get to 100 in one go.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 번에 100개를 해내세요."
+          }
+        }
+      }
+    },
+    "Goal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표"
+          }
+        }
+      }
+    },
+    "Goal reached!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 달성!"
+          }
+        }
+      }
+    },
+    "Good effort!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수고했어요!"
+          }
+        }
+      }
+    },
+    "Good form": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "올바른 자세"
+          }
+        }
+      }
+    },
+    "Green": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초록"
+          }
+        }
+      }
+    },
+    "Hands just wider than your shoulders.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손은 어깨너비보다 조금 넓게 짚어요."
+          }
+        }
+      }
+    },
+    "Hexagon": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "육각형"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지난 기록"
+          }
+        }
+      }
+    },
+    "Hit the target of %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표치 %@ 달성."
+          }
+        }
+      }
+    },
+    "How many did you do?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "얼마나 했나요?"
+          }
+        }
+      }
+    },
+    "How many pull-ups can you do in one go?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "턱걸이를 한 번에 몇 개 할 수 있나요?"
+          }
+        }
+      }
+    },
+    "How many push-ups can you do in one go?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔굽혀펴기를 한 번에 몇 개 할 수 있나요?"
+          }
+        }
+      }
+    },
+    "How many sit-ups can you do in one go?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윗몸일으키기를 한 번에 몇 개 할 수 있나요?"
+          }
+        }
+      }
+    },
+    "Icon": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아이콘"
+          }
+        }
+      }
+    },
+    "In progress": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진행 중"
+          }
+        }
+      }
+    },
+    "Increase": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "늘리기"
+          }
+        }
+      }
+    },
+    "Indigo": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남색"
+          }
+        }
+      }
+    },
+    "Keep going": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속하기"
+          }
+        }
+      }
+    },
+    "Keep your body in a straight line from head to heels.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "머리부터 발뒤꿈치까지 몸을 일직선으로 유지해요."
+          }
+        }
+      }
+    },
+    "Log a couple of days to see your progress here.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "며칠 기록하면 여기에서 진행 상황을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Log attempt": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록하기"
+          }
+        }
+      }
+    },
+    "Lower slowly; no swinging or kipping.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "천천히 내려오고, 몸을 흔들거나 반동을 쓰지 마세요."
+          }
+        }
+      }
+    },
+    "Lower until your chest nearly touches the floor.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가슴이 바닥에 거의 닿을 때까지 내려가요."
+          }
+        }
+      }
+    },
+    "Marks this challenge in your list and calendar.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록과 캘린더에서 이 챌린지를 표시해요."
+          }
+        }
+      }
+    },
+    "Mint": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "민트"
+          }
+        }
+      }
+    },
+    "Minutes": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름"
+          }
+        }
+      }
+    },
+    "New goal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 목표"
+          }
+        }
+      }
+    },
+    "New personal best!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "개인 최고 기록 경신!"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음"
+          }
+        }
+      }
+    },
+    "Next month": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 달"
+          }
+        }
+      }
+    },
+    "Next time, try for %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음엔 %@에 도전해 보세요."
+          }
+        }
+      }
+    },
+    "Nice work!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잘했어요!"
+          }
+        }
+      }
+    },
+    "No attempts yet": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 기록이 없어요"
+          }
+        }
+      }
+    },
+    "Nothing logged this month. Each day you log shows your challenges' icons.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이번 달에는 기록이 없어요. 기록한 날에는 챌린지 아이콘이 표시돼요."
+          }
+        }
+      }
+    },
+    "On days you haven't logged yet, a notification reminds you at this time.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 기록하지 않은 날에는 이 시간에 알림을 보내 드려요."
+          }
+        }
+      }
+    },
+    "Opening One Hundo…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One Hundo 여는 중…"
+          }
+        }
+      }
+    },
+    "Orange": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주황"
+          }
+        }
+      }
+    },
+    "Personal best": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최고 기록"
+          }
+        }
+      }
+    },
+    "Pink": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분홍"
+          }
+        }
+      }
+    },
+    "Previous month": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 달"
+          }
+        }
+      }
+    },
+    "Progress": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "진행 상황"
+          }
+        }
+      }
+    },
+    "Pull until your chin is over the bar.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "턱이 바 위로 올라올 때까지 당겨요."
+          }
+        }
+      }
+    },
+    "Pull-ups": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "턱걸이"
+          }
+        }
+      }
+    },
+    "Purple": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보라"
+          }
+        }
+      }
+    },
+    "Push-ups": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔굽혀펴기"
+          }
+        }
+      }
+    },
+    "Reach 100": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 달성"
+          }
+        }
+      }
+    },
+    "Reached %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 달성"
+          }
+        }
+      }
+    },
+    "Red": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빨강"
+          }
+        }
+      }
+    },
+    "Remind me each day": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "매일 알림 받기"
+          }
+        }
+      }
+    },
+    "Reps": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "횟수"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장"
+          }
+        }
+      }
+    },
+    "Seconds": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초"
+          }
+        }
+      }
+    },
+    "Set a new goal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 목표 설정"
+          }
+        }
+      }
+    },
+    "Set your plan": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계획 세우기"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정"
+          }
+        }
+      }
+    },
+    "Sit-ups": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윗몸일으키기"
+          }
+        }
+      }
+    },
+    "Small steps add up. Missed a day? No problem, pick up where you left off.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작은 걸음이 모여요. 하루 빠졌나요? 괜찮아요, 멈춘 곳에서 다시 시작하면 돼요."
+          }
+        }
+      }
+    },
+    "Square": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사각형"
+          }
+        }
+      }
+    },
+    "Star": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "별"
+          }
+        }
+      }
+    },
+    "Start": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작"
+          }
+        }
+      }
+    },
+    "Start from a full hang with straight arms.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔을 쭉 편 채 매달린 자세에서 시작해요."
+          }
+        }
+      }
+    },
+    "Start your first challenge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "첫 챌린지 시작하기"
+          }
+        }
+      }
+    },
+    "Started this challenge": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지 시작"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld/%2$lld단계"
+          }
+        }
+      }
+    },
+    "Still checking iCloud for your challenges…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud에서 챌린지를 확인하는 중…"
+          }
+        }
+      }
+    },
+    "Tap an attempt to change it, or swipe left to delete.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록을 탭하면 수정하고, 왼쪽으로 쓸어 넘기면 삭제해요."
+          }
+        }
+      }
+    },
+    "Teal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "청록"
+          }
+        }
+      }
+    },
+    "Test yourself": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실력 확인"
+          }
+        }
+      }
+    },
+    "The classic: chest, shoulders, and arms.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본 중의 기본: 가슴, 어깨, 팔."
+          }
+        }
+      }
+    },
+    "The target was %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표치: %@"
+          }
+        }
+      }
+    },
+    "This deletes the challenge and all its attempts. You can't undo this.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "챌린지와 모든 기록이 삭제돼요. 이 작업은 되돌릴 수 없어요."
+          }
+        }
+      }
+    },
+    "This is your starting point. Be honest; small steps add up.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기가 출발점이에요. 솔직하게 적어 주세요. 작은 걸음이 모여요."
+          }
+        }
+      }
+    },
+    "This replaces the %@ you logged that day.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그날 기록한 내용(%@)을 대체해요."
+          }
+        }
+      }
+    },
+    "Time": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시간"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘"
+          }
+        }
+      }
+    },
+    "Tomorrow, try 6. The app keeps track of your target.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내일은 6개에 도전해요. 목표치는 앱이 기억해요."
+          }
+        }
+      }
+    },
+    "Track anything else, like squats.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스쿼트처럼 무엇이든 기록해 보세요."
+          }
+        }
+      }
+    },
+    "Triangle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "삼각형"
+          }
+        }
+      }
+    },
+    "Try %@ today": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 %@ 도전"
+          }
+        }
+      }
+    },
+    "Try for %@ today.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘은 %@에 도전해 보세요."
+          }
+        }
+      }
+    },
+    "Unit": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "단위"
+          }
+        }
+      }
+    },
+    "Violet": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바이올렛"
+          }
+        }
+      }
+    },
+    "Warm up, then do as many as you can in one go. This is your starting point.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "준비운동을 한 뒤 한 번에 최대한 많이 해 보세요. 여기가 출발점이에요."
+          }
+        }
+      }
+    },
+    "Warm up, then test yourself: do as many as you can in one go, with good form.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "준비운동을 한 뒤 실력을 확인해요. 올바른 자세로 한 번에 최대한 많이 해 보세요."
+          }
+        }
+      }
+    },
+    "Yellow": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "노랑"
+          }
+        }
+      }
+    },
+    "You can do %lld today. How many do you want to reach?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘은 %lld까지 할 수 있어요. 목표는 얼마로 할까요?"
+          }
+        }
+      }
+    },
+    "You did %@, and every one counts. %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 해냈어요. 하나하나가 모두 소중해요. %2$@"
+          }
+        }
+      }
+    },
+    "You did %@. %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 해냈어요. %2$@"
+          }
+        }
+      }
+    },
+    "You hit your goal of %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표 %@에 도달했어요."
+          }
+        }
+      }
+    },
+    "You're at %@, so this goal counts as reached.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 기록(%@) 기준으로 이 목표는 이미 달성했어요."
+          }
+        }
+      }
+    },
+    "Your data is safe. Close the app and open it again. If this keeps happening, free up some storage on your iPhone.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터는 안전해요. 앱을 닫고 다시 열어 주세요. 문제가 계속되면 iPhone의 저장 공간을 확보해 주세요."
+          }
+        }
+      }
+    },
+    "Your goal needs to be above %lld.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표는 %lld보다 커야 해요."
+          }
+        }
+      }
+    },
+    "e.g. Squats": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "예: 스쿼트"
+          }
+        }
+      }
+    },
+    "minutes": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분"
+          }
+        }
+      }
+    },
+    "of %lld": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %lld"
+          }
+        }
+      }
+    },
+    "reps": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "회"
+          }
+        }
+      }
+    },
+    "seconds": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초"
           }
         }
       }

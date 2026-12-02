@@ -280,7 +280,8 @@ grep -E "($shown)" build/test.log || true
 echo "Tests ($shard):" \
   "$((SECONDS - start)) s" >> "$summary"
 
-if [ "$status" -ne 0 ]; then
+# Each failed test's log, folded.
+failures() {
   awk '
     /Test Case .* started/ { buf = "" }
     { buf = buf "\n" $0 }
@@ -288,7 +289,48 @@ if [ "$status" -ne 0 ]; then
       print "::group::" $0
       print buf
       print "::endgroup::"
-    }' build/test.log
-  tail -n 60 build/test.log
+    }' "$1"
+  tail -n 60 "$1"
+}
+if [ "$status" -ne 0 ]; then
+  failures build/test.log
+fi
+
+# The main shard draws the snapshots once
+# more in Korean, to see each screen's
+# text fit in another language: the same
+# tests (SnapshotTests names the images
+# "<screen>-ko-..."), with the app
+# launched in Korean. A copy of the test
+# plan with the scheme's language and
+# region swapped, next to it (its paths
+# are relative to its folder).
+if [ "$shard" = main ]; then
+  ko="${plan%.xctestrun}-ko.xctestrun"
+  sed -e 's/(en)/(ko)/' \
+    -e 's/en_US/ko_KR/' "$plan" > "$ko"
+  if ! grep -qF '(ko)' "$ko" \
+    || ! grep -qF ko_KR "$ko"; then
+    echo "::error::No language arguments" \
+      "to swap in $plan"
+    exit 1
+  fi
+  start=$SECONDS
+  rm -rf build/korean.xcresult
+  korean=0
+  snaps=OneHundoTests/SnapshotTests
+  xcodebuild test-without-building \
+    -xctestrun "$ko" \
+    -destination "id=$device" \
+    "-only-testing:$snaps" \
+    -resultBundlePath build/korean.xcresult \
+    > build/korean.log 2>&1 || korean=$?
+  grep -E "($shown)" build/korean.log || true
+  echo "Korean snapshots:" \
+    "$((SECONDS - start)) s" >> "$summary"
+  if [ "$korean" -ne 0 ]; then
+    failures build/korean.log
+    status=$korean
+  fi
 fi
 exit "$status"

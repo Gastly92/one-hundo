@@ -5,7 +5,9 @@ import TestSupport
 import XCTest
 
 /// A picture of every screen (`ScreenID`) in
-/// light mode, dark mode and large text,
+/// light mode, dark mode and large text
+/// (and light and large text in Korean, in
+/// a second run: `run-tests.sh`),
 /// compared with the committed images in
 /// `__Snapshots__/`. A screen that looks
 /// different fails until its images are
@@ -85,6 +87,33 @@ final class SnapshotTests: XCTestCase {
     ("duo", traits(.light), duo),
   ]
 
+  /// The app's language in this run:
+  /// English, or Korean when run-tests.sh
+  /// runs these tests again with the app
+  /// launched in Korean.
+  private static let language = Bundle.main
+    .preferredLocalizations.first ?? "en"
+
+  /// The looks drawn in another language,
+  /// to see its text fit; the others only
+  /// change colors and width.
+  private static let translated: Set = [
+    "light", "large",
+  ]
+
+  /// An image's name: "tabs-light", or
+  /// "tabs-ko-light" in Korean.
+  private static func name(
+    _ screen: ScreenID,
+    _ look: String
+  ) -> String {
+    let lang = language == "en"
+      ? nil : language
+    return [screen.rawValue, lang, look]
+      .compactMap(\.self)
+      .joined(separator: "-")
+  }
+
   /// sRGB color: in the app's window images
   /// are otherwise wide color (Display P3),
   /// which compares unreliably once saved.
@@ -109,10 +138,20 @@ final class SnapshotTests: XCTestCase {
     guard try SnapshotOS.matches() else {
       return
     }
+    // Launched in a language the app
+    // lacks, it falls back to English.
+    let asked = Locale.preferredLanguages
+      .first ?? "en"
+    XCTAssert(
+      asked.hasPrefix(Self.language),
+      "The app has no \(asked) strings"
+    )
     for screen in ScreenID.allCases {
       let view = try page(screen)
       for (look, traits, layout)
-        in Self.looks {
+        in Self.looks
+        where Self.language == "en"
+          || Self.translated.contains(look) {
         // Nearly every pixel must match:
         // 0.01% (~130 on a phone) may
         // differ, as runners now and then
@@ -128,7 +167,7 @@ final class SnapshotTests: XCTestCase {
             layout: layout,
             traits: traits
           ),
-          named: "\(screen.rawValue)-\(look)"
+          named: Self.name(screen, look)
         )
       }
     }
