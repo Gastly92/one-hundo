@@ -1,5 +1,11 @@
 # CLAUDE.md
 
+For pull request work, follow
+[REVIEWING.md](REVIEWING.md):
+@REVIEWING.md
+`AGENTS.md` is the Codex entry point.
+Keep shared project guidance here.
+
 One Hundo: a SwiftUI iOS fitness-challenge
 tracker (e.g. 100 push-ups a day). The owner
 develops entirely from an iPhone via Claude
