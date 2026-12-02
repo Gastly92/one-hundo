@@ -17,6 +17,9 @@ extension AppStoreTests {
     let phone: Poster.Phone
     let insets: UIEdgeInsets
     let outputs: [Output]
+    /// The Duo's outer screen, where a
+    /// shot can show another screen.
+    var closed = false
   }
 
   /// A 6.9-inch iPhone, saved large (e.g.
@@ -62,7 +65,8 @@ extension AppStoreTests {
           suffix: "-duo-outer",
           pixels: (1398, 2034)
         ),
-      ]
+      ],
+      closed: true
     ),
   ]
 }

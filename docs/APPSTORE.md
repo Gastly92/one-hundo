@@ -36,8 +36,10 @@ screens are drawn at the Duo's own sizes
 in `OneHundoTests`). The inner one's
 status bar has no Dynamic Island (where
 the Duo's sits isn't known); the outer
-one has no status bar, as iOS puts it
-down the right side there. The inner
+one has no status bar or tab bar, as iOS
+puts them down the right side there (the
+list is drawn without its tab bar, which
+would cover its last card). The inner
 screen hasn't been seen on a real Duo.
 
 The medium ones are the large ones scaled
