@@ -34,6 +34,11 @@ final class AppStoreTests: XCTestCase {
     let caption: String
     let screen: ScreenID
     var style = UIUserInterfaceStyle.light
+    /// The screen on the Duo's outer
+    /// screen, if another: there, iOS puts
+    /// the tab bar down the side, and ours
+    /// would cover the list's last card.
+    var closed: ScreenID?
   }
 
   /// A screenshot and its screen's view.
@@ -50,7 +55,8 @@ final class AppStoreTests: XCTestCase {
       name: "1-list",
       caption:
         "Get to 100,\none day at a time",
-      screen: .tabs
+      screen: .tabs,
+      closed: .challengeList
     ),
     Shot(
       name: "2-challenge",
@@ -191,36 +197,21 @@ final class AppStoreTests: XCTestCase {
     }
     try warmUp()
     for shot in Self.shots {
-      let view = try page(shot.screen)
-      let page = Page(shot: shot, view: view)
+      let open = try page(shot.screen)
       for device in Self.devices {
+        let page = Page(
+          shot: shot,
+          view: try view(
+            shot,
+            on: device,
+            open: open
+          )
+        )
         for output in device.outputs {
           try save(page, output, on: device)
         }
       }
     }
-  }
-
-  /// Compares (or records) `page` on
-  /// `device` at `output`'s size, and
-  /// checks the file App Store Connect
-  /// gets.
-  private func save(
-    _ page: Page,
-    _ output: Output,
-    on device: Device
-  ) throws {
-    let name = page.shot.name + output.suffix
-    // Named for the test, not this helper
-    // (the library's default), as the
-    // files always were.
-    assertSnapshot(
-      of: page,
-      as: Self.poster(output, on: device),
-      named: name,
-      testName: "testScreenshots"
-    )
-    try check(name, output.pixels)
   }
 
   /// The screen as `ScreenHost` shows it,
@@ -322,6 +313,41 @@ final class AppStoreTests: XCTestCase {
 }
 
 extension AppStoreTests {
+  /// `shot`'s view on `device`: `open`
+  /// unless it shows another screen there.
+  private func view(
+    _ shot: Shot,
+    on device: Device,
+    open: AnyView
+  ) throws -> AnyView {
+    guard device.closed,
+      let screen = shot.closed
+    else { return open }
+    return try page(screen)
+  }
+
+  /// Compares (or records) `page` on
+  /// `device` at `output`'s size, and
+  /// checks the file App Store Connect
+  /// gets.
+  private func save(
+    _ page: Page,
+    _ output: Output,
+    on device: Device
+  ) throws {
+    let name = page.shot.name + output.suffix
+    // Named for the test, not this helper
+    // (the library's default), as the
+    // files always were.
+    assertSnapshot(
+      of: page,
+      as: Self.poster(output, on: device),
+      named: name,
+      testName: "testScreenshots"
+    )
+    try check(name, output.pixels)
+  }
+
   /// Draws the first screenshot once and
   /// throws it away. The first poster
   /// (`ImageRenderer`) on CI's GPU-less
