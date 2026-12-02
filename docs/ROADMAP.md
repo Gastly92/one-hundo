@@ -30,10 +30,18 @@ new feature (1.1.0), patch for fixes.
     `actionlint.yaml` label
     (`runner-labels.sh`), and re-records
     every snapshot.
-  - PR 2: Duo-sized snapshots and App
-    Store screenshots (`AppStoreTests`),
-    and the upload steps in
-    `docs/APPSTORE.md`. Its snapshots
-    are where the portrait lock and wide
-    layouts on the inner screen get
-    checked (no Mac to look by hand).
+  - PR 2: Duo-sized snapshots (the
+    inner screen, light) and App Store
+    screenshots (`AppStoreTests`, both
+    screens), and the upload steps in
+    `docs/APPSTORE.md`. Sizes come from
+    the Xcode 27.1 simulator's profile
+    (`Duo` in `OneHundoTests`). A probe
+    on CI showed the app closed: iOS
+    puts the status bar and tab bar in a
+    column down the right side (84
+    points). Open, the simulator's inner
+    screen stayed dark, so how iOS shows
+    a portrait-only app there is
+    unknown; check it on a real Duo when
+    one is at hand.

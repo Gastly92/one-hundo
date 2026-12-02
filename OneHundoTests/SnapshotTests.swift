@@ -58,6 +58,19 @@ final class SnapshotTests: XCTestCase {
     )
   }()
 
+  /// The iPhone Duo open (`Duo`), where
+  /// wide layouts get checked; closed,
+  /// it's about as wide as a phone.
+  private static let duo =
+    SwiftUISnapshotLayout.device(
+      config: ViewImageConfig(
+        safeArea: Duo.innerInsets,
+        size: Duo.inner,
+        traits: ViewImageConfig.iPhone13
+          .traits
+      )
+    )
+
   /// Each look's name, traits and screen.
   /// 2x scale keeps the images small but
   /// readable.
@@ -69,6 +82,7 @@ final class SnapshotTests: XCTestCase {
       traits(.light, large: true),
       tall
     ),
+    ("duo", traits(.light), duo),
   ]
 
   /// sRGB color: in the app's window images

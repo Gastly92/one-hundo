@@ -3,16 +3,90 @@ import SwiftUI
 /// An App Store screenshot
 /// (`AppStoreTests`): `caption` on the
 /// icon's violet-to-blue gradient, over
-/// `screen` in a phone frame with a 9:41
+/// `screen` in `phone`'s frame with a 9:41
 /// status bar.
 struct Poster: View {
+  /// A phone's screen in points, its
+  /// corners, and what's drawn over it.
+  struct Phone {
+    let size: CGSize
+    let corners: RectangleCornerRadii
+    var island = true
+    /// The status and home bars (the Duo's
+    /// outer screen has them down the
+    /// side, which isn't drawn).
+    var bars = true
+
+    /// A 6.9-inch iPhone (e.g. 17 Pro Max).
+    @MainActor
+    static let proMax = Self(
+      size: CGSize(width: 440, height: 956),
+      corners: round(56)
+    )
+
+    /// The Duo open. Where its Dynamic
+    /// Island sits isn't known, so none.
+    @MainActor
+    static let duo = Self(
+      size: Duo.inner,
+      corners: round(55),
+      island: false
+    )
+
+    /// The Duo closed: square-ish corners
+    /// on the hinge side (the simulator's
+    /// profile).
+    @MainActor
+    static let duoOuter = Self(
+      size: Duo.outer,
+      corners: RectangleCornerRadii(
+        topLeading: 8,
+        bottomLeading: 8,
+        bottomTrailing: 59,
+        topTrailing: 59
+      ),
+      island: false,
+      bars: false
+    )
+
+    private static func round(
+      _ radius: CGFloat
+    ) -> RectangleCornerRadii {
+      RectangleCornerRadii(
+        topLeading: radius,
+        bottomLeading: radius,
+        bottomTrailing: radius,
+        topTrailing: radius
+      )
+    }
+
+    /// The bezel's corners, `width` out.
+    func around(
+      _ width: CGFloat
+    ) -> RectangleCornerRadii {
+      RectangleCornerRadii(
+        topLeading: corners.topLeading
+          + width,
+        bottomLeading: corners.bottomLeading
+          + width,
+        bottomTrailing:
+          corners.bottomTrailing + width,
+        topTrailing: corners.topTrailing
+          + width
+      )
+    }
+  }
+
   let caption: String
-  /// The screen as drawn on a 440 × 956
-  /// point phone.
+  /// The screen as drawn on `phone`.
   let screen: UIImage
   /// Dark mode: a white status bar and home
   /// bar.
   let dark: Bool
+  let phone: Phone
+
+  /// The bezel's width.
+  private static let bezel: CGFloat = 14
 
   /// The phone's size on the poster.
   private static let scale = 0.76
@@ -46,11 +120,11 @@ struct Poster: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, 32)
         .frame(maxHeight: .infinity)
-      phone
+      framed
         .scaleEffect(Self.scale)
         .frame(
-          width: 468 * Self.scale,
-          height: 984 * Self.scale
+          width: outside(phone.size.width),
+          height: outside(phone.size.height)
         )
     }
     .padding(.bottom, 40)
@@ -62,6 +136,14 @@ struct Poster: View {
     .ignoresSafeArea()
   }
 
+  /// `length` with the bezel, on the
+  /// poster.
+  private func outside(
+    _ length: CGFloat
+  ) -> CGFloat {
+    (length + 2 * Self.bezel) * Self.scale
+  }
+
   /// The status and home bars' color.
   private var ink: Color {
     dark ? .white : .black
@@ -71,41 +153,63 @@ struct Poster: View {
   /// bar, home bar and black bezel, and a
   /// grey rim like the phone's metal edge
   /// (so it shows around a dark screen).
-  private var phone: some View {
-    Image(uiImage: screen)
+  private var framed: some View {
+    let corners = phone.around(Self.bezel)
+    let rim = UnevenRoundedRectangle(
+      cornerRadii: corners
+    )
+    return Image(uiImage: screen)
       .resizable()
       .accessibilityLabel(caption)
-      .frame(width: 440, height: 956)
+      .frame(
+        width: phone.size.width,
+        height: phone.size.height
+      )
       .overlay(alignment: .top) {
-        StatusBar(ink: ink)
+        if phone.bars {
+          StatusBar(
+            ink: ink,
+            island: phone.island
+          )
+        }
       }
       .overlay(alignment: .bottom) {
-        Capsule()
-          .fill(ink)
-          .frame(width: 150, height: 5)
-          .padding(.bottom, 8)
+        if phone.bars {
+          Capsule()
+            .fill(ink)
+            .frame(width: 150, height: 5)
+            .padding(.bottom, 8)
+        }
       }
-      .clipShape(.rect(cornerRadius: 56))
-      .padding(14)
-      .background(
-        .black,
-        in: .rect(cornerRadius: 70)
+      .clipShape(
+        UnevenRoundedRectangle(
+          cornerRadii: phone.corners
+        )
       )
+      .padding(Self.bezel)
+      .background(.black, in: rim)
       .overlay {
-        RoundedRectangle(cornerRadius: 70)
-          .strokeBorder(
-            Color(white: 0.5),
-            lineWidth: 4
-          )
+        // Circular, as the rim has always
+        // been drawn.
+        UnevenRoundedRectangle(
+          cornerRadii: corners,
+          style: .circular
+        )
+        .strokeBorder(
+          Color(white: 0.5),
+          lineWidth: 4
+        )
       }
   }
 }
 
 /// A tidy status bar, as in Apple's own
 /// pictures: 9:41, full signal and battery,
-/// either side of the Dynamic Island.
+/// either side of the Dynamic Island (if
+/// `island`).
 private struct StatusBar: View {
   let ink: Color
+  let island: Bool
 
   private static let icons = [
     "cellularbars",
@@ -118,7 +222,7 @@ private struct StatusBar: View {
       Text(verbatim: "9:41")
         .frame(maxWidth: .infinity)
       Capsule()
-        .fill(.black)
+        .fill(island ? Color.black : .clear)
         .frame(width: 126, height: 37)
       HStack(spacing: 6) {
         ForEach(Self.icons, id: \.self) {

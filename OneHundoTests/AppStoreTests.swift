@@ -7,9 +7,11 @@ import XCTest
 /// The App Store screenshots: seven
 /// screens (one in dark mode) on a 6.9-inch
 /// iPhone, saved at the large and medium
-/// sizes (`phones`), with a month of sample
-/// training (`Showcase`). Recorded and
-/// compared like `SnapshotTests`; the images
+/// sizes, and on the iPhone Duo's inner and
+/// outer screens (`devices`), with a month
+/// of sample training (`Showcase`).
+/// Recorded and compared like
+/// `SnapshotTests`; the images
 /// in `__Snapshots__/AppStoreTests/` are the
 /// ones to upload (docs/APPSTORE.md).
 @MainActor
@@ -96,12 +98,12 @@ final class AppStoreTests: XCTestCase {
     }
   }
 
-  /// The screen: an iPhone Pro Max, 440 ×
-  /// 956 points with its safe area, drawn
-  /// in the app's window like the
+  /// `device`'s screen with its safe area,
+  /// drawn in the app's window like the
   /// snapshots, compared as strictly.
   private static func screen(
-    _ style: UIUserInterfaceStyle
+    _ style: UIUserInterfaceStyle,
+    on device: Device
   ) -> Snapshotting<AnyView, UIImage> {
     let look = traits(style)
     return .image(
@@ -110,13 +112,8 @@ final class AppStoreTests: XCTestCase {
       perceptualPrecision: 0.98,
       layout: .device(
         config: ViewImageConfig(
-          safeArea: UIEdgeInsets(
-            top: 62,
-            left: 0,
-            bottom: 34,
-            right: 0
-          ),
-          size: size,
+          safeArea: device.insets,
+          size: device.phone.size,
           traits: look
         )
       ),
@@ -124,50 +121,33 @@ final class AppStoreTests: XCTestCase {
     )
   }
 
-  private static let size = CGSize(
-    width: 440,
-    height: 956
-  )
-
-  /// An iPhone size App Store Connect takes,
-  /// in pixels, and what's added to the
-  /// file name.
-  private struct Phone {
-    let suffix: String
-    let pixels: (width: Int, height: Int)
-  }
-
-  /// Large (6.9-inch, e.g. 17 Pro Max) and
-  /// medium (6.3-inch, e.g. 17 Pro, the one
-  /// App Store Connect requires).
-  private static let phones = [
-    Phone(suffix: "", pixels: (1320, 2868)),
-    Phone(
-      suffix: "-medium",
-      pixels: (1206, 2622)
-    ),
-  ]
-
-  /// Draws the screen, then the `Poster`
-  /// around it, at `phone`'s size (the
-  /// medium one scaled down from the large;
-  /// their shapes differ by 0.07%), saved
-  /// without an alpha channel (App Store
-  /// Connect turns those down).
+  /// Draws the screen on `device`, then the
+  /// `Poster` around it, at `output`'s size
+  /// (the medium iPhone one scaled down
+  /// from the large; their shapes differ by
+  /// 0.07%; the Duo's are 3x their points),
+  /// saved without an alpha channel (App
+  /// Store Connect turns those down).
   private static func poster(
-    _ phone: Phone
+    _ output: Output,
+    on device: Device
   ) -> Snapshotting<Page, UIImage> {
     Snapshotting(
       pathExtension: "png",
-      diffing: screen(.light).diffing
+      diffing: screen(.light, on: device)
+        .diffing
     ) { page in
       let shot = page.shot
-      return screen(shot.style)
+      return screen(shot.style, on: device)
         .snapshot(page.view)
         .map {
           opaque(
-            frame($0, for: shot),
-            pixels: phone.pixels
+            frame(
+              $0,
+              for: shot,
+              on: device.phone
+            ),
+            pixels: output.pixels
           )
         }
     }
@@ -181,17 +161,19 @@ final class AppStoreTests: XCTestCase {
   /// before the poster appeared).
   private static func frame(
     _ image: UIImage,
-    for shot: Shot
+    for shot: Shot,
+    on phone: Poster.Phone
   ) -> UIImage {
     let dark = shot.style == .dark
     let framed = Poster(
       caption: shot.caption,
       screen: image,
-      dark: dark
+      dark: dark,
+      phone: phone
     )
     .frame(
-      width: size.width,
-      height: size.height
+      width: phone.size.width,
+      height: phone.size.height
     )
     .environment(\.colorScheme, .light)
     .environment(\.dynamicTypeSize, .large)
@@ -210,17 +192,33 @@ final class AppStoreTests: XCTestCase {
     try warmUp()
     for shot in Self.shots {
       let view = try page(shot.screen)
-      for phone in Self.phones {
-        let name = shot.name + phone.suffix
-        assertSnapshot(
-          of: Page(shot: shot, view: view),
-          as: Self.poster(phone),
-          named: name
-        )
-        try check(name, phone.pixels)
+      let page = Page(shot: shot, view: view)
+      for device in Self.devices {
+        for output in device.outputs {
+          try save(page, output, on: device)
+        }
       }
     }
   }
+
+  /// Compares (or records) `page` on
+  /// `device` at `output`'s size, and
+  /// checks the file App Store Connect
+  /// gets.
+  private func save(
+    _ page: Page,
+    _ output: Output,
+    on device: Device
+  ) throws {
+    let name = page.shot.name + output.suffix
+    assertSnapshot(
+      of: page,
+      as: Self.poster(output, on: device),
+      named: name
+    )
+    try check(name, output.pixels)
+  }
+
   /// The screen as `ScreenHost` shows it,
   /// with the showcase data, on the fixed
   /// day.
@@ -334,8 +332,11 @@ extension AppStoreTests {
       view: try page(shot.screen)
     )
     let drawn = XCTestExpectation()
-    let draw = Self.poster(Self.phones[0])
-      .snapshot
+    let device = Self.devices[0]
+    let draw = Self.poster(
+      device.outputs[0],
+      on: device
+    ).snapshot
     draw(first).run { _ in drawn.fulfill() }
     _ = XCTWaiter()
       .wait(for: [drawn], timeout: 5)
