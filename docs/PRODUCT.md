@@ -88,7 +88,10 @@ and numbers follow the phone's region.
 Built-in challenges' names follow the
 language shown; a custom challenge keeps
 the name typed. The app's name stays
-"One Hundo".
+"One Hundo", and the App Store listing
+is in English only. Before each
+release, the translated screens are
+looked over (`docs/RELEASE.md`).
 
 ## iPhone Duo
 

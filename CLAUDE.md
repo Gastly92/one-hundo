@@ -10,6 +10,7 @@ several PRs gets its own plan doc (like
 `docs/ICLOUD.md`). How 1.0 was built (a
 finished record): `docs/HISTORY.md`.
 iCloud sync (1.1): `docs/ICLOUD.md`.
+Before a release: `docs/RELEASE.md`.
 
 ## Building
 - This container is Linux: nothing
@@ -123,26 +124,19 @@ iCloud sync (1.1): `docs/ICLOUD.md`.
     English), and if the app lacks a
     language's folder. A new language
     needs only its translations: these
-    checks and the screens below pick it
-    up from the catalog.
+    checks and the release screens pick
+    it up from the catalog.
   - `LocalizationTests` runs every `ScreenID`
     in a pseudo-language that brackets
     translatable text, and fails on
     unbracketed text.
-  - The localization shard also draws
-    every screen in each language the
-    catalog has besides English, light
-    and large text (`SnapshotTests` with
-    the app launched in it,
-    `run-tests.sh`), uploaded as the
-    `screens` artifact (a folder per
-    language); they're not compared or
-    committed. After changing strings or
-    a screen's layout, download it and
-    look at every image for text that's
-    cut off, overlaps or wraps badly, and
-    fix what's off. Each language adds
-    about 6 minutes to that shard.
+  - Before a release, the `Translated
+    screens` workflow draws every screen
+    in each translation (light and large
+    text) for Claude to look over; see
+    `docs/RELEASE.md`. Not part of every
+    PR's CI, so languages don't add to
+    its time.
 - SwiftLint runs in CI with `--strict`
   (warnings fail). Config: `.swiftlint.yml`.
   Every opt-in rule is on; the few turned

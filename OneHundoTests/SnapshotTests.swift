@@ -11,10 +11,11 @@ import XCTest
 /// different fails until its images are
 /// recorded again (see CLAUDE.md).
 ///
-/// Run again in each translation
-/// (`run-tests.sh`), light and large text
+/// Run again in each translation before a
+/// release (`run-tests.sh test screens`,
+/// docs/RELEASE.md), light and large text
 /// are drawn to look at, not compared or
-/// committed: CI uploads them.
+/// committed.
 ///
 /// Pictures are drawn in the app's window:
 /// iOS 26's glass bars only show their real
@@ -92,8 +93,8 @@ final class SnapshotTests: XCTestCase {
 
   /// The app's language in this run:
   /// English, or a translation when
-  /// run-tests.sh runs these tests again
-  /// with the app launched in it.
+  /// run-tests.sh draws the screens with
+  /// the app launched in it.
   private static let language = Bundle.main
     .preferredLocalizations.first ?? "en"
 
