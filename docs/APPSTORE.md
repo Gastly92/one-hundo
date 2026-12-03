@@ -80,6 +80,25 @@ is a short phrase that adds to the picture
 rather than describing it (Apple's
 [asset guidance](https://developer.apple.com/app-store/asset-best-practices/)).
 
+### Proposed first three
+
+Lead with the push-up detail screen
+(`2-challenge`). Its ring shows 40 of 100,
+and "Try 41 today" shows the next step.
+The grid shows variety, but the detail
+screen explains why the app exists.
+
+Follow with `4-plan` to show where the goal
+and pace come from, then `1-list` to show
+the other challenges. Keep the title and
+subtitle. If re-captioning the lead image,
+try "Build from your last set".
+
+This is a proposal for the next listing
+refresh. Keep the existing image files and
+numbered upload order until the chosen
+order is applied across all sizes.
+
 ## Header
 
 `docs/appstore/header.png` (5244 × 2950),
@@ -111,15 +130,15 @@ Promotional text (170; can change any
 time without a new version):
 
 ```
-How many push-ups can you do in a row? Start there, do one more each day, and watch yourself get to 100.
+Start with the push-ups you can do today. Log what you actually did, get your next target, and pick up where you left off if you miss a day.
 ```
 
 Description:
 
 ```
-Can you do 100 push-ups in a row? Not yet? One Hundo gets you there, one small step a day.
+Working toward 100 push-ups in a row? Start with what you can do today. Pick a challenge, test yourself, and set a goal and pace that suit you.
 
-Pick a challenge and test yourself: how many can you do today without stopping? That's where you start. Each day the app gives you a target, just one more than last time. Do it, tap to log it, and tomorrow's target builds on it. Start at 10 and you'll reach 100 in about three months. Miss a day? Pick up where you left off.
+Log what you actually did. One Hundo uses that result to suggest your next target. If you did 8 today, the default step is to try for 9 next time. If you fall short, your next target starts from what you did, not what you were aiming for. Miss a day? Pick up where you left off.
 
 • Push-ups, sit-ups and pull-ups, with tips on good form
 • Make your own challenge for anything else, like squats or holding a plank, counted as a number, in seconds or in minutes
