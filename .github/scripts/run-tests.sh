@@ -390,15 +390,22 @@ fi
 recorded() {
   local arg suite
   if grep -qE "$runner" "$1"; then
+    echo "::error::A test runner failed;" \
+      "the recording isn't complete."
     return 1
   fi
   for arg in "${only[@]}"; do
     suite=${arg#-only-testing:}
     [ "$suite" != "$arg" ] || continue
     suite="Test Suite '${suite%%/*}.xctest'"
-    grep -qF "$suite passed" "$1" \
-      || grep -qF "$suite failed" "$1" \
-      || return 1
+    if ! grep -qF "$suite passed" "$1" \
+      && ! grep -qF "$suite failed" "$1"
+    then
+      echo "::error::$suite didn't" \
+        "finish; the recording isn't" \
+        "complete."
+      return 1
+    fi
   done
   awk '
     /: error: / {
