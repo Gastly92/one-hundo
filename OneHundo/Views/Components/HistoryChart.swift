@@ -11,10 +11,8 @@ struct HistoryChart: View {
   @ScaledMetric(relativeTo: .body)
   private var height: CGFloat = 180
 
-  /// An axis label's day: month and day in
-  /// numbers.
-  private let label = Date.FormatStyle
-    .dateTime.month(.defaultDigits).day()
+  @Environment(\.locale)
+  private var locale
 
   init(_ challenge: Challenge) {
     self.challenge = challenge
@@ -50,10 +48,9 @@ struct HistoryChart: View {
       AxisMarks { _ in
         AxisGridLine()
         AxisTick()
-        // Numbers ("1/12"): the default
-        // ("1월 12일" in Korean) was cut
-        // off at large text sizes.
-        AxisValueLabel(format: label)
+        AxisValueLabel(
+          format: .axisDay(in: locale)
+        )
       }
     }
     .foregroundStyle(challenge.color)

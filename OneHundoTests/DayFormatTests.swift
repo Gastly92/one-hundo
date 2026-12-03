@@ -52,4 +52,22 @@ final class DayFormatTests: XCTestCase {
       "Wed, Jan 15, 2025"
     )
   }
+
+  /// `day` on the chart's axis in the
+  /// language `id`.
+  private func axis(_ id: String) -> String {
+    var style = Date.FormatStyle.axisDay(
+      in: Locale(identifier: id)
+    )
+    style.timeZone = .gmt
+    return now.formatted(style)
+  }
+
+  func testAxisNamesTheMonth() {
+    XCTAssertEqual(axis("en_US"), "Jan 15")
+  }
+
+  func testAxisNumbersKoreanMonths() {
+    XCTAssertEqual(axis("ko_KR"), "1. 15.")
+  }
 }
