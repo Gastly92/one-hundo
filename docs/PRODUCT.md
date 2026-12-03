@@ -76,7 +76,7 @@ the built-in ones (no form tips).
 
 ## Languages
 
-English and, from 1.2.0, Korean (a best
+English and, from 1.2.1, Korean (a best
 effort, to be checked by native
 speakers). iOS picks the app's language
 from the phone's preferred languages; an

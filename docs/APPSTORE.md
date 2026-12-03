@@ -144,9 +144,9 @@ If you add one rep each day, going from 10 push-ups to 100 would take about thre
 No account, no ads, no tracking. Your progress stays on your iPhone and in your own iCloud.
 ```
 
-What's New in 1.2.0 (1.1.2 and 1.1.3
-weren't released, so it covers them
-too):
+What's New in 1.2.1 (1.1.2, 1.1.3 and
+1.2.0 weren't released, so it covers
+them too):
 
 ```
 One Hundo now speaks Korean: on an iPhone set to Korean, the app shows in Korean with nothing to set up. It also fills the iPhone Duo's inner screen. And logging a past day is clearer: the date is written out in full, tapping it opens a calendar, and days from another year show their year.
