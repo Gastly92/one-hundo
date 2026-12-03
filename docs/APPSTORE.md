@@ -120,15 +120,17 @@ Promotional text (170; can change any
 time without a new version):
 
 ```
-How many push-ups can you do in a row? Start there, do one more each day, and watch yourself get to 100.
+How many push-ups can you do in a row? Start there and work toward 100, one rep at a time. Miss a day? Pick up where you left off.
 ```
 
 Description:
 
 ```
-Can you do 100 push-ups in a row? Not yet? One Hundo gets you there, one small step a day.
+Can you do 100 push-ups in a row? Not yet? One Hundo helps you work up to 100, one small step at a time.
 
-Pick a challenge and test yourself: how many can you do today without stopping? That's where you start. Each day the app gives you a target, just one more than last time. Do it, tap to log it, and tomorrow's target builds on it. Start at 10 and you'll reach 100 in about three months. Miss a day? Pick up where you left off.
+Pick a challenge, test yourself, and choose your goal and pace. Did 8 today? Try 9 next time. If you fall short, your next target builds on what you did, not what you aimed for. Miss a day? Pick up where you left off.
+
+If you add one rep each day, going from 10 push-ups to 100 would take about three months.
 
 • Push-ups, sit-ups and pull-ups, with tips on good form
 • Make your own challenge for anything else, like squats or holding a plank, counted as a number, in seconds or in minutes
