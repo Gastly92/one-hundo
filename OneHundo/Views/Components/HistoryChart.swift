@@ -49,7 +49,8 @@ struct HistoryChart: View {
         AxisGridLine()
         AxisTick()
         AxisValueLabel(
-          format: .axisDay(in: locale)
+          format: Date.FormatStyle
+            .axisDay(in: locale)
         )
       }
     }
