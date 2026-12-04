@@ -113,13 +113,15 @@ only_pr() {
 # images without the app's token) has a
 # gate too: it reads the labels of the
 # commit's first open PR, so it counts
-# when that's this one. Only the newest:
-# such runs share a concurrency group
-# that cancels the one in progress, so
-# re-running an older gate could cancel
-# the newer one's. GitHub lists 100 runs a
-# page; more than that here would be odd,
-# so it fails rather than guess.
+# when that's this one. Only the newest
+# (by run number: two can start in the
+# same second): such runs share a
+# concurrency group that cancels the one
+# in progress, so re-running an older gate
+# could cancel the newer one's. GitHub
+# lists 100 runs a page; more than that
+# here would be odd, so it fails rather
+# than guess.
 find_sent() {
   sent=""
   first=$(gh api \
@@ -139,7 +141,7 @@ find_sent() {
     exit 1
   fi
   sent=$(jq -r ".workflow_runs
-    | max_by(.created_at) // empty
+    | max_by(.run_number) // empty
     | $show" <<< "$list")
 }
 # Waits for every run whose gate reads this
