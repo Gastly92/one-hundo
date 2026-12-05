@@ -1,50 +1,36 @@
 # Dependabot opens a PR when a newer version
 # of something we depend on is out: the
-# GitHub Actions our workflows use,
-# SwiftLint, the workflow and script
-# checkers, and the test-only Swift
-# packages. Weekly, grouped
-# so it stays quiet.
+# GitHub Actions our workflows use (the
+# template's release among them) and the
+# test-only Swift packages. Grouped so it
+# stays quiet. SwiftLint and the checkers
+# come with the template's release.
 # Each PR is assigned to the owner: GitHub
 # emails assignees, but a bot's PR alone
 # only notifies those watching the repo.
 version: 2
 updates:
+  # Daily, on weekdays only, at a time
+  # GitHub picks: a template release (the
+  # shared workflows' pins) after Friday's
+  # check shows up on Monday. Check for
+  # updates (/network/updates, Recent
+  # update jobs) brings it at once.
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    # GitHub waits 3 days after a release
+    # before offering it (a cooldown); not
+    # for the template's releases, which
+    # apps pin (the template pins none).
+    cooldown:
+      exclude:
+        - Gastly92/ios-template
+        - Gastly92/ios-template/*
     assignees: [Gastly92]
     groups:
       actions:
-        patterns: ["*"]
-  # SwiftLint, pinned in this Dockerfile.
-  - package-ecosystem: docker
-    directory: /.github/swiftlint
-    schedule:
-      interval: weekly
-    assignees: [Gastly92]
-    # In 2022 the image was also published
-    # with the Swift version in front:
-    # 5.5-0.47.0, 5.5-0.47.1, 5.5-0.48.0 and
-    # 5.5-latest (SwiftLint 0.47-0.48).
-    # Dependabot reads those as version 5.5,
-    # newer than 0.65.1, and offers them as
-    # an "update". The range covers only
-    # those tags, so every real SwiftLint
-    # release still comes through (except a
-    # 5.5.x, years away if ever).
-    ignore:
-      - dependency-name: realm/swiftlint
-        versions: [">= 5.5, < 5.6"]
-  # actionlint and ShellCheck.
-  - package-ecosystem: pip
-    directory: /.github/checkers
-    schedule:
-      interval: weekly
-    assignees: [Gastly92]
-    groups:
-      checkers:
         patterns: ["*"]
   - package-ecosystem: swift
     directory: /Packages/TestSupport

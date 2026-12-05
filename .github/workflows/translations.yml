@@ -27,9 +27,15 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
+    # .ci: the template's scripts, at the
+    # release ios-build.yml pins.
+    - uses: Gastly92/ios-template/.github/actions/ci@v1.2.0
+
     - name: Boot the simulator
       timeout-minutes: 5
-      run: .github/scripts/run-tests.sh boot
+      run: >-
+        .ci/.github/scripts/run-tests.sh
+        boot
 
     - name: Install XcodeGen
       run: brew install xcodegen
@@ -38,11 +44,13 @@ jobs:
       run: xcodegen generate
 
     - name: Build
-      run: .github/scripts/run-tests.sh build
+      run: >-
+        .ci/.github/scripts/run-tests.sh
+        build
 
     - name: Draw the screens
       run: >-
-        .github/scripts/run-tests.sh test
+        .ci/.github/scripts/run-tests.sh test
         screens
 
     - uses: actions/upload-artifact@v7

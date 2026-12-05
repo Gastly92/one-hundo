@@ -96,7 +96,7 @@ the product page header on iOS 27 and
 later: the light icon's ring, "One Hundo"
 and the subtitle on the icon's gradient,
 all in the centre so no device crops it.
-Drawn by `.github/scripts/app-header.sh`;
+Drawn by `.github/art/app-header.sh`;
 run it again if the subtitle changes.
 There's no search results image: without
 one, search shows the first three
