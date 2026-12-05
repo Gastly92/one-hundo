@@ -1381,7 +1381,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘은 %lld까지 할 수 있어요. 목표는 얼마로 할까요?"
+            "value": "오늘은 %lld개 할 수 있어요. 목표는 얼마로 할까요?"
           }
         }
       }

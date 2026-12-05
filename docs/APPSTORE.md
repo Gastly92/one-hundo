@@ -57,16 +57,16 @@ CI records them like the other snapshots,
 so they follow the app's look; re-record
 with the `record-snapshots` label.
 
-1. `1-list`: the challenge list. "Get to
-   100, one day at a time"
-2. `2-challenge`: Push-ups' screen. "See
-   how far you've come"
-3. `3-calendar`: the month. "Every day you
+1. `1-challenge`: Push-ups' screen. "One
+   more than last time"
+2. `2-calendar`: the month. "Every day you
    trained"
+3. `3-list`: the challenge list. "Get to
+   100, one day at a time"
 4. `4-plan`: a new challenge's plan. "Set
    your goal and pace"
-5. `5-log`: logging an attempt. "Beat
-   yesterday by one"
+5. `5-log`: logging an attempt. "Log
+   what you actually did"
 6. `6-goal`: goal reached. "Reach 100,
    then aim higher"
 7. `7-dark`: Push-ups' screen in dark
@@ -74,7 +74,16 @@ with the `record-snapshots` label.
 
 Search results show only the first three
 (the app's page shows all, two or three
-at a time), so the strongest go first.
+at a time), so the first three each show
+something different: progress (its
+history climbing one a day under "Try 41
+today"), the habit (the calendar, which
+still reads at thumbnail size) and
+variety (the list). The plan screen is a
+setup form, so it comes later. The
+list's caption repeats the subtitle,
+which search shows beside the first one,
+so it isn't first.
 Captions are in `AppStoreTests.shots`. Each
 is a short phrase that adds to the picture
 rather than describing it (Apple's
@@ -135,10 +144,12 @@ If you add one rep each day, going from 10 push-ups to 100 would take about thre
 No account, no ads, no tracking. Your progress stays on your iPhone and in your own iCloud.
 ```
 
-What's New in 1.1.2:
+What's New in 1.2.1 (1.1.2, 1.1.3 and
+1.2.0 weren't released, so it covers
+them too):
 
 ```
-Logging a past day is clearer: the date is written out in full, and tapping it opens a calendar. Days from another year now show their year.
+One Hundo now speaks Korean: on an iPhone set to Korean, the app shows in Korean with nothing to set up. It also fills the iPhone Duo's inner screen. And logging a past day is clearer: the date is written out in full, tapping it opens a calendar, and days from another year show their year.
 ```
 
 What's New in 1.1.1 (the first App Store
@@ -191,10 +202,16 @@ Save the pictures first:
 
 Then the version page (Apps → One Hundo →
 iOS App Version, "Prepare for
-Submission"). Tap Save now and then.
+Submission"; for an update, add the
+version with + next to iOS App first).
+Tap Save now and then.
 
 1. Screenshots: tap "View All Sizes in
-   Media Manager". Under Required, in
+   Media Manager". An update starts with
+   the last version's screenshots: remove
+   them from every size first, or the new
+   order mixes with the old. Under
+   Required, in
    "iPhone with Dynamic Island (medium
    display)", tap Upload and pick the
    seven `-medium` files, in order.
@@ -214,16 +231,19 @@ Submission"). Tap Save now and then.
 3. Promotional Text, Description,
    Keywords: paste from the boxes above
    (each box on GitHub has a copy
-   button).
+   button). For an update, also paste
+   "What's New in This Version" (Apple
+   requires it) from this version's box
+   above (now 1.2.1's).
 4. Support URL as above; leave Marketing
    URL empty.
-5. Version: 1.0.0, the same as the app's
-   (it must match exactly).
+5. Version: the app's, exactly
+   (`MARKETING_VERSION` in `project.yml`).
 6. Copyright: `2026` and your name.
 7. Leave Routing App Coverage, App Clip,
    iMessage App and Game Center empty.
-8. Build: once the 1.0.0 build is in
-   TestFlight, tap + and pick it.
+8. Build: once that version's build is
+   in TestFlight, tap + and pick it.
 9. App Review Information: untick
    "Sign-in required" (the app has no
    accounts), add your contact details

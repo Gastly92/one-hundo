@@ -49,24 +49,25 @@ final class AppStoreTests: XCTestCase {
 
   /// The screenshots, in the listing's
   /// order. Search results show the first
-  /// three, so they're the strongest.
+  /// three, so they show three different
+  /// things: progress, the habit, variety.
   private static let shots = [
     Shot(
-      name: "1-list",
+      name: "1-challenge",
+      caption: "One more than last time",
+      screen: .challengeDetail
+    ),
+    Shot(
+      name: "2-calendar",
+      caption: "Every day you trained",
+      screen: .calendar
+    ),
+    Shot(
+      name: "3-list",
       caption:
         "Get to 100,\none day at a time",
       screen: .tabs,
       closed: .challengeList
-    ),
-    Shot(
-      name: "2-challenge",
-      caption: "See how far you've come",
-      screen: .challengeDetail
-    ),
-    Shot(
-      name: "3-calendar",
-      caption: "Every day you trained",
-      screen: .calendar
     ),
     Shot(
       name: "4-plan",
@@ -75,7 +76,7 @@ final class AppStoreTests: XCTestCase {
     ),
     Shot(
       name: "5-log",
-      caption: "Beat yesterday by one",
+      caption: "Log what you actually did",
       screen: .logAttempt
     ),
     Shot(

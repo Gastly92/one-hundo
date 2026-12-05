@@ -11,6 +11,9 @@ struct HistoryChart: View {
   @ScaledMetric(relativeTo: .body)
   private var height: CGFloat = 180
 
+  @Environment(\.locale)
+  private var locale
+
   init(_ challenge: Challenge) {
     self.challenge = challenge
   }
@@ -40,6 +43,16 @@ struct HistoryChart: View {
       )
       LineMark(x: day, y: count)
       PointMark(x: day, y: count)
+    }
+    .chartXAxis {
+      AxisMarks { _ in
+        AxisGridLine()
+        AxisTick()
+        AxisValueLabel(
+          format: Date.FormatStyle
+            .axisDay(in: locale)
+        )
+      }
     }
     .foregroundStyle(challenge.color)
     .frame(height: min(height, 320))
