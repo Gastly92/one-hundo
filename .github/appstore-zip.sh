@@ -15,7 +15,8 @@ set -euo pipefail
 
 dir=OneHundoTests/__Snapshots__/AppStoreTests
 out=${1:-.}
-pattern='s/.*MARKETING_VERSION: "\(.*\)"/\1/p'
+key=MARKETING_VERSION
+pattern="s/.*$key: \"\(.*\)\"/\1/p"
 version=$(sed -n "$pattern" project.yml)
 name="One Hundo $version screenshots"
 tmp=$(mktemp -d)
