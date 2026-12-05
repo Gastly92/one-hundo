@@ -67,7 +67,7 @@ jobs:
     # .ci: the template's scripts, at the
     # release app-ci.yml is pinned to (in the
     # template, this commit).
-    - uses: Gastly92/ios-template/.github/actions/ci@v1.0.0
+    - uses: Gastly92/ios-template/.github/actions/ci@v1.1.0
 
     - name: Re-run the push's CI Gate
       env:
@@ -99,7 +99,7 @@ jobs:
       contents: write
       actions: write
       pull-requests: write
-    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@v1.0.0
+    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@v1.1.0
     # The same settings as ios-build.yml's.
     with:
       record: true
@@ -145,7 +145,7 @@ jobs:
     # .ci: the template's scripts, at the
     # release app-ci.yml is pinned to (in the
     # template, this commit).
-    - uses: Gastly92/ios-template/.github/actions/ci@v1.0.0
+    - uses: Gastly92/ios-template/.github/actions/ci@v1.1.0
 
     - name: Re-run the push's CI Gate
       env:
