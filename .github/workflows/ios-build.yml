@@ -54,12 +54,24 @@ jobs:
       SNAPSHOT_APP_KEY: >-
         ${{ secrets.SNAPSHOT_APP_KEY }}
 
+  # What iCloud sync needs stays in the
+  # entitlements file (a TestFlight upload
+  # checks the signed app against it).
+  entitlements:
+    name: Entitlements
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Check the entitlements file
+      run: .github/app-entitlements.py
+
   # Not on a run cancelled by a newer push:
   # a failed gate there looked like a real
   # failure. The newer run reports.
   gate:
     name: CI Gate
-    needs: [ios]
+    needs: [ios, entitlements]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     # To read the PR's labels.

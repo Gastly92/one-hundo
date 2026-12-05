@@ -546,7 +546,10 @@ Before a release: `docs/RELEASE.md`.
   the developer portal (owner, by hand;
   `docs/TESTFLIGHT.md`). Check it with
   the workflow's `upload` input off,
-  which checks the signed app.
+  which checks the signed app. CI's
+  `Entitlements` job fails if the file
+  loses one iCloud sync needs
+  (`.github/app-entitlements.py`).
 - iCloud's schema: TestFlight and App
   Store builds sync with CloudKit's
   Production environment, which only
