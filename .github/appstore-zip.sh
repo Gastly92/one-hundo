@@ -30,12 +30,20 @@ slots=(
   "3 iPhone Duo|-duo|2007x2853"
 )
 
-# A PNG's width x height, from its header.
+# A PNG's width x height, from its header:
+# two big-endian 4-byte numbers, read a
+# byte at a time (macOS's od has no
+# --endian).
 size() {
-  local w h
-  w=$(od -An -tu4 --endian=big -j16 -N4 "$1")
-  h=$(od -An -tu4 --endian=big -j20 -N4 "$1")
-  echo "$((w))x$((h))"
+  local b n=0 w
+  read -ra b < <(
+    od -An -v -tu1 -j16 -N8 "$1"
+  )
+  for i in 0 1 2 3 4 5 6 7; do
+    n=$((n << 8 | b[i]))
+    if ((i == 3)); then w=$n n=0; fi
+  done
+  echo "${w}x$n"
 }
 
 # The shots' names, from the required size.
