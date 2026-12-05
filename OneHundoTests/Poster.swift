@@ -12,10 +12,6 @@ struct Poster: View {
     let size: CGSize
     let corners: RectangleCornerRadii
     var island = true
-    /// The status and home bars (the Duo's
-    /// outer screen has them down the
-    /// side, which isn't drawn).
-    var bars = true
 
     /// A 6.9-inch iPhone (e.g. 17 Pro Max).
     @MainActor
@@ -31,22 +27,6 @@ struct Poster: View {
       size: Duo.inner,
       corners: round(55),
       island: false
-    )
-
-    /// The Duo closed: square-ish corners
-    /// on the hinge side (the simulator's
-    /// profile).
-    @MainActor
-    static let duoOuter = Self(
-      size: Duo.outer,
-      corners: RectangleCornerRadii(
-        topLeading: 8,
-        bottomLeading: 8,
-        bottomTrailing: 59,
-        topTrailing: 59
-      ),
-      island: false,
-      bars: false
     )
 
     private static func round(
@@ -165,20 +145,16 @@ struct Poster: View {
         height: phone.size.height
       )
       .overlay(alignment: .top) {
-        if phone.bars {
-          StatusBar(
-            ink: ink,
-            island: phone.island
-          )
-        }
+        StatusBar(
+          ink: ink,
+          island: phone.island
+        )
       }
       .overlay(alignment: .bottom) {
-        if phone.bars {
-          Capsule()
-            .fill(ink)
-            .frame(width: 150, height: 5)
-            .padding(.bottom, 8)
-        }
+        Capsule()
+          .fill(ink)
+          .frame(width: 150, height: 5)
+          .padding(.bottom, 8)
       }
       .clipShape(
         UnevenRoundedRectangle(
