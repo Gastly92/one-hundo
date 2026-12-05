@@ -45,7 +45,7 @@ Before a release: `docs/RELEASE.md`.
   `app-ci.yml`, `testflight.yml` its
   `app-upload.yml` and `pages.yml` its
   `app-pages.yml`, pinned to a release
-  (`@v1.1.0`), with its
+  (`@v1.2.0`), with its
   `.github/scripts` at that release
   (`.ci`, which `.github/setup-ci.sh`
   fetches and `.github/scripts` links to;
@@ -86,8 +86,16 @@ Before a release: `docs/RELEASE.md`.
   the runner is too small for two),
   and a `Coverage` job merges the shards'
   results. A Release device build runs in
-  its own job alongside. The CI summary shows
-  how long building and each shard took.
+  its own job alongside. A push to `main`
+  with the files of a PR (one merged up to
+  date) whose run passed `Test (main)`,
+  `Release build` and `Coverage` skips
+  the tests, Release build and Coverage:
+  they ran on the same files. A docs-only
+  PR skips those jobs, so they still run
+  on `main` after it. The CI summary
+  shows how long building and each shard
+  took.
   When adding a slow UI test class, check
   `main` and `ui` stay balanced (the
   `ui-tests` setting in `ios-build.yml`
@@ -351,10 +359,14 @@ Before a release: `docs/RELEASE.md`.
   record all of them again; a failed
   comparison uploads `snapshot-diffs`.
   The label starts
-  `record-snapshots.yml`, which runs iOS
-  Build as a reusable workflow once
-  `Hold the merge` has re-run the push's
-  gate (after that run ends; neither run
+  `record-snapshots.yml`, which runs the
+  template's `app-ci.yml` with `record`
+  and `hold` (the build, the quick
+  checks and the app's unit and snapshot
+  tests; no UI tests, Release build or
+  Coverage) once its `Hold the merge`
+  step has re-run the push's gate
+  (after that run ends; neither run
   cancels the other). iOS Build never
   runs on labels: a PR shows only a
   workflow's newest run,
@@ -373,8 +385,9 @@ Before a release: `docs/RELEASE.md`.
   changed or not) and stays on if it
   fails, so the merge stays held. While
   it's on, the push's `CI Gate` fails;
-  the `Hold the merge` and `Release the
-  merge` jobs re-run that gate when the
+  the `Hold the merge` step and the
+  `Release the merge` job re-run that
+  gate when the
   label goes on and when the recording
   ends (`recheck-gate.sh`, after the run
   ends). Removing the label by hand
