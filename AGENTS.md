@@ -426,14 +426,18 @@ Before a release: `docs/RELEASE.md`.
 - `AppStoreTests` draws the App Store
   screenshots the same way (large and
   medium iPhone sizes and the iPhone
-  Duo's inner and outer screens, `Duo`;
-  light, `Showcase` data, framed and
-  captioned by `Poster`); the listing's
-  text is in `docs/APPSTORE.md`, and
+  Duo's inner screen, `Duo`; light,
+  `Showcase` data, framed and captioned
+  by `Poster`); the listing's text is in
+  `docs/APPSTORE.md`, and
   `.github/art/app-header.sh` draws
   the product page header. Update
   both when a pictured screen or a listed
-  feature changes.
+  feature changes. For a submission,
+  run `.github/appstore-zip.sh` into the
+  scratchpad and send the owner the zip
+  (one folder per Media Manager section;
+  never commit it).
 - CI's `Workflows & scripts` job runs
   actionlint on `.github/workflows/` and
   ShellCheck on every `*.sh`, at the

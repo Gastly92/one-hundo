@@ -7,9 +7,9 @@ import XCTest
 /// The App Store screenshots: seven
 /// screens (one in dark mode) on a 6.9-inch
 /// iPhone, saved at the large and medium
-/// sizes, and on the iPhone Duo's inner and
-/// outer screens (`devices`), with a month
-/// of sample training (`Showcase`).
+/// sizes, and on the iPhone Duo's inner
+/// screen (`devices`), with a month of
+/// sample training (`Showcase`).
 /// Recorded and compared like
 /// `SnapshotTests`; the images
 /// in `__Snapshots__/AppStoreTests/` are the
@@ -34,11 +34,6 @@ final class AppStoreTests: XCTestCase {
     let caption: String
     let screen: ScreenID
     var style = UIUserInterfaceStyle.light
-    /// The screen on the Duo's outer
-    /// screen, if another: there, iOS puts
-    /// the tab bar down the side, and ours
-    /// would cover the list's last card.
-    var closed: ScreenID?
   }
 
   /// A screenshot and its screen's view.
@@ -66,8 +61,7 @@ final class AppStoreTests: XCTestCase {
       name: "3-list",
       caption:
         "Get to 100,\none day at a time",
-      screen: .tabs,
-      closed: .challengeList
+      screen: .tabs
     ),
     Shot(
       name: "4-plan",
@@ -198,18 +192,13 @@ final class AppStoreTests: XCTestCase {
     }
     try warmUp()
     for shot in Self.shots {
-      let open = try page(shot.screen)
+      let shown = Page(
+        shot: shot,
+        view: try page(shot.screen)
+      )
       for device in Self.devices {
-        let page = Page(
-          shot: shot,
-          view: try view(
-            shot,
-            on: device,
-            open: open
-          )
-        )
         for output in device.outputs {
-          try save(page, output, on: device)
+          try save(shown, output, on: device)
         }
       }
     }
@@ -314,19 +303,6 @@ final class AppStoreTests: XCTestCase {
 }
 
 extension AppStoreTests {
-  /// `shot`'s view on `device`: `open`
-  /// unless it shows another screen there.
-  private func view(
-    _ shot: Shot,
-    on device: Device,
-    open: AnyView
-  ) throws -> AnyView {
-    guard device.closed,
-      let screen = shot.closed
-    else { return open }
-    return try page(screen)
-  }
-
   /// Compares (or records) `page` on
   /// `device` at `output`'s size, and
   /// checks the file App Store Connect

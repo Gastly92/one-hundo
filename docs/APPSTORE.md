@@ -9,38 +9,38 @@ does, and update it as features change.
 
 ## Screenshots
 
-Seven screenshots, in the two iPhone
-sizes and the two iPhone Duo sizes App
-Store Connect takes (its
+Seven screenshots, in three of Media
+Manager's sections (App Store Connect's
 [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)):
 
 - Medium, 1206 × 2622 (`…-medium.png`):
   "iPhone with Dynamic Island (medium
-  display)", e.g. 17 Pro. Required.
+  display)", under Required. E.g. 17 Pro.
 - Large, 1320 × 2868: "iPhone with
-  Dynamic Island (large display)", e.g.
-  17 Pro Max and Air.
-- Duo inner, 2007 × 2853 (`…-duo.png`):
-  "iPhone Duo", inner display (open).
-- Duo outer, 1398 × 2034
-  (`…-duo-outer.png`): "iPhone Duo",
-  outer display (closed).
+  Dynamic Island (large display)", under
+  Optional. E.g. 17 Pro Max and Air.
+- Duo, 2007 × 2853 (`…-duo.png`): "iPhone
+  Duo", under Optional: the inner screen
+  (open).
+
+"iPhone Duo" is one section of up to 10
+screenshots. It takes the outer screen's
+size (1398 × 2034) too, but not seven of
+each, so only the inner screen's are
+drawn: that's where the Duo differs from
+other iPhones.
 
 Duo screenshots are optional until April
 2027, then required for apps built with
 the iOS 27.1 SDK or later (ours, since
 1.1.3); with them, the product page shows
 a "made for iPhone Duo" badge. Their
-screens are drawn at the Duo's own sizes
-(669 × 951 and 466 × 678 points, `Duo`
-in `OneHundoTests`). The inner one's
-status bar has no Dynamic Island (where
-the Duo's sits isn't known); the outer
-one has no status bar or tab bar, as iOS
-puts them down the right side there (the
-list is drawn without its tab bar, which
-would cover its last card). The inner
-screen hasn't been seen on a real Duo.
+screens are drawn at the inner screen's
+own size (669 × 951 points, `Duo` in
+`OneHundoTests`), with no Dynamic Island
+in the status bar (where the Duo's sits
+isn't known). The inner screen hasn't
+been seen on a real Duo.
 
 The medium ones are the large ones scaled
 down (the shapes differ by 0.07%). Each is a
@@ -187,18 +187,21 @@ push ups,pushups,sit ups,pull ups,plank,workout,fitness,training,reps,calistheni
 
 ## Adding them from an iPhone
 
-Save the pictures first:
+Get the pictures first:
 
-1. In Safari, open the repo on GitHub and
-   go to
-   `OneHundoTests/__Snapshots__/AppStoreTests`.
-2. Tap a picture, then the download
-   button (or "Raw"), long-press the
-   image and tap "Save to Photos". Do all
-   28 (seven of each size), in order
-   (1 to 7).
-3. Do the same for
-   `docs/appstore/header.png`.
+1. Ask an agent for the screenshots
+   zip. It runs `.github/appstore-zip.sh`
+   and sends the zip it makes
+   (`appstore-screenshots-<version>.zip`):
+   a folder for each section ("1 Medium
+   (required)", "2 Large", "3 iPhone
+   Duo"), each with `1-challenge.png` to
+   `7-dark.png`, checked to be the
+   section's size. Don't commit it.
+2. Save it to Files and tap it to unzip.
+3. If the header changed, save
+   `docs/appstore/header.png` from GitHub
+   (Raw, long-press, Save to Photos).
 
 Then the version page (Apps → One Hundo →
 iOS App Version, "Prepare for
@@ -213,18 +216,24 @@ Tap Save now and then.
    order mixes with the old. Under
    Required, in
    "iPhone with Dynamic Island (medium
-   display)", tap Upload and pick the
-   seven `-medium` files, in order.
+   display)", tap Upload, then Browse
+   (Files), and add the "1 Medium
+   (required)" folder's seven one at a
+   time, 1 to 7, each after the last has
+   finished: picked together, they land
+   in the order they finish uploading.
+   Check the first three: search shows
+   only those.
 2. Under Optional, open "iPhone with
    Dynamic Island (large display)" and
-   upload the other seven (1320 × 2868).
-   Leave the other sizes empty: Apple
-   scales ours for older iPhones.
-   Then open "iPhone Duo": upload the
-   seven `-duo` files to the inner
-   display and the seven `-duo-outer`
-   files to the outer display (required
-   from April 2027). The header isn't in
+   add the "2 Large" folder's seven the
+   same way. Then open "iPhone Duo" and
+   add the "3 iPhone Duo" folder's seven
+   (required from April 2027). Leave the
+   other sections ("iPhone with Face ID",
+   "iPhone with Home Button") empty:
+   Apple scales ours for those iPhones.
+   The header isn't in
    Media Manager: if the version page
    shows "Header and Search Results",
    it goes on that Header tab (optional).
@@ -249,9 +258,16 @@ Tap Save now and then.
    accounts), add your contact details
    (only Apple sees them), and paste the
    notes below.
-10. Release: "Manually release this
-    version", so you choose the day once
-    Apple approves.
+10. Release: either. "Automatically
+    release this version" (as for 1.1.1
+    and 1.2.1) goes live once Apple
+    approves; "Manually release this
+    version" lets you choose the day.
+    "Phased Release for Automatic
+    Updates" can stay off for a small
+    update: it spreads automatic updates
+    over 7 days, to catch a bug before
+    every phone has it.
 11. Save. "Add for Review" comes last,
     with the build attached.
 
