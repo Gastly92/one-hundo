@@ -231,7 +231,10 @@ Tap Save now and then.
 3. Promotional Text, Description,
    Keywords: paste from the boxes above
    (each box on GitHub has a copy
-   button).
+   button). For an update, also paste
+   "What's New in This Version" (Apple
+   requires it) from this version's box
+   above (now 1.2.1's).
 4. Support URL as above; leave Marketing
    URL empty.
 5. Version: the app's, exactly
