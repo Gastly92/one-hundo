@@ -17,8 +17,9 @@ updates:
     schedule:
       interval: daily
     # GitHub waits 3 days after a release
-    # before offering it (a cooldown), but
-    # not for the template's own releases.
+    # before offering it (a cooldown); not
+    # for the template's releases, which
+    # apps pin (the template pins none).
     cooldown:
       exclude: ["Gastly92/ios-template*"]
     assignees: [Gastly92]
