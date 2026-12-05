@@ -14,15 +14,13 @@ and target main. Push to your own branch.
 CI can commit snapshots to PR branches,
 so fetch the head before pushing.
 
-For workflow or shell changes, install
-the pinned checkers if the session hook
-has not prepared them:
+If the session hook is unavailable, get
+the shared scripts and the pinned
+checkers with:
 
 ```sh
-python3 -m venv ~/.cache/onehundo-venv
-~/.cache/onehundo-venv/bin/pip install \
-  -r .github/checkers/requirements.txt
-export PATH="$HOME/.cache/onehundo-venv/bin:$PATH"
+bash .github/setup-ci.sh
+export PATH="$HOME/.cache/app-venv/bin:$PATH"
 ```
 
 One Hundo: a SwiftUI iOS fitness-challenge
@@ -41,16 +39,44 @@ Before a release: `docs/RELEASE.md`.
 - This container is Linux: nothing
   Swift/Xcode builds locally. CI is the
   compiler.
+- CI comes from `gastly92/ios-template`:
+  `ios-build.yml` and
+  `record-snapshots.yml` call its
+  `app-ci.yml`, and `testflight.yml` its
+  `app-upload.yml`, pinned to a release
+  (`@v1.0.0`), with its
+  `.github/scripts` at that release
+  (`.ci`, which `.github/setup-ci.sh`
+  fetches and `.github/scripts` links to;
+  neither is committed). Its docs (e.g.
+  `docs/SNAPSHOT-APP.md`,
+  `docs/IOS-UPDATES.md`) are this app's
+  guides too. A CI or script fix is made
+  there and reaches here as a Dependabot
+  PR moving every pin to the new release:
+  check its CI and the release notes; the
+  owner merges. This app turns on the
+  shared settings: `ui-tests` and
+  `compiled-strings` (the same in both
+  callers), and TestFlight's
+  `entitlements` and `build-settings`.
+  `schema-build.yml` and
+  `translations.yml` stay here and run the
+  shared scripts from `.ci` (the
+  template's `actions/ci`), and
+  `.github/art/` holds this app's icon
+  and header drawing.
 - `.github/workflows/ios-build.yml` runs on
   every PR and push to `main` (macOS
   runners: GitHub's `xcode-27` image, as
   App Store Connect refuses builds from
-  an older SDK from April 2027; for the
-  next Xcode, change every `runs-on` in
-  the workflows, list the label in
-  `.github/actionlint.yaml` if actionlint
-  doesn't know it, and re-record the
-  snapshots). It generates the project and
+  an older SDK from April 2027; the next
+  Xcode comes with a template release,
+  and this app's own workflows'
+  `runs-on` change with it, listing the
+  label in `.github/actionlint.yaml` if
+  actionlint doesn't know it). It
+  generates the project and
   builds the tests once, then runs them in
   three shards on separate runners in
   parallel (`run-tests.sh`: `main`, `ui`
@@ -63,7 +89,8 @@ Before a release: `docs/RELEASE.md`.
   how long building and each shard took.
   When adding a slow UI test class, check
   `main` and `ui` stay balanced (the
-  `heavy` list in `run-tests.sh`).
+  `ui-tests` setting in `ios-build.yml`
+  and `record-snapshots.yml`).
   Docs-only PRs (`*.md`, `docs/`, `site/`)
   skip the macOS jobs. The `CI Gate` job is
   the single pass/fail check for a PR; keep
@@ -174,9 +201,9 @@ Before a release: `docs/RELEASE.md`.
   reason. Run `.github/scripts/swiftlint.sh`
   before pushing Swift changes: CI's
   SwiftLint job runs the same script. It
-  lints in Docker with the version pinned
-  in `.github/swiftlint/Dockerfile` (the
-  session start hook prepares it).
+  lints in Docker with the version the
+  template pins (the session start hook
+  prepares it).
 - Lines max 45 chars, so a diff line fits a
   phone in portrait without wrapping. This
   covers docs, YAML and scripts too: CI's
@@ -308,9 +335,10 @@ Before a release: `docs/RELEASE.md`.
   the PR branch (pull before pushing
   again), pushing with the snapshot app's
   token so CI runs on the new commit
-  (`docs/SNAPSHOT-APP.md`). Without the
-  app's secrets (e.g. Dependabot PRs) it
-  pushes with CI's own token and starts
+  (the template's `docs/SNAPSHOT-APP.md`).
+  Without the app's secrets (e.g.
+  Dependabot PRs) it pushes with CI's
+  own token and starts
   the run itself; GitHub then also holds a
   duplicate behind "Approve and run"
   (`action_required` in `actions_list`),
@@ -376,7 +404,8 @@ Before a release: `docs/RELEASE.md`.
   draws system controls, e.g. the date
   picker's format). On `main`, a newer
   iOS opens a PR moving to it, assigned
-  to the owner (`docs/IOS-UPDATES.md`).
+  to the owner (the template's
+  `docs/IOS-UPDATES.md`).
   Tests run in US English and UTC
   whatever the simulator's settings
   (`project.yml` scheme, `App.start`).
@@ -387,16 +416,14 @@ Before a release: `docs/RELEASE.md`.
   light, `Showcase` data, framed and
   captioned by `Poster`); the listing's
   text is in `docs/APPSTORE.md`, and
-  `.github/scripts/app-header.sh` draws
+  `.github/art/app-header.sh` draws
   the product page header. Update
   both when a pictured screen or a listed
   feature changes.
 - CI's `Workflows & scripts` job runs
   actionlint on `.github/workflows/` and
-  ShellCheck on every `*.sh`. Versions are
-  pinned in
-  `.github/checkers/requirements.txt`
-  (Dependabot bumps them); the cloud
+  ShellCheck on every `*.sh`, at the
+  versions the template pins; the cloud
   session start hook
   (`.claude/hooks/session-start.sh`) installs
   them, so run both before pushing workflow
@@ -450,10 +477,10 @@ Before a release: `docs/RELEASE.md`.
   APIs Apple requires a reason for (e.g.
   `UserDefaults`/`@AppStorage`: reason
   `CA92.1`).
-- Dependabot opens weekly PRs for GitHub
-  Actions, SwiftLint, the workflow
-  checkers and test-only Swift package
-  versions. Check CI and summarize
+- Dependabot opens PRs for GitHub Actions
+  (daily, for template releases) and
+  test-only Swift package versions
+  (weekly). Check CI and summarize
   what changed (release notes); the owner
   reviews and merges them.
 - After pushing, check CI with the GitHub MCP
