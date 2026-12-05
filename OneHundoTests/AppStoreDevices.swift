@@ -17,16 +17,14 @@ extension AppStoreTests {
     let phone: Poster.Phone
     let insets: UIEdgeInsets
     let outputs: [Output]
-    /// The Duo's outer screen, where a
-    /// shot can show another screen.
-    var closed = false
   }
 
   /// A 6.9-inch iPhone, saved large (e.g.
   /// 17 Pro Max) and medium (6.3-inch, e.g.
   /// 17 Pro, the one App Store Connect
-  /// requires); the iPhone Duo open and
-  /// closed.
+  /// requires); the iPhone Duo open (App
+  /// Store Connect's one Duo slot takes up
+  /// to 10, so not the closed ones too).
   static let devices = [
     Device(
       phone: .proMax,
@@ -56,17 +54,6 @@ extension AppStoreTests {
           pixels: (2007, 2853)
         ),
       ]
-    ),
-    Device(
-      phone: .duoOuter,
-      insets: Duo.outerInsets,
-      outputs: [
-        Output(
-          suffix: "-duo-outer",
-          pixels: (1398, 2034)
-        ),
-      ],
-      closed: true
     ),
   ]
 }

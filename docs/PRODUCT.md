@@ -102,8 +102,9 @@ Hundo is from 1.1.3. Closed, iOS puts
 the status bar and tab bar in a column
 down the right side of the outer
 screen. The App Store screenshots
-include both Duo screens
-(`docs/APPSTORE.md`), and the snapshots
+show the inner screen (App Store
+Connect's one Duo section takes up to
+10; `docs/APPSTORE.md`), and the snapshots
 draw every screen on the inner one. How
 iOS shows the portrait-only app on the
 inner screen hasn't been seen on a real
