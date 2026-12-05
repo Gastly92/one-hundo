@@ -48,6 +48,10 @@ jobs:
     steps:
     - uses: actions/checkout@v7
 
+    # .ci: the template's scripts, at the
+    # release ios-build.yml pins.
+    - uses: Gastly92/ios-template/.github/actions/ci@v1.0.0
+
     - name: Install XcodeGen
       run: brew install xcodegen
 
@@ -107,7 +111,7 @@ jobs:
           --entitlements "$ENTITLEMENTS" \
           --generate-entitlement-der \
           "$app"
-        .github/scripts/entitlements.sh \
+        .ci/.github/scripts/entitlements.sh \
           "$app" Development
 
     # Ad hoc ("Release Testing"): installs
@@ -152,7 +156,7 @@ jobs:
       run: |
         unzip -q build/export/*.ipa \
           -d build/ipa
-        .github/scripts/entitlements.sh \
+        .ci/.github/scripts/entitlements.sh \
           build/ipa/Payload/OneHundo.app \
           Development
 
