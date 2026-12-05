@@ -10,8 +10,12 @@
 # only notifies those watching the repo.
 version: 2
 updates:
-  # Daily: a template release (the shared
-  # workflows' pins) shows up the next day.
+  # Daily, on weekdays only, at a time
+  # GitHub picks: a template release (the
+  # shared workflows' pins) after Friday's
+  # check shows up on Monday. Check for
+  # updates (/network/updates, Recent
+  # update jobs) brings it at once.
   - package-ecosystem: github-actions
     directory: /
     schedule:
