@@ -87,10 +87,13 @@ Before a release: `docs/RELEASE.md`.
   and a `Coverage` job merges the shards'
   results. A Release device build runs in
   its own job alongside. A push to `main`
-  with the files of a PR whose run passed
-  (one merged up to date) skips the
-  tests, Release build and Coverage: they
-  ran on the same files. The CI summary
+  with the files of a PR (one merged up to
+  date) whose run passed `Test (main)`,
+  `Release build` and `Coverage` skips
+  the tests, Release build and Coverage:
+  they ran on the same files. A docs-only
+  PR skips those jobs, so they still run
+  on `main` after it. The CI summary
   shows how long building and each shard
   took.
   When adding a slow UI test class, check
@@ -358,8 +361,10 @@ Before a release: `docs/RELEASE.md`.
   The label starts
   `record-snapshots.yml`, which runs the
   template's `app-ci.yml` with `record`
-  and `hold` (the build and the snapshot
-  tests only) once its `Hold the merge`
+  and `hold` (the build, the quick
+  checks and the app's unit and snapshot
+  tests; no UI tests, Release build or
+  Coverage) once its `Hold the merge`
   step has re-run the push's gate
   (after that run ends; neither run
   cancels the other). iOS Build never
