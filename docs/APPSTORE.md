@@ -189,9 +189,9 @@ push ups,pushups,sit ups,pull ups,plank,workout,fitness,training,reps,calistheni
 
 Get the pictures first:
 
-1. Ask Claude for the screenshots zip.
-   It runs `.github/appstore-zip.sh` and
-   sends the zip it makes
+1. Ask an agent for the screenshots
+   zip. It runs `.github/appstore-zip.sh`
+   and sends the zip it makes
    (`appstore-screenshots-<version>.zip`):
    a folder for each section ("1 Medium
    (required)", "2 Large", "3 iPhone
