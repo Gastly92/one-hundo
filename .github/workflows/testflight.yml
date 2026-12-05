@@ -24,8 +24,21 @@ permissions:
   contents: read
 
 jobs:
+  # CI's Entitlements job, on the commit
+  # run here (a branch's run skips CI Gate),
+  # also when `upload` is off.
+  entitlements:
+    name: Entitlements
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Check the entitlements file
+      run: .github/app-entitlements.py
+
   upload:
     name: TestFlight
+    needs: entitlements
     # Write access to push the build's tag.
     permissions:
       contents: write
