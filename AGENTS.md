@@ -42,9 +42,10 @@ Before a release: `docs/RELEASE.md`.
 - CI comes from `gastly92/ios-template`:
   `ios-build.yml` and
   `record-snapshots.yml` call its
-  `app-ci.yml`, and `testflight.yml` its
-  `app-upload.yml`, pinned to a release
-  (`@v1.0.0`), with its
+  `app-ci.yml`, `testflight.yml` its
+  `app-upload.yml` and `pages.yml` its
+  `app-pages.yml`, pinned to a release
+  (`@v1.1.0`), with its
   `.github/scripts` at that release
   (`.ci`, which `.github/setup-ci.sh`
   fetches and `.github/scripts` links to;
@@ -468,7 +469,8 @@ Before a release: `docs/RELEASE.md`.
 - `site/` holds the App Store support and
   privacy pages, published to
   https://gastly92.github.io/one-hundo/ by
-  `.github/workflows/pages.yml` on merge.
+  `.github/workflows/pages.yml` (the
+  template's `app-pages.yml`) on merge.
   Keep `privacy.html` true to what the app
   does (update it with the manifest).
 - `OneHundo/PrivacyInfo.xcprivacy` is the App
