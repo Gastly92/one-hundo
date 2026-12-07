@@ -36,7 +36,7 @@ jobs:
       contents: write
       actions: write
       pull-requests: write
-    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@v1.2.0
+    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@v2.0.0
     # Settings (app-ci.yml's inputs); keep
     # record-snapshots.yml's the same. `ui`
     # takes the heaviest UI test classes
@@ -84,7 +84,7 @@ jobs:
     # .ci: the template's scripts, at the
     # release app-ci.yml is pinned to (in the
     # template, this commit).
-    - uses: Gastly92/ios-template/.github/actions/ci@v1.2.0
+    - uses: Gastly92/ios-template/.github/actions/ci@v2.0.0
 
     - name: Check results
       env:
