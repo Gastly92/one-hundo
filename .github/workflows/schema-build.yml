@@ -50,7 +50,7 @@ jobs:
 
     # .ci: the template's scripts, at the
     # release ios-build.yml pins.
-    - uses: Gastly92/ios-template/.github/actions/ci@v2.0.0
+    - uses: Gastly92/ios-template/.github/actions/ci@v2.0.1
 
     - name: Install XcodeGen
       run: brew install xcodegen
