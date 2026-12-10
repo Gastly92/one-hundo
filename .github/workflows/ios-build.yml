@@ -9,7 +9,9 @@ name: iOS Build
 # `needs`.
 on:
   push:
-    branches: [main]
+    branches:
+      - 'codex/bench-shared-*'
+      - 'codex/bench-local-*'
   # Not on labels: a PR shows only the
   # newest run of a workflow, so a label's
   # run would hide this one's CI Gate.
@@ -38,7 +40,7 @@ jobs:
       actions: write
       pull-requests: write
       statuses: write
-    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@v2.0.1
+    uses: Gastly92/ios-template/.github/workflows/app-ci.yml@2ca29438b9fcd6f37aadb69a268107ce1ed9870d
     # Settings (app-ci.yml's inputs); keep
     # record-snapshots.yml's the same. `ui`
     # takes the heaviest UI test classes
@@ -46,6 +48,9 @@ jobs:
     # settings), so main and ui take about
     # as long; the catalog is translated.
     with:
+      local-main: >-
+        ${{ startsWith(github.ref_name,
+        'codex/bench-local-') }}
       ui-tests: >-
         DetailScreenTests CustomFormTests
         SettingsTests
