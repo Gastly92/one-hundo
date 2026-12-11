@@ -1,4 +1,4 @@
-name: iOS Build
+name: iOS
 
 # The app's CI: the template's shared jobs
 # (app-ci.yml: lint, build, tests, Release
@@ -27,7 +27,7 @@ permissions:
   contents: read
 
 jobs:
-  # Checks read `Checks / Test (main)`.
+  # Checks read `Checks / Build & Test`.
   ios:
     name: Checks
     # What app-ci.yml's jobs need: the test
@@ -43,8 +43,10 @@ jobs:
     # record-snapshots.yml's the same. `ui`
     # takes the heaviest UI test classes
     # (editing history, the custom form,
-    # settings), so main and ui take about
-    # as long; the catalog is translated.
+    # settings), so main and ui would take
+    # about as long with `parallel` (off:
+    # one Mac runs the shards in turn); the
+    # catalog is translated.
     with:
       ui-tests: >-
         DetailScreenTests CustomFormTests
