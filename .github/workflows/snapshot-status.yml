@@ -65,7 +65,7 @@ jobs:
 
     # .ci: the template's scripts, at the
     # release app-ci.yml is pinned to.
-    - uses: Gastly92/ios-template/.github/actions/ci@v2.0.1
+    - uses: Gastly92/ios-template/.github/actions/ci@v2.1.1
 
     - name: Set the Snapshots status
       env:
