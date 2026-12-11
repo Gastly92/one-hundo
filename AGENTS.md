@@ -77,29 +77,34 @@ Before a release: `docs/RELEASE.md`.
   `runs-on` change with it, listing the
   label in `.github/actionlint.yaml` if
   actionlint doesn't know it). It
-  generates the project and
-  builds the tests once, then runs them in
-  three shards on separate runners in
-  parallel (`run-tests.sh`: `main`, `ui`
-  for the heaviest UI test classes, and
-  `localization`; one simulator each, as
-  the runner is too small for two),
-  and a `Coverage` job merges the shards'
-  results. A Release device build runs in
-  its own job alongside. A push to `main`
-  with the files of a PR (one merged up to
-  date) whose run passed `Test (main)`,
-  `Release build` and `Coverage` skips
-  the tests, Release build and Coverage:
-  they ran on the same files. A docs-only
+  runs in one job, `Build & Test`, on one
+  Mac: it generates the project, builds
+  the tests once and the Release device
+  build, then runs three shards in turn
+  on one simulator (`run-tests.sh`:
+  `main`, `ui` for the heaviest UI test
+  classes, and `localization`), shuts it
+  down and merges their results for
+  coverage. A retry repeats the whole
+  job. (`parallel: true` in both
+  `ios-build.yml` and
+  `record-snapshots.yml` would give each
+  shard its own Mac; One Hundo keeps the
+  default, as the account's few Macs
+  queue.) A push to `main` with the files
+  of a PR (one merged up to date) whose
+  run passed `Build & Test` skips the
+  tests and Release build: they ran on
+  the same files. A docs-only
   PR skips those jobs, so they still run
   on `main` after it. The CI summary
   shows how long building and each shard
   took.
-  When adding a slow UI test class, check
-  `main` and `ui` stay balanced (the
-  `ui-tests` setting in `ios-build.yml`
-  and `record-snapshots.yml`).
+  With `parallel` on, check `main` and
+  `ui` stay balanced when adding a slow
+  UI test class (the `ui-tests` setting
+  in `ios-build.yml` and
+  `record-snapshots.yml`).
   Docs-only PRs (`*.md`, `docs/`, `site/`)
   skip the macOS jobs. The `CI Gate` job is
   the single pass/fail check for a PR; keep
@@ -124,7 +129,7 @@ Before a release: `docs/RELEASE.md`.
   are listed in `AppLaunch.seededScreens`
   (`AppLaunch.sample(for:)` picks a variant
   of the sample data for other states).
-  The Coverage job's `Screen list gate`
+  `Build & Test`'s `Screen list gate`
   (`.github/scripts/unpictured.sh`) fails
   on view code no ScreenID draws (from the
   localization shard's coverage), so every
@@ -364,8 +369,8 @@ Before a release: `docs/RELEASE.md`.
   and `hold` (the build, the quick checks
   and the `main` shard without UI tests:
   the app's unit and snapshot tests; no
-  Release build or Coverage). iOS
-  Build never runs on labels: a PR shows
+  Release build or Coverage). The `iOS`
+  workflow skips labels: a PR shows
   only a workflow's newest run, so a
   label's run hid the push's
   `CI Gate`. Other labels (`lgtm:*`) just
