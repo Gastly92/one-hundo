@@ -23,18 +23,21 @@ always empty so far are made too).
 Do this again whenever a schema version
 adds a field (Production can only grow:
 new fields, never renamed or removed).
-Everything works from the phone.
 
-## 1. Connect the shared tools
-Once. Set the [Actions variable](https://github.com/Gastly92/one-hundo/settings/variables/actions)
-`IOS_TOOLS_URL` to the HTTPS origin of
-the template's [tools Worker](https://github.com/Gastly92/ios-template/tree/main/tools/worker).
-The Worker must list `one-hundo` and
-`com.gastly92.onehundo.schema`.
+## 1. Check the current limits
+
+The shared workflow only checks signing.
+It deletes the build on the runner.
+An ad hoc profile can include registered
+device IDs. Never publish the IPA to a
+public release or Actions artifact.
+Installation is on hold until private
+delivery is verified on a phone.
 
 ## 2. Get the device ID
 Skip this if the phone is registered.
-Open the Worker's `/udid` page in Safari.
+Open the [tools Worker](https://github.com/Gastly92/ios-template/tree/main/tools/worker)
+in Safari and choose **Find your UDID**.
 Follow the instructions to check the
 unsigned profile and copy the ID.
 Remove any remaining profile in Settings
@@ -61,25 +64,15 @@ Once, also register the schema app's ID:
 4. Tick **Push Notifications**.
 5. **Continue** → **Register**.
 
-## 4. Build and install it
-1. Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
-   on a trusted branch. This calls the
-   template's `app-schema.yml`, which
-   adds the Swift helper, signs for
-   Development and publishes the IPA
-   and metadata as the `schema-install`
-   prerelease. Rerun after registering
-   a new device.
-2. Open **Install schema app** from the
-   workflow summary in Safari
-   (`/install/one-hundo`)
-   and tap **Install**. It's a separate
-   app, **One Hundo Schema**
-   (`com.gastly92.onehundo.schema`, same
-   iCloud container), since iOS won't put
-   an ad hoc build over the TestFlight
-   app without deleting it and its data.
-   It only uploads the schema samples.
+## 4. Check signing
+
+Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
+on a trusted branch. The template adds
+the Swift helper and checks the exported
+Development app. No IPA is distributed.
+Stop here until a private installation
+path is available. The steps below only
+apply after a verified private install.
 
 ## 5. Run it once
 1. iOS opens ad hoc apps only with

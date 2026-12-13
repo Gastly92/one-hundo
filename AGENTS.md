@@ -596,10 +596,10 @@ Before a release: `docs/RELEASE.md`.
   build again and the owner's deploy
   (`docs/CLOUDKIT.md`).
 - The template's app-schema.yml supplies
-  the Swift helper at build time. The
-  shared Worker uses the schema-install
-  prerelease. Keep the legacy Worker
-  until both phone flows are verified.
+  the Swift helper at build time. Only
+  check signing. Never publish ad hoc
+  IPAs publicly. The legacy installer
+  below must not be used for delivery.
 - `tools/udid` is a Cloudflare Worker
   (deployed by Cloudflare from `main`,
   root directory `tools/udid`): it shows

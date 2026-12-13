@@ -2,7 +2,7 @@ name: Schema build
 on: workflow_dispatch
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: testflight
@@ -10,11 +10,10 @@ concurrency:
 
 jobs:
   build:
-    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@43283ba2c4f56b12e0665c7f40580f2d18f4cd55
+    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@4eb62325fba26056f54a15819ea589fc6a7f75e7
     with:
       bundle: com.gastly92.onehundo.schema
       title: One Hundo Schema
-      tools-url: ${{ vars.IOS_TOOLS_URL }}
     secrets:
       APPLE_TEAM_ID: >-
         ${{ secrets.APPLE_TEAM_ID }}
