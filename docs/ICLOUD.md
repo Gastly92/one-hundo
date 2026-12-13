@@ -187,8 +187,8 @@ means the app has synced at least once.
   iOS keeps an old launch screen until
   the app is reinstalled.
 - iPhones don't show their UDID; the
-  device ID page (`tools/udid`) gets it
-  through a profile service.
+  template's shared Worker gets it via a
+  profile service (docs/CLOUDKIT.md).
 - Data on a phone uploads only once the
   schema is in Production and the app
   runs (after the deploy, open the app).

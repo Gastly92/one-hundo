@@ -25,49 +25,20 @@ adds a field (Production can only grow:
 new fields, never renamed or removed).
 Everything works from the phone.
 
-## 1. Put the device ID page online
-Once. Ad hoc builds install only on
-registered devices, and iPhones don't show
-their device ID (UDID). `tools/udid` is a
-tiny Cloudflare Worker that shows it,
-deployed from Cloudflare's dashboard:
-1. In the Cloudflare dashboard: **Workers &
-   Pages** → **Create** → import the
-   `one-hundo` repository.
-2. Root directory: `tools/udid`. Keep the
-   default deploy command.
-3. Set the build watch paths (Settings →
-   Build) to `tools/udid/*` on both
-   tabs, **Production** and **Previews
-   Base**. `main` then deploys only on
-   changes to `tools/udid`. Turn off
-   **Builds for Preview branches**:
-   Cloudflare's previews ignore watch
-   paths and built on every pull request
-   (tried in #104). Instead,
-   `worker-preview.yml` tests and
-   previews the Worker for pull requests
-   that change it, and comments the
-   address (needs the
-   `CLOUDFLARE_API_TOKEN` and
-   `CLOUDFLARE_ACCOUNT_ID` secrets).
-4. Deploy, and note its `workers.dev`
-   address. Worker name
-   `onehundo-udid` (must match
-   `wrangler.toml`).
+## 1. Connect the shared tools
+Once. Set the [Actions variable](https://github.com/Gastly92/one-hundo/settings/variables/actions)
+`IOS_TOOLS_URL` to the HTTPS origin of
+the template's [tools Worker](https://github.com/Gastly92/ios-template/tree/main/tools/worker).
+The Worker must list `one-hundo` and
+`com.gastly92.onehundo.schema`.
 
 ## 2. Get the device ID
-1. Open that address in Safari and tap
-   **Get the device ID**.
-2. Open Settings, tap **Profile
-   Downloaded**, then **Install** (it
-   says "Not Verified": it isn't signed,
-   which is fine here). It only sends the
-   ID, model and iOS version to the page.
-3. Safari shows the ID: tap **Copy**.
-4. If a profile stayed, delete it in
-   Settings → General → VPN & Device
-   Management.
+Skip this if the phone is registered.
+Open the Worker's `/udid` page in Safari.
+Follow the instructions to check the
+unsigned profile and copy the ID.
+Remove any remaining profile in Settings
+→ General → VPN & Device Management.
 
 ## 3. Register the iPhone
 1. Open
@@ -91,17 +62,17 @@ Once, also register the schema app's ID:
 5. **Continue** → **Register**.
 
 ## 4. Build and install it
-1. Claude runs the **Schema build**
-   workflow (`schema-build.yml`). It
-   builds ad hoc for Development with the
-   schema upload compiled in, checks the
-   signed app uses Development, and
-   publishes it as the `schema-build`
-   release. A device registered after the
-   last run needs a new run.
-2. In Safari open the device ID page's
-   `/install` (e.g.
-   `onehundo-udid.<name>.workers.dev/install`)
+1. Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
+   on a trusted branch. This calls the
+   template's `app-schema.yml`, which
+   adds the Swift helper, signs for
+   Development and publishes the IPA
+   and metadata as the `schema-install`
+   prerelease. Rerun after registering
+   a new device.
+2. Open **Install schema app** from the
+   workflow summary in Safari
+   (`/install/one-hundo`)
    and tap **Install**. It's a separate
    app, **One Hundo Schema**
    (`com.gastly92.onehundo.schema`, same
@@ -118,8 +89,9 @@ Once, also register the schema app's ID:
    installed), then restart and confirm.
 2. Open **One Hundo Schema** on Wi-Fi,
    signed in to iCloud, and keep it open
-   for a minute. It looks empty: it has
-   none of your data.
+   until it says **Check CloudKit
+   Console**. If an error appears,
+   resolve it before deploying.
 
 ## 6. Check and deploy
 1. In Safari open icloud.developer.apple.com
