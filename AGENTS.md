@@ -595,14 +595,8 @@ Before a release: `docs/RELEASE.md`.
   adds a field needs the one-off ad hoc
   build again and the owner's deploy
   (`docs/CLOUDKIT.md`).
-- `tools/udid` is a Cloudflare Worker
-  (deployed by Cloudflare from `main`,
-  root directory `tools/udid`): it shows
-  an iPhone's device ID to register it,
-  and `/install` serves the schema build.
-  Test changes with `node` and sample
-  requests before pushing (CI runs
-  `tools/udid/test.mjs`). Pull requests
-  that change it get a preview from
-  `worker-preview.yml` (a comment with
-  its address) to try on the phone.
+- Use the template's [UDID finder](https://ios-template-tools.yasinsonui.workers.dev/udid)
+  to register an iPhone. Schema builds
+  only verify signing. Never publish an
+  ad hoc IPA publicly. Private delivery
+  is still pending.

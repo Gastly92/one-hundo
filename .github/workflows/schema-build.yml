@@ -1,27 +1,14 @@
 name: Schema build
 
-# Run from the GitHub app: Actions → Schema
-# build → Run workflow. A one-off ad hoc
-# build for the owner's registered iPhone,
-# signed for iCloud's Development
-# environment, that makes the CloudKit
-# schema (docs/CLOUDKIT.md). TestFlight
-# can't: it always signs for Production.
-# It's published as the `schema-build`
-# release, which the device ID page serves
-# to install (tools/udid, /install).
-#
-# It's a separate app (its own bundle ID,
-# same iCloud container): iOS won't put an
-# ad hoc build over the TestFlight or App
-# Store app without deleting it, and its
-# data with it.
+# Check signing for CloudKit Development.
+# Keep the ad hoc IPA on the runner. Its
+# profile can include device identifiers.
+# See docs/CLOUDKIT.md.
 on:
   workflow_dispatch:
 
-# Write access for the release.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: testflight
@@ -44,7 +31,6 @@ jobs:
       ARCHIVE: build/OneHundo.xcarchive
       APP: Products/Applications/OneHundo.app
       ENTITLEMENTS: build/schema.entitlements
-      GH_TOKEN: ${{ github.token }}
     steps:
     - uses: actions/checkout@v7
 
@@ -160,27 +146,11 @@ jobs:
           build/ipa/Payload/OneHundo.app \
           Development
 
-    # Replaces the last one. The ipa installs
-    # only on registered devices.
-    - name: Publish
-      run: |
-        tag=schema-build
-        gh release delete "$tag" --yes \
-          --cleanup-tag || true
-        cp build/export/*.ipa \
-          build/OneHundo.ipa
-        gh release create "$tag" \
-          build/OneHundo.ipa \
-          --prerelease \
-          --target "$GITHUB_SHA" \
-          --title "Schema build" \
-          --notes "See docs/CLOUDKIT.md."
-        {
-          echo "Published the schema build."
-          echo "Install it from the" \
-            "device ID page's /install."
-        } >> "$GITHUB_STEP_SUMMARY"
+        echo "Signing verified. No upload." \
+          >> "$GITHUB_STEP_SUMMARY"
 
-    - name: Remove API key
+    - name: Remove key and schema builds
       if: always()
-      run: rm -rf "$RUNNER_TEMP/keys"
+      run: |
+        rm -rf "$RUNNER_TEMP/keys" \
+          build/export build/ipa "$ARCHIVE"
