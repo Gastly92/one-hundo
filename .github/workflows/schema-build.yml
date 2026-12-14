@@ -10,7 +10,7 @@ concurrency:
 
 jobs:
   build:
-    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@b60d6b33a74262e75e0a9f0e47a695fd08b12efc
+    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@v2.3.0
     with:
       bundle: com.gastly92.onehundo.schema
       container: iCloud.com.gastly92.onehundo
