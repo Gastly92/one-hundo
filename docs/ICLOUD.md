@@ -145,7 +145,9 @@ CloudKit's Production environment, which
 only takes record types and fields first
 made in Development and deployed. With no
 Mac, a one-off ad hoc build makes them
-(`schema-build.yml`, `docs/CLOUDKIT.md`).
+when installed. The workflow only checks
+signing until private delivery is ready
+(`docs/CLOUDKIT.md`).
 Deployed to Production on 2026-11-08:
 `CD_Challenge` (29 fields) and
 `CD_Attempt` (16). A new schema version
@@ -186,16 +188,11 @@ means the app has synced at least once.
   `LaunchCover` draws it the same way.
   iOS keeps an old launch screen until
   the app is reinstalled.
-- iPhones don't show their UDID; the
-  device ID page (`tools/udid`) gets it
-  through a profile service.
+- For iPhone registration use the
+  [shared UDID finder](https://ios-template-tools.yasinsonui.workers.dev/udid).
 - Data on a phone uploads only once the
   schema is in Production and the app
   runs (after the deploy, open the app).
-- Cloudflare's preview builds ignore
-  watch paths, so they're off; CI
-  previews the Worker instead
-  (`worker-preview.yml`).
 
 ## Hand checks
 - Done (owner's phone, TestFlight build
