@@ -67,7 +67,8 @@ Once, also register the schema app's ID:
 ## 4. Check signing
 
 Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
-on a trusted branch to check the signed
+on a trusted branch. The template adds
+the Swift helper and checks the exported
 Development app. No IPA is distributed.
 Stop here until a private installation
 path is available. The steps below only
@@ -81,8 +82,9 @@ apply after a verified private install.
    installed), then restart and confirm.
 2. Open **One Hundo Schema** on Wi-Fi,
    signed in to iCloud, and keep it open
-   for a minute before checking the
-   Development schema.
+   until it says **Check CloudKit
+   Console**. If an error appears,
+   resolve it before deploying.
 
 ## 6. Check and deploy
 1. In Safari open icloud.developer.apple.com

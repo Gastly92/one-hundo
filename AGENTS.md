@@ -61,8 +61,10 @@ Before a release: `docs/RELEASE.md`.
   `compiled-strings` (the same in both
   callers), and TestFlight's
   `entitlements` and `build-settings`.
-  `schema-build.yml` and
-  `translations.yml` stay here and run the
+  `schema-build.yml` calls the template's
+  `app-schema.yml`, which supplies the
+  Swift helper only for schema builds.
+  `translations.yml` runs the
   shared scripts from `.ci` (the
   template's `actions/ci`), and
   `.github/art/` holds this app's icon

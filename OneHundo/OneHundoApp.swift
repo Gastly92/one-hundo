@@ -11,9 +11,6 @@ struct OneHundoApp: App {
     launch = AppLaunch(
       arguments: info.arguments
     )
-    #if CLOUDKIT_SCHEMA
-    CloudKitSchema.start()
-    #endif
     if launch.isUITesting {
       // No UIKit animations (screen pushes,
       // sheets, menus): a long-press that
@@ -25,7 +22,11 @@ struct OneHundoApp: App {
 
   var body: some Scene {
     WindowGroup {
+      #if CLOUDKIT_SCHEMA
+      SchemaProgress()
+      #else
       content
+      #endif
     }
   }
 
@@ -54,3 +55,28 @@ struct OneHundoApp: App {
     }
   }
 }
+
+#if CLOUDKIT_SCHEMA
+private struct SchemaProgress: View {
+  @State private var status = "Uploading…"
+
+  var body: some View {
+    Text(verbatim: status)
+      .padding()
+      .task {
+        do {
+          try await Task.detached {
+            try CloudKitSchema.upload(
+              models: [
+                Challenge.self, Attempt.self
+              ]
+            )
+          }.value
+          status = "Check CloudKit Console"
+        } catch {
+          status = error.localizedDescription
+        }
+      }
+  }
+}
+#endif
