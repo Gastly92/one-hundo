@@ -10,9 +10,10 @@ concurrency:
 
 jobs:
   build:
-    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@4eb62325fba26056f54a15819ea589fc6a7f75e7
+    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@b60d6b33a74262e75e0a9f0e47a695fd08b12efc
     with:
       bundle: com.gastly92.onehundo.schema
+      container: iCloud.com.gastly92.onehundo
       title: One Hundo Schema
     secrets:
       APPLE_TEAM_ID: >-

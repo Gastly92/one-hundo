@@ -66,10 +66,7 @@ private struct SchemaProgress: View {
       .task {
         do {
           try await Task.detached {
-            let id =
-              "iCloud.com.gastly92.onehundo"
             try CloudKitSchema.upload(
-              container: id,
               models: [
                 Challenge.self, Attempt.self
               ]
