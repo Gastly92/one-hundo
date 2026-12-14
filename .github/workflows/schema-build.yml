@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@e408ccb0e327d5b63933c90d39beffe738ce674f
+    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@d067e4df56cfcb16e1c00141f615a57f7d856f7a
     with:
       deliver: ${{ inputs.install }}
       bundle: com.gastly92.onehundo.schema
