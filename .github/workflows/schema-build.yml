@@ -1,5 +1,11 @@
 name: Schema build
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      install:
+        description: Prepare private install
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -10,12 +16,17 @@ concurrency:
 
 jobs:
   build:
-    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@v2.3.0
+    uses: Gastly92/ios-template/.github/workflows/app-schema.yml@e408ccb0e327d5b63933c90d39beffe738ce674f
     with:
+      deliver: ${{ inputs.install }}
       bundle: com.gastly92.onehundo.schema
       container: iCloud.com.gastly92.onehundo
       title: One Hundo Schema
     secrets:
+      R2_ACCESS_KEY_ID: >-
+        ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: >-
+        ${{ secrets.R2_SECRET_ACCESS_KEY }}
       APPLE_TEAM_ID: >-
         ${{ secrets.APPLE_TEAM_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

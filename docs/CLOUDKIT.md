@@ -26,13 +26,13 @@ new fields, never renamed or removed).
 
 ## 1. Check the current limits
 
-The workflow only checks signing.
+By default it only checks signing.
 It deletes the build on the runner.
 An ad hoc profile can include registered
 device IDs. Never publish the IPA to a
 public release or Actions artifact.
-Installation is on hold until private
-delivery is verified on a phone.
+Private delivery is experimental until
+verified on the registered iPhone.
 
 ## 2. Get the device ID
 Skip this if the phone is registered.
@@ -64,15 +64,37 @@ Once, also register the schema app's ID:
 4. Tick **Push Notifications**.
 5. **Continue** → **Register**.
 
-## 4. Check signing
+## 4. Prepare the private install
 
 Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
 on a trusted branch. The template adds
 the Swift helper and checks the exported
-Development app. No IPA is distributed.
-Stop here until a private installation
-path is available. The steps below only
-apply after a verified private install.
+Development app. For a signing check
+leave **Prepare private install** off.
+
+For an install, check that the
+[private R2 bucket](https://dash.cloudflare.com/?to=/:account/r2/overview)
+has public access disabled and the
+one-day deletion rule enabled. Follow
+the [template guide](https://github.com/Gastly92/ios-template/blob/main/docs/SCHEMA.md)
+for credentials and Worker setup.
+
+1. Select **Prepare private install**.
+   Run it once. Find the install file
+   prefix in the successful run summary.
+2. In Safari, open R2 and download the
+   matching text file from
+   `ios-template-schema-builds` to
+   On My iPhone. Keep it private. Anyone
+   with it can download the build until
+   the links expire after 15 minutes.
+3. In [the schema picker](https://ios-template-tools.yasinsonui.workers.dev/schema)
+   select that file. Verify the bucket,
+   tap **Install schema app** and check
+   the prompt names One Hundo Schema.
+   If expired, run a new build.
+4. Delete the local file. The lifecycle
+   rule cleans up R2 separately.
 
 ## 5. Run it once
 1. iOS opens ad hoc apps only with
