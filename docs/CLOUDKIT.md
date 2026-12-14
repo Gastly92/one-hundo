@@ -26,7 +26,7 @@ new fields, never renamed or removed).
 
 ## 1. Check the current limits
 
-The shared workflow only checks signing.
+The workflow only checks signing.
 It deletes the build on the runner.
 An ad hoc profile can include registered
 device IDs. Never publish the IPA to a
@@ -36,8 +36,8 @@ delivery is verified on a phone.
 
 ## 2. Get the device ID
 Skip this if the phone is registered.
-Open the [tools Worker](https://github.com/Gastly92/ios-template/tree/main/tools/worker)
-in Safari and choose **Find your UDID**.
+Open [Find your UDID](https://ios-template-tools.yasinsonui.workers.dev/udid)
+in Safari.
 Follow the instructions to check the
 unsigned profile and copy the ID.
 Remove any remaining profile in Settings
@@ -45,7 +45,7 @@ Remove any remaining profile in Settings
 
 ## 3. Register the iPhone
 1. Open
-   developer.apple.com/account/resources/devices.
+   [Devices](https://developer.apple.com/account/resources/devices/list).
 2. Tap **+**, platform **iOS**, a name
    (e.g. "My iPhone"), and paste the ID.
 3. **Continue** → **Register**.

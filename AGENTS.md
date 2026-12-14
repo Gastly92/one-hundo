@@ -61,8 +61,10 @@ Before a release: `docs/RELEASE.md`.
   `compiled-strings` (the same in both
   callers), and TestFlight's
   `entitlements` and `build-settings`.
-  `schema-build.yml` and
-  `translations.yml` stay here and run the
+  `schema-build.yml` calls the template's
+  `app-schema.yml`, which supplies the
+  Swift helper only for schema builds.
+  `translations.yml` runs the
   shared scripts from `.ci` (the
   template's `actions/ci`), and
   `.github/art/` holds this app's icon
@@ -595,19 +597,8 @@ Before a release: `docs/RELEASE.md`.
   adds a field needs the one-off ad hoc
   build again and the owner's deploy
   (`docs/CLOUDKIT.md`).
-- The template's app-schema.yml supplies
-  the Swift helper at build time. Only
-  check signing. Never publish ad hoc
-  IPAs publicly. The legacy installer
-  below must not be used for delivery.
-- `tools/udid` is a Cloudflare Worker
-  (deployed by Cloudflare from `main`,
-  root directory `tools/udid`): it shows
-  an iPhone's device ID to register it,
-  and `/install` serves the schema build.
-  Test changes with `node` and sample
-  requests before pushing (CI runs
-  `tools/udid/test.mjs`). Pull requests
-  that change it get a preview from
-  `worker-preview.yml` (a comment with
-  its address) to try on the phone.
+- Use the template's [UDID finder](https://ios-template-tools.yasinsonui.workers.dev/udid)
+  to register an iPhone. Schema builds
+  only verify signing. Never publish an
+  ad hoc IPA publicly. Private delivery
+  is still pending.
