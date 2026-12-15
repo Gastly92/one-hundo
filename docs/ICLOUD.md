@@ -145,8 +145,8 @@ CloudKit's Production environment, which
 only takes record types and fields first
 made in Development and deployed. With no
 Mac, a one-off ad hoc build makes them
-when installed. The workflow only checks
-signing until private delivery is ready
+when installed. The workflow checks
+signing and can prepare a private install
 (`docs/CLOUDKIT.md`).
 Deployed to Production on 2026-11-08:
 `CD_Challenge` (29 fields) and

@@ -599,6 +599,7 @@ Before a release: `docs/RELEASE.md`.
   (`docs/CLOUDKIT.md`).
 - Use the template's [UDID finder](https://ios-template-tools.yasinsonui.workers.dev/udid)
   to register an iPhone. Schema builds
-  only verify signing. Never publish an
-  ad hoc IPA publicly. Private delivery
-  is still pending.
+  check signing by default. Only enable
+  private R2 delivery when requested.
+  Never publish an ad hoc IPA or share
+  the install file or signed links.

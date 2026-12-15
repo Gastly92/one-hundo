@@ -24,15 +24,21 @@ Do this again whenever a schema version
 adds a field (Production can only grow:
 new fields, never renamed or removed).
 
-## 1. Check the current limits
+## 1. Choose a signing check or install
 
-The workflow only checks signing.
-It deletes the build on the runner.
+By default the workflow checks signing
+and deletes the build on the runner.
 An ad hoc profile can include registered
 device IDs. Never publish the IPA to a
 public release or Actions artifact.
-Installation is on hold until private
-delivery is verified on a phone.
+
+[Run #6](https://github.com/Gastly92/one-hundo/actions/runs/49464338894)
+verified private R2 delivery. The app
+installed on a registered iPhone and
+reached **Check CloudKit Console**.
+The 15-minute limit applies only to
+installation. Once installed, the app
+can run after the links expire.
 
 ## 2. Get the device ID
 Skip this if the phone is registered.
@@ -64,15 +70,37 @@ Once, also register the schema app's ID:
 4. Tick **Push Notifications**.
 5. **Continue** → **Register**.
 
-## 4. Check signing
+## 4. Prepare the private install
 
 Run [Schema build](https://github.com/Gastly92/one-hundo/actions/workflows/schema-build.yml)
 on a trusted branch. The template adds
 the Swift helper and checks the exported
-Development app. No IPA is distributed.
-Stop here until a private installation
-path is available. The steps below only
-apply after a verified private install.
+Development app. For a signing check
+leave **Prepare private install** off.
+
+For an install, check that the
+[private R2 bucket](https://dash.cloudflare.com/?to=/:account/r2/overview)
+has public access disabled and the
+one-day deletion rule enabled. Follow
+the [template guide](https://github.com/Gastly92/ios-template/blob/main/docs/SCHEMA.md)
+for credentials and Worker setup.
+
+1. Select **Prepare private install**.
+   Run it once. Find the install file
+   prefix in the successful run summary.
+2. In Safari, open R2 and download the
+   matching text file from
+   `ios-template-schema-builds` to
+   On My iPhone. Keep it private. Anyone
+   with it can download the build until
+   the links expire after 15 minutes.
+3. In [the schema picker](https://ios-template-tools.yasinsonui.workers.dev/schema)
+   select that file. Verify the bucket,
+   tap **Install schema app** and check
+   the prompt names One Hundo Schema.
+   If expired, run a new build.
+4. Delete the local file. The lifecycle
+   rule cleans up R2 separately.
 
 ## 5. Run it once
 1. iOS opens ad hoc apps only with
@@ -86,7 +114,12 @@ apply after a verified private install.
    Console**. If an error appears,
    resolve it before deploying.
 
-## 6. Check and deploy
+## 6. Check and deploy schema changes
+
+For an installer test with no schema
+changes, skip to cleanup. Only deploy
+when adding new record types or fields.
+
 1. In Safari open icloud.developer.apple.com
    → **CloudKit Database** (the desktop
    site, via **aA**, if it's cramped).
@@ -104,6 +137,5 @@ apply after a verified private install.
 ## 7. Clean up
 Delete **One Hundo Schema** from the
 phone, and turn Developer Mode off again
-if you like (another restart). One Hundo
-itself was never touched, and syncs from
-now on.
+if you like (another restart). Keep the
+regular One Hundo app installed.
