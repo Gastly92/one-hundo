@@ -24,15 +24,21 @@ Do this again whenever a schema version
 adds a field (Production can only grow:
 new fields, never renamed or removed).
 
-## 1. Check the current limits
+## 1. Choose a signing check or install
 
-By default it only checks signing.
-It deletes the build on the runner.
+By default the workflow checks signing
+and deletes the build on the runner.
 An ad hoc profile can include registered
 device IDs. Never publish the IPA to a
 public release or Actions artifact.
-Private delivery is experimental until
-verified on the registered iPhone.
+
+[Run #6](https://github.com/Gastly92/one-hundo/actions/runs/49464338894)
+verified private R2 delivery. The app
+installed on a registered iPhone and
+reached **Check CloudKit Console**.
+The 15-minute limit applies only to
+installation. Once installed, the app
+can run after the links expire.
 
 ## 2. Get the device ID
 Skip this if the phone is registered.
@@ -108,7 +114,12 @@ for credentials and Worker setup.
    Console**. If an error appears,
    resolve it before deploying.
 
-## 6. Check and deploy
+## 6. Check and deploy schema changes
+
+For an installer test with no schema
+changes, skip to cleanup. Only deploy
+when adding new record types or fields.
+
 1. In Safari open icloud.developer.apple.com
    → **CloudKit Database** (the desktop
    site, via **aA**, if it's cramped).
@@ -126,6 +137,5 @@ for credentials and Worker setup.
 ## 7. Clean up
 Delete **One Hundo Schema** from the
 phone, and turn Developer Mode off again
-if you like (another restart). One Hundo
-itself was never touched, and syncs from
-now on.
+if you like (another restart). Keep the
+regular One Hundo app installed.
