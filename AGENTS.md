@@ -8,6 +8,9 @@ Claude-specific tools and hooks.
 For pull request work, follow
 [REVIEWING.md](REVIEWING.md):
 @REVIEWING.md
+When authoring a pull request, follow
+[WORKFLOW.md](WORKFLOW.md):
+@WORKFLOW.md
 
 Use your agent's default branch prefix
 and target main. Push to your own branch.
