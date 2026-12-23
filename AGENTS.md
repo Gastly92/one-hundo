@@ -11,6 +11,9 @@ For pull request work, follow
 When authoring a pull request, follow
 [WORKFLOW.md](WORKFLOW.md):
 @WORKFLOW.md
+For local time and notifications, follow
+[PREFERENCES.md](PREFERENCES.md):
+@PREFERENCES.md
 
 Use your agent's default branch prefix
 and target main. Push to your own branch.
