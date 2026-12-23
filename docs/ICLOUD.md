@@ -81,6 +81,10 @@ CloudKit schema: `docs/CLOUDKIT.md`.
   `date` for 1.0 data); same moment: the
   higher count. A challenge's copies keep
   one copy's settings (no edit times).
+  This covers separate records only: two
+  phones editing the same attempt is
+  settled by iCloud (the last upload
+  wins; see Hand checks).
 - **Why `copyID`**: every device merges
   on its own, maybe at the same moment.
   Two devices keeping different copies
@@ -210,11 +214,31 @@ means the app has synced at least once.
   picture, then the challenges, with no
   welcome screen in between; dark mode
   checked.
-- Pending: two phones (an iPhone 12 on
-  the same Apple ID): first download,
-  changes both ways, and the same day
-  logged on both while one is offline
-  (one entry, the later one).
+- Done (App Store 1.1.1): installed
+  over the TestFlight build with the
+  data kept.
+- Done (two phones, an iPhone 12 on the
+  same Apple ID, App Store 1.1.1):
+  - A challenge deleted on the iPhone 12
+    went from the main phone too.
+  - A day already logged, then changed
+    on both phones while the iPhone 12
+    was offline (5 there first, 8 on the
+    main phone after): once it was back
+    online both showed 5, after
+    reopening the app on the main phone.
+    Both edits were to the same record,
+    so iCloud chose: the edit that
+    reaches it last wins, not the one
+    made last. The merge (`loggedAt`)
+    only runs on two separate entries
+    for a day. Left as it is (owner's
+    call): rare, and nothing is lost but
+    the newer number.
+- Not done: two separate entries for one
+  day from two phones (each logging a day
+  for the first time while one is
+  offline; unit tested).
 - Not done: duplicates from a restored
   backup (unit tested).
 
