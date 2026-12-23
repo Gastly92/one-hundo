@@ -81,10 +81,13 @@ CloudKit schema: `docs/CLOUDKIT.md`.
   `date` for 1.0 data); same moment: the
   higher count. A challenge's copies keep
   one copy's settings (no edit times).
-  This covers separate records only: two
-  phones editing the same attempt is
-  settled by iCloud (the last upload
-  wins; see Hand checks).
+  This covers separate records only
+  (`keeper` needs more than one). Two
+  phones editing the same attempt
+  (`logAttempt` changes a logged day in
+  place) is left to iCloud, which can
+  replace a newer count with an older
+  one (see Hand checks).
 - **Why `copyID`**: every device merges
   on its own, maybe at the same moment.
   Two devices keeping different copies
@@ -228,13 +231,15 @@ means the app has synced at least once.
     online both showed 5, after
     reopening the app on the main phone.
     Both edits were to the same record,
-    so iCloud chose: the edit that
-    reaches it last wins, not the one
-    made last. The merge (`loggedAt`)
-    only runs on two separate entries
-    for a day. Left as it is (owner's
-    call): rare, and nothing is lost but
-    the newer number.
+    so the conflict was left to iCloud,
+    and the older count replaced the
+    newer one. (One test: it doesn't
+    show how iCloud chooses.) The merge
+    (`loggedAt`) only runs on two
+    separate entries for a day. Left as
+    it is (owner's call): rare, and
+    nothing is lost but the newer
+    number.
 - Not done: two separate entries for one
   day from two phones (each logging a day
   for the first time while one is
