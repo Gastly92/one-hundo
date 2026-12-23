@@ -296,7 +296,7 @@ Before a release: `docs/RELEASE.md`.
   device") before any test ran (it boots a
   freshly picked one first); it adds a
   warning and a summary line.
-  `LocalizationTests` reads each screen in
+  `LocalizationCheck` reads each screen in
   one accessibility snapshot, not element
   by element: hundreds of separate queries
   a screen timed out when a runner
@@ -316,25 +316,44 @@ Before a release: `docs/RELEASE.md`.
   the whole run (measured in
   gastly92/novarena PR #33), so UI tests
   launch as little as they can. With
-  `-screenJumps`, `ScreenHost` shows a
-  hidden toggle (`ScreenJumps`) opening a
-  button for each screen, which resets
-  the sample data for it
+  `-screenJumps`, `ScreenHost`'s
+  `screenJumps` shows a hidden toggle
+  opening a button for each screen, which
+  resets the sample data for it
   (`AppLaunch.reset`, as a launch on it
   would) and builds it afresh. UI tests
   open a screen with `App.show(screen)`:
   the first launches, the rest jump
-  within that app, launching again only
-  if a jump fails (e.g. a sheet left
-  open). Tests of the whole app start
-  from `.tabs` (sample data) or
+  within that app, launching again
+  (logged) only if a jump fails (e.g. a
+  sheet left open). Tests of the whole
+  app start from `.tabs` (sample data) or
   `.tabsEmpty`; one test of the empty
   list keeps a real first launch, the
   app's normal path.
-  `LocalizationTests` checks every screen
-  in one launch the same way; only the
-  store error, which needs a store that
-  failed at launch, gets its own.
+  `LocalizationCheck` checks every screen
+  in one launch the same way and fails a
+  screen whose jump fails; only the store
+  error, which needs a store that failed
+  at launch, gets its own. A test of the
+  jump itself uses `App.jump`, which
+  fails if the app was launched instead
+  (`JumpTests`). When a screen depends on
+  something new (a setting, a file),
+  reset it in `AppLaunch.reset` too.
+- The jumps (`screenJumps`, for the app)
+  and `ScreenJumping` and
+  `LocalizationCheck` (for UI tests) are
+  the template's `Screens` package,
+  which `project.yml` lists from `.ci`
+  (the template's `.github` at the
+  release this repo pins), so a release
+  bump brings its fixes; never edit it
+  in `.ci`. The app keeps what's its
+  own: `ScreenID` (`Sendable`, and
+  `Jumpable` in `ScreenHost.swift`),
+  what a jump resets and the check's
+  allow-lists.
   Don't end a UI test, or a step of
   one, with `app.terminate()`:
   the next launch closes the app anyway,
@@ -396,11 +415,20 @@ Before a release: `docs/RELEASE.md`.
   while the label is on, success once
   it's off. `snapshot-status.yml` sets it
   on every push and on the label's
-  events (on `pull_request`: GitHub
-  blocks `pull_request_target` on public
-  repos by default. A fork's PR gets no
-  status, its token being read-only:
-  merge one by bypassing the ruleset),
+  events, by calling the template's
+  `app-status.yml` pinned to a release
+  (as job `Status`), so a fix to it
+  comes with the bump PR (on
+  `pull_request`: GitHub blocks
+  `pull_request_target` on public repos
+  by default. A fork's PR gets a
+  read-only token, which can't set the
+  status: there the caller's `pass` job
+  passes a check named `Snapshots`
+  instead, which the ruleset takes as it
+  takes the status, so a fork's PR
+  merges without a bypass; recording
+  from a fork isn't supported),
   and the `Release the
   merge` job when a recording ends.
   Pending, not failed, so no run fails

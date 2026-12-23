@@ -1,3 +1,4 @@
+import ScreenTests
 import XCTest
 
 /// The app under test.
@@ -30,7 +31,7 @@ extension XCUIApplication {
     app.launchEnvironment["TZ"] = "UTC"
     // This launch replaces the app `show`
     // jumps within.
-    jumping = nil
+    ScreenJumping.forget()
     app.launch()
     return app
   }
@@ -48,78 +49,63 @@ extension XCUIApplication {
     return start(arguments: show + arguments)
   }
 
-  /// The launch argument that gives the app
-  /// its hidden screen buttons
-  /// (`ScreenHost`).
-  static let jumps = ["-screenJumps"]
-
-  /// The hidden button that shows `screen`.
-  static func jumpID(
-    _ screen: ScreenID
-  ) -> String {
-    "show-\(screen.rawValue)"
-  }
-
-  /// The hidden toggle that opens the jump
-  /// buttons; its value is "<screen>
-  /// <jumps>".
-  static let jumpsID = "jumps"
-
-  /// Shows `screen` with its hidden button:
-  /// opens the jump buttons, taps it, and
-  /// waits until the toggle names it with a
-  /// new count. False if any step fails
-  /// (e.g. a sheet covers the toggle).
-  @MainActor
-  func jump(to screen: ScreenID) -> Bool {
-    let toggle = buttons[Self.jumpsID]
-    guard toggle.exists, toggle.isHittable
-    else { return false }
-    let before = toggle.value as? String
-    toggle.tap()
-    let target = buttons[Self.jumpID(screen)]
-    guard target.appears() else {
-      return false
-    }
-    target.tap()
-    let match = NSPredicate(
-      format: "identifier == %@ AND "
-        + "value BEGINSWITH %@ AND "
-        + "value != %@",
-      Self.jumpsID,
-      "\(screen.rawValue) ",
-      before ?? ""
-    )
-    return buttons.matching(match)
-      .firstMatch
-      .appears()
-  }
-
-  /// The app launched by `show`, which
-  /// later `show`s jump within.
-  @MainActor
-  private static var jumping: App?
-
   /// Shows `screen` with its sample data,
   /// as a launch on it would: by a jump in
-  /// the app an earlier `show` launched, or
-  /// with a new launch if there's none or
-  /// the jump fails. A launch takes 10-15 s
-  /// on CI's busy runners.
+  /// the app an earlier `show` launched (a
+  /// launch takes 10-15 s on CI), or with
+  /// a new launch when there's none or the
+  /// jump fails, which is logged (the
+  /// template's `ScreenJumping`).
   @MainActor
   static func show(
     _ screen: ScreenID
   ) -> XCUIApplication {
-    if let app = jumping,
-      app.jump(to: screen) {
-      return app
+    ScreenJumping.show(screen.rawValue) {
+      start(
+        screen: screen,
+        arguments: ScreenJumping.arguments
+      )
     }
-    let app = start(
-      screen: screen,
-      arguments: jumps
+  }
+
+  /// Shows `screen` as `show` does, but
+  /// only by a jump within `app`, for
+  /// tests of the jump itself: fails when
+  /// the jump failed and `show` launched
+  /// the app instead, as a launch's count
+  /// of jumps starts again at 0.
+  @MainActor
+  @discardableResult
+  static func jump(
+    to screen: ScreenID,
+    in app: XCUIApplication,
+    file: StaticString = #filePath,
+    line: UInt = #line
+  ) -> XCUIApplication {
+    let before = app.jumps ?? 0
+    let shown = show(screen)
+    XCTAssertEqual(
+      shown.jumps,
+      before + 1,
+      "No jump to \(screen.rawValue)",
+      file: file,
+      line: line
     )
-    jumping = app
-    return app
+    return shown
+  }
+
+  /// The jumps so far in this launch,
+  /// from the hidden jump toggle (its
+  /// value: "tabs 2"), or nil without it.
+  @MainActor
+  var jumps: Int? {
+    let toggle = buttons["jumps"]
+    guard toggle.exists,
+      let value = toggle.value as? String,
+      let count = value
+        .split(separator: " ").last
+    else { return nil }
+    return Int(count)
   }
 
   /// A static text, by label or identifier.

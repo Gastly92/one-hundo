@@ -11,8 +11,11 @@
 /// add a case here and show it in
 /// `ScreenHost`; CI (`check-screens.sh`)
 /// fails if a view in `Views/Screens/` isn't
-/// shown there.
-enum ScreenID: String, CaseIterable {
+/// shown there. `Sendable`, which the
+/// hidden jump buttons need (`Jumpable`,
+/// in `ScreenHost.swift`).
+enum ScreenID: String, CaseIterable,
+  Sendable {
   case welcome, challengeList
   // A fresh install waiting for iCloud:
   // the launch logo, then (data there, but
@@ -36,18 +39,4 @@ enum ScreenID: String, CaseIterable {
   case goalReached, newGoal, logCalendar
   case challengeSettings, customSettings
   case storeError
-
-  /// Every screen, in rows of `size`
-  /// (`ScreenHost`'s hidden jump buttons).
-  static func rows(
-    of size: Int
-  ) -> [[Self]] {
-    let all = allCases
-    return stride(
-      from: 0, to: all.count, by: size
-    ).map { start in
-      let end = min(start + size, all.count)
-      return Array(all[start..<end])
-    }
-  }
 }
