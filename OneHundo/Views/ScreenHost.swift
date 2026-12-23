@@ -1,3 +1,4 @@
+import ScreenJumps
 import SwiftData
 import SwiftUI
 
@@ -9,14 +10,22 @@ import SwiftUI
 /// (`check-screens.sh`) fails otherwise.
 struct ScreenHost: View {
   @State private var screen: ScreenID
-  /// Counts jumps, so jumping to the screen
-  /// already shown builds it afresh too.
+  /// Counts jumps, so a jump runs `body`
+  /// again even to the screen already
+  /// shown: `page` hands views the sample
+  /// challenges, and the ones from before
+  /// the jump are deleted.
   @State private var jumps = 0
   /// For UI tests: hidden buttons, one a
   /// screen, that show it afresh, with its
   /// sample data, without relaunching the
-  /// app (a launch takes 10-15 s on CI).
+  /// app (a launch takes 10-15 s on CI;
+  /// `screenJumps`, from the template's
+  /// package).
   let jumpable: Bool
+
+  @Environment(\.modelContext)
+  private var context
 
   @Query(sort: \Challenge.createdDate)
   private var challenges: [Challenge]
@@ -89,15 +98,20 @@ struct ScreenHost: View {
 
   var body: some View {
     // Built afresh on each jump, so no
-    // state carries over.
+    // state carries over. The jump takes
+    // the screen down, then resets the
+    // sample data as a launch on the new
+    // one would.
     page
-      .id("\(screen.rawValue) \(jumps)")
-      .overlay(alignment: .topLeading) {
-        if jumpable {
-          ScreenJumps(
-            screen: $screen, jumps: $jumps
-          )
-        }
+      .id(jumps)
+      .screenJumps(
+        jumpable,
+        screen: $screen
+      ) { target in
+        try? AppLaunch.reset(
+          context, for: target
+        )
+        jumps += 1
       }
   }
 
@@ -285,3 +299,7 @@ struct ScreenHost: View {
     }
   }
 }
+
+/// UI tests jump between the screens
+/// within one launch (`screenJumps`).
+extension ScreenID: Jumpable {}
