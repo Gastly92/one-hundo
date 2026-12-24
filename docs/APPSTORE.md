@@ -93,8 +93,9 @@ rather than describing it (Apple's
 
 `docs/appstore/header.png` (5244 × 2950),
 the product page header on iOS 27 and
-later: the light icon's ring, "One Hundo"
-and the subtitle on the icon's gradient,
+later: the icon's ring in glowing white,
+"One Hundo" and the subtitle on a
+blue-to-purple gradient,
 all in the centre so no device crops it.
 Drawn by `.github/art/app-header.sh`;
 run it again if the subtitle changes.

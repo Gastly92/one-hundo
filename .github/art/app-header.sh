@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Draws the App Store product page header
 # (docs/appstore/header.png, 5244 x 2950):
-# the light app icon's glowing white ring
+# the app icon's ring in glowing white
 # and "100", then "One Hundo" and the
-# subtitle, on the icon's gradient. All of
+# subtitle, on a deeper blue-to-purple
+# gradient than the icon's. All of
 # it sits in the middle, inside the widest
 # crop (3840 x 1646's shape), as Apple's
 # asset guidance asks. Needs ImageMagick 6

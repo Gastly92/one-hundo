@@ -63,11 +63,14 @@ the built-in ones (no form tips).
 
 ## Look
 
-- App icon: a ring with "100" inside. In
-  dark mode it's a neon ring (light blue
-  into purple) glowing on black; in light
-  mode it's inverted, a glowing white ring
-  on that blue-to-purple gradient. A gray
+- App icon: a ring with "100" inside, a
+  neon ring (light blue into purple)
+  glowing on black. It's the same in
+  light and dark mode (1.2.2; before, a
+  white ring on the gradient was the
+  default, which iOS shows even in dark
+  mode unless dark icons are turned on
+  in the Home Screen's settings). A gray
   tinted version is colored by iOS.
 - Accent (buttons, today in the calendar):
   a neon violet, deeper in light mode so
@@ -378,9 +381,9 @@ learned building it: `docs/ICLOUD.md`.
   30 s); a "yes" after the logo's 3 s
   adds the note too.
 - The launch screen shows the app's ring
-  and "100": in light mode on the icon's
+  and "100": in light mode in white on a
   blue-to-purple gradient filling the
-  screen, in dark mode as the dark icon
+  screen, in dark mode as the icon
   on black.
   Challenges that arrive replace it.
   (1.1.1)
