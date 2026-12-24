@@ -1,14 +1,13 @@
 #!/usr/bin/env bash
 # Draws the app icon: a ring with "100"
-# inside, in the three versions iOS shows:
-# light (a white ring on light blue to
-# purple), dark (that gradient as a neon
-# ring on black) and tinted (gray, which
-# iOS colors). Needs ImageMagick 6 and the
-# Inter Display Bold font (both in the
-# cloud session). Run from the repo root
-# after changing the design; it overwrites
-# the PNGs.
+# inside. The default and the dark icon
+# are the same: a neon ring (light blue
+# into purple) on black. The tinted one is
+# gray, which iOS colors. Needs
+# ImageMagick 6 and the Inter Display Bold
+# font (both in the cloud session). Run
+# from the repo root after changing the
+# design; it overwrites the PNGs.
 set -euo pipefail
 
 font="${ICON_FONT:-/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf}"
@@ -74,28 +73,12 @@ convert -size "${size}x$size" \
 label "$tmp/dark.png" white \
   "$out/AppIcon-Dark.png"
 
-# Light: inverted. A white ring glowing on
-# deeper colors (white reads better on
-# them than on the dark icon's neon).
-convert -size "${size}x$size" \
-  -define gradient:angle=135 \
-  gradient:'#00B4F0-#8B2CF5' "$tmp/deep.png"
-convert -size "${size}x$size" \
-  xc:'rgba(255,255,255,0)' -fill none \
-  -stroke white -strokewidth "$width" \
-  -draw "$circle" "$tmp/white.png"
-# The glow: white, with the blurred ring
-# as its opacity.
-convert -size "${size}x$size" xc:white \
-  \( "$tmp/mask.png" -blur 0x34 \
-  -evaluate multiply 0.75 \) \
-  -alpha off -compose CopyOpacity \
-  -composite "$tmp/glow.png"
-convert "$tmp/deep.png" \
-  "$tmp/glow.png" -composite \
-  "$tmp/white.png" -composite \
-  "$tmp/light.png"
-label "$tmp/light.png" white \
+# The same picture is the default icon:
+# iOS shows the default even in dark mode
+# unless dark icons are turned on in the
+# Home Screen's settings, and the neon
+# ring is the app's look.
+cp "$out/AppIcon-Dark.png" \
   "$out/AppIcon.png"
 
 # Tinted: white on black; iOS colors it.

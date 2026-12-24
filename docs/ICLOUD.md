@@ -117,9 +117,10 @@ CloudKit schema: `docs/CLOUDKIT.md`.
 - Reminder settings sync (not per
   device).
 - A fresh install shows no message while
-  it waits, just the launch picture (the
-  icon's gradient with the ring in light
-  mode, the dark icon on black in dark).
+  it waits, just the launch picture (a
+  blue-to-purple gradient with the ring
+  in light mode, the icon on black in
+  dark).
   Most apps don't mention syncing for a
   second or two; iCloud only comes up in
   the slow case's note. No buttons to
