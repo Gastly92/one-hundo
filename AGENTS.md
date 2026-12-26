@@ -48,79 +48,67 @@ Before a release: `docs/RELEASE.md`.
 - This container is Linux: nothing
   Swift/Xcode builds locally. CI is the
   compiler.
-- CI comes from `gastly92/ios-template`:
-  `ios-build.yml` and
-  `record-snapshots.yml` call its
+- CI is shared. `ios-build.yml` and
+  `record-snapshots.yml` call the template's
   `app-ci.yml`, `testflight.yml` its
-  `app-upload.yml` and `pages.yml` its
-  `app-pages.yml`, pinned to a release
-  (`@v2.0.1`), with its
-  `.github/scripts` at that release
-  (`.ci`, which `.github/setup-ci.sh`
-  fetches and `.github/scripts` links to;
-  neither is committed). Its docs (e.g.
-  `docs/SNAPSHOT-APP.md`,
-  `docs/IOS-UPDATES.md`) are this app's
-  guides too. A CI or script fix is made
-  there and reaches here as a Dependabot
-  PR moving every pin to the new release:
-  check its CI and the release notes; the
-  owner merges. This app turns on the
-  shared settings: `ui-tests` and
-  `compiled-strings` (the same in both
-  callers), and TestFlight's
+  `app-upload.yml`, `pages.yml` its
+  `app-pages.yml` and `snapshot-status.yml`
+  its `app-status.yml`, all pinned to one
+  release of `Gastly92/ios-template`, and run
+  its scripts at that release from `.ci`. The
+  pin is whatever `ios-build.yml` says
+  (`app-ci.yml@v...`): read it there, as a
+  version written in a doc goes stale. A CI
+  or script fix is made in the template and
+  reaches here as a Dependabot PR moving
+  every pin to the new release: check its CI
+  and the release notes; the maintainer
+  merges.
+- How that CI works is the template's to
+  explain, at the release pinned, not this
+  file's: the jobs and test sessions, what a
+  docs-only PR or push skips, when a run
+  reuses an earlier one, which stalls get a
+  second try, how images are recorded and
+  what holds a merge. Read its `AGENTS.md`
+  ("Building") and `docs/` at that release,
+  `docs/CI-REUSE.md` above all. After running
+  `.github/setup-ci.sh`:
+
+  ```sh
+  git -C .ci show HEAD:AGENTS.md
+  git -C .ci show HEAD:docs/CI-REUSE.md
+  ```
+
+  or open the tag on GitHub. A green check
+  alone doesn't say a build was tested: read
+  the run's summary, and report reuse as
+  WORKFLOW.md says.
+- This app's settings: `ui-tests`
+  (`DetailScreenTests`, `CustomFormTests`,
+  `SettingsTests`) and `compiled-strings`,
+  the same in `ios-build.yml` and
+  `record-snapshots.yml`, and TestFlight's
   `entitlements` and `build-settings`.
+  `parallel` is off, as the account's few
+  Macs queue, so one Mac runs every session;
+  with it on, check `main` and `ui` stay
+  balanced when adding a slow UI test class.
   `schema-build.yml` calls the template's
-  `app-schema.yml`, which supplies the
-  Swift helper only for schema builds.
-  `translations.yml` runs the
-  shared scripts from `.ci` (the
-  template's `actions/ci`), and
-  `.github/art/` holds this app's icon
-  and header drawing.
-- `.github/workflows/ios-build.yml` runs on
-  every PR and push to `main` (macOS
-  runners: GitHub's `xcode-27` image, as
-  App Store Connect refuses builds from
-  an older SDK from April 2027; the next
-  Xcode comes with a template release,
-  and this app's own workflows'
-  `runs-on` change with it, listing the
-  label in `.github/actionlint.yaml` if
-  actionlint doesn't know it). It
-  runs in one job, `Build & Test`, on one
-  Mac: it generates the project, builds
-  the tests once and the Release device
-  build, then runs three shards in turn
-  on one simulator (`run-tests.sh`:
-  `main`, `ui` for the heaviest UI test
-  classes, and `localization`), shuts it
-  down and merges their results for
-  coverage. A retry repeats the whole
-  job. (`parallel: true` in both
-  `ios-build.yml` and
-  `record-snapshots.yml` would give each
-  shard its own Mac; One Hundo keeps the
-  default, as the account's few Macs
-  queue.) A push to `main` with the files
-  of a PR (one merged up to date) whose
-  run passed `Build & Test` skips the
-  tests and Release build: they ran on
-  the same files. A docs-only
-  PR skips those jobs, so they still run
-  on `main` after it. The CI summary
-  shows how long building and each shard
-  took.
-  With `parallel` on, check `main` and
-  `ui` stay balanced when adding a slow
-  UI test class (the `ui-tests` setting
-  in `ios-build.yml` and
-  `record-snapshots.yml`).
-  Docs-only PRs (`*.md`, `docs/`, `site/`)
-  skip the macOS jobs. The `CI Gate` job is
-  the single pass/fail check for a PR; keep
-  its name stable. Test steps live in
-  `.github/scripts/run-tests.sh`.
+  `app-schema.yml`, which supplies the Swift
+  helper only for schema builds.
+  `translations.yml` runs the shared scripts
+  from `.ci` (the template's `actions/ci`).
+  This app's own workflows' `runs-on` follow
+  the template's runner image: change them
+  with the release that moves Xcode, listing
+  the label in `.github/actionlint.yaml` if
+  actionlint doesn't know it. `CI Gate`
+  (`gate.sh`, a job of `ios-build.yml`
+  itself) is the single pass/fail check for a
+  PR and needs the shared jobs (`Checks`) and
+  this app's `Entitlements` job; keep its
+  name stable.
 - Tests: `OneHundoTests/` (unit tests for
   logic in `OneHundo/Models/`) and
   `OneHundoUITests/` (XCTest UI tests that
@@ -134,7 +122,7 @@ Before a release: `docs/RELEASE.md`.
   (`Support/`, also compiled into the UI
   tests) and is shown by `ScreenHost`, which
   UI tests open directly with `-showScreen
-  <id>`. CI's `Screen list` job fails if a
+  <id>`. CI's `Screen list` check fails if a
   screen in `Views/Screens/` isn't in
   `ScreenHost`. Screens that need challenges
   are listed in `AppLaunch.seededScreens`
@@ -188,7 +176,7 @@ Before a release: `docs/RELEASE.md`.
     / "2 days") get plural forms in English
     (`one`, `other`); Korean has only
     `other`.
-  - CI's `String catalog` job
+  - CI's `String catalog` check
     (`.github/scripts/check-strings.py`)
     fails on catalog keys no Swift string
     uses any more (delete them with the
@@ -225,14 +213,14 @@ Before a release: `docs/RELEASE.md`.
   rule off in `.swiftlint.yml` with a
   reason. Run `.github/scripts/swiftlint.sh`
   before pushing Swift changes: CI's
-  SwiftLint job runs the same script. It
+  `SwiftLint` check runs the same script. It
   lints in Docker with the version the
   template pins (the session start hook
   prepares it).
 - Lines max 45 chars, so a diff line fits a
   phone in portrait without wrapping. This
   covers docs, YAML and scripts too: CI's
-  `Line length` job runs
+  `Line length` check runs
   `.github/scripts/check-lines.py` (it skips
   URLs, single unbreakable words, Markdown
   tables and code blocks, and files Xcode
@@ -276,47 +264,43 @@ Before a release: `docs/RELEASE.md`.
   its private property defaults as untested;
   give it an explicit `init`.
 - UI tests launch the app with
-  `App.start(seeded:)`; `-uiTesting`
-  turns off UIKit animations, so a
-  long-press never lands on a screen still
-  sliding in (it turns into a tap). No
-  retries or longer waits in UI tests, with
-  one exception: CI's free runners (3
-  cores, no GPU) stall now and then, and a
-  long-press held during a stall reaches
-  the app as a tap. `menuItem` presses
-  again only on that sign (menu missing
-  and the tap's own screen open, given by
-  `ifTapped`), after closing it, up to
-  twice (`stallRetries`), and logs
-  "Long-press read as a tap" in the CI
-  log each time. Any other miss fails.
-  The owner wants 100% coverage kept and
-  accepts retries like this one: tied to
-  a detected stall sign, never blind.
-  Likewise `run-tests.sh` runs a shard once
-  more only when the UI test runner failed
-  to start ("failed to initialize for UI
-  testing") and no UI test ran, or the
-  simulator dropped out ("Unable to find a
-  device") before any test ran (it boots a
-  freshly picked one first); it adds a
-  warning and a summary line.
-  `LocalizationCheck` reads each screen in
-  one accessibility snapshot, not element
-  by element: hundreds of separate queries
-  a screen timed out when a runner
-  stalled. Read many elements the same way
-  in new UI tests.
-  `testLongPressLogsToday` taps first on
-  purpose, so this path runs every time.
-  `app.focus(field)` does the same for a
-  tap lost in a stall: it taps again only
-  while the keyboard is missing, logging
-  "Tap on a field lost";
-  `testCreatePlankInSeconds` skips its
-  first tap so that path runs too. Tap
-  text fields with it before typing.
+  `App.start(seeded:)`; `-uiTesting` turns
+  off UIKit animations, so a long-press never
+  lands on a screen still sliding in (it
+  turns into a tap). No retries or longer
+  waits in UI tests, with one exception: CI's
+  free runners (3 cores, no GPU) stall now
+  and then, and a long-press held during a
+  stall reaches the app as a tap. `menuItem`
+  presses again only on that sign (menu
+  missing and the tap's own screen open,
+  given by `ifTapped`), after closing it, up
+  to twice (`stallRetries`), and logs
+  "Long-press read as a tap" in the CI log
+  each time. Any other miss fails. The owner
+  wants 100% coverage kept and accepts
+  retries like this one: tied to a detected
+  stall sign, never blind. When CI runs a
+  test session once more is the template's
+  rule, at the release pinned
+  (`launch-stall.py` and its `AGENTS.md`):
+  only on a detected stall sign, never blind,
+  with a warning and a summary line. Any
+  other failure stands, a failed screen jump
+  included. `LocalizationCheck` reads each
+  screen in one accessibility snapshot, not
+  element by element: hundreds of separate
+  queries a screen timed out when a runner
+  stalled. Read many elements the same way in
+  new UI tests. `testLongPressLogsToday` taps
+  first on purpose, so this path runs every
+  time. `app.focus(field)` does the same for
+  a tap lost in a stall: it taps again only
+  while the keyboard is missing, logging "Tap
+  on a field lost";
+  `testCreatePlankInSeconds` skips its first
+  tap so that path runs too. Tap text fields
+  with it before typing.
 - A launch takes 10-15 s on CI: the iOS
   simulator keeps the 3-core runners busy
   the whole run (measured in
@@ -374,110 +358,37 @@ Before a release: `docs/RELEASE.md`.
   screen, on a fixed day
   (`\.now` environment value; views read
   "today" from it, not `Date()`). Images live
-  in `OneHundoTests/__Snapshots__/`. CI
-  records missing ones and commits them to
-  the PR branch (pull before pushing
-  again), pushing with the snapshot app's
-  token so CI runs on the new commit
-  (the template's `docs/SNAPSHOT-APP.md`).
-  Without the app's secrets (e.g.
-  Dependabot PRs) it pushes with CI's
-  own token and starts
-  the run itself; GitHub then also holds a
-  duplicate behind "Approve and run"
-  (`action_required` in `actions_list`),
-  which needs no approval. Look at the
-  images, then push the next real change.
-  Deleting images re-records them too.
-  After an intended visual change, add
-  the `record-snapshots` label to the PR
-  to record all of them again; a failed
-  comparison uploads `snapshot-diffs`.
-  The label starts
-  `record-snapshots.yml`, which runs the
-  template's `app-ci.yml` with `record`
-  and `hold` (the build, the quick checks
-  and the `main` shard without UI tests:
-  the app's unit and snapshot tests; no
-  Release build or Coverage). The `iOS`
-  workflow skips labels: a PR shows
-  only a workflow's newest run, so a
-  label's run hid the push's
-  `CI Gate`. Other labels (`lgtm:*`) just
-  skip the jobs there. Don't delete
-  images in the push the label follows:
-  both runs would commit them. Recording
-  all fails each snapshot test by design;
-  `run-tests.sh` passes the run only when
-  nothing else failed. A recording saves
-  images only onto the commit it tested;
-  a push while the label is on records
-  that commit afresh. The label comes off
-  when a recording finishes (images
-  changed or not) and stays on if it
-  fails, so the merge stays held. The
-  hold is the PR commit's `Snapshots`
-  status (`snapshot-status.sh`): pending
-  while the label is on, success once
-  it's off. `snapshot-status.yml` sets it
-  on every push and on the label's
-  events, by calling the template's
-  `app-status.yml` pinned to a release
-  (as job `Status`), so a fix to it
-  comes with the bump PR (on
-  `pull_request`: GitHub blocks
-  `pull_request_target` on public repos
-  by default. A fork's PR gets a
-  read-only token, which can't set the
-  status: there the caller's `pass` job
-  passes a check named `Snapshots`
-  instead, which the ruleset takes as it
-  takes the status, so a fork's PR
-  merges without a bypass; recording
-  from a fork isn't supported),
-  and the `Release the
-  merge` job when a recording ends.
-  Pending, not failed, so no run fails
-  and GitHub sends no "Run failed" email;
-  `CI Gate` doesn't read labels. A push
-  with CI's own token starts no run, so
-  `save-snapshots.sh` starts CI and sets
-  that commit's status itself. Each
-  writer reads the labels again after
-  writing, so an older read landing last
-  can't release a recording. Removing
-  the label by hand cancels a recording
-  and releases the merge. Job names
-  hold no `${{ }}`: GitHub leaves a
-  skipped job's name raw, and appends
-  matrix values itself.
-  `precision: 0.9999` lets only 0.01% of
-  pixels differ (~130 on a phone image):
-  runners now and then draw up to ~36 a
-  shade off, so 1 and 0.99999 were
-  flaky. Don't loosen it further: at
-  0.99 a changed date format passed.
-  Re-record after Xcode, iOS or snapshot
-  library updates.
-  CI tests on iPhone 17 with the iOS the
-  images were drawn on, saved in
-  `__Snapshots__/iOS.txt` (`run-tests.sh`
-  logs which), so every run matches even
-  while GitHub rolls out a new runner
-  image. `record-snapshots` draws on the
-  newest iOS and saves it. A newer iOS on
-  the runner only warns on the PR: move
-  to it by adding `record-snapshots`. If
-  the saved iOS is gone, the snapshot
-  tests fail and say to record again (iOS
-  draws system controls, e.g. the date
-  picker's format). On `main`, a newer
-  iOS opens a PR moving to it, assigned
-  to the owner (the template's
-  `docs/IOS-UPDATES.md`).
-  Tests run in US English and UTC
-  whatever the simulator's settings
-  (`project.yml` scheme, `App.start`).
+  in `OneHundoTests/__Snapshots__/`.
+  How images are recorded and compared is the
+  template's, at the release pinned (its
+  `AGENTS.md`, "Building", with
+  `docs/SNAPSHOT-APP.md` and
+  `docs/IOS-UPDATES.md`): missing images, the
+  `record-snapshots` label, the `Snapshots`
+  hold, the iOS saved in
+  `__Snapshots__/iOS.txt` and the precision.
+  What to do here: CI commits missing images
+  to the PR branch, so fetch before pushing
+  again, and look at them in that commit, as
+  a new image was only compared with itself.
+  After an intended visual change, add the
+  `record-snapshots` label first, then push,
+  and don't delete images in that push; the
+  label comes off after one recording, so a
+  later visual change needs it again. A
+  failed comparison uploads `snapshot-diffs`.
+  A run GitHub holds behind "Approve and run"
+  is the owner's to approve: inspect it,
+  never approve it yourself. Re-record after
+  Xcode, iOS or snapshot library updates.
+  Nothing animated on a snapshot screen (a
+  `ProgressView` spinner draws a different
+  frame each run): use a still image. Don't
+  loosen `precision: 0.9999`: at 0.99 a
+  changed date format passed.
+  Tests run in US English and UTC whatever
+  the simulator's settings (`project.yml`
+  scheme, `App.start`).
 - `AppStoreTests` draws the App Store
   screenshots the same way (large and
   medium iPhone sizes and the iPhone
@@ -493,18 +404,36 @@ Before a release: `docs/RELEASE.md`.
   scratchpad and send the owner the zip
   (one folder per Media Manager section;
   never commit it).
-- CI's `Workflows & scripts` job runs
-  actionlint on `.github/workflows/` and
-  ShellCheck on every `*.sh`, at the
-  versions the template pins; the cloud
+- CI's `actionlint` and `ShellCheck` checks
+  (steps of the template's `Quick checks`
+  job) run actionlint on `.github/workflows/`
+  and ShellCheck on every `*.sh`. They run at
+  the versions the template pins; the cloud
   session start hook
   (`.claude/hooks/session-start.sh`) installs
   them, so run both before pushing workflow
-  or script changes. Runner labels
-  actionlint doesn't know yet go in
+  or script changes. Runner labels actionlint
+  doesn't know yet go in
   `.github/actionlint.yaml`;
-  `runner-labels.sh` fails once it knows
-  one, so the entry gets dropped.
+  `runner-labels.sh` fails once it knows one,
+  so the entry gets dropped.
+- `.github/scripts` is not this repo's: it is
+  an ignored link into `.ci` (the template's
+  `.github` at the release pinned), which
+  `.github/setup-ci.sh` makes and
+  `.gitignore` lists. Git tracks nothing in
+  it, so a file added or edited there never
+  reaches a commit or CI; locally it may
+  linger and skew later checks, or be lost
+  when `.ci` is made again, so put nothing
+  there. This app's own scripts live in
+  tracked paths outside it (`.github/art/`
+  for the icon and header drawing,
+  `.github/app-entitlements.py`,
+  `.github/appstore-zip.sh`), and workflows
+  and docs name them there. A fix to a shared
+  script is made in `Gastly92/ios-template`
+  and arrives with a release.
 - Test-only Swift packages are declared in
   `Packages/TestSupport/Package.swift`
   (pinned with `exact:`), which tests
@@ -551,6 +480,32 @@ Before a release: `docs/RELEASE.md`.
   APIs Apple requires a reason for (e.g.
   `UserDefaults`/`@AppStorage`: reason
   `CA92.1`).
+- Claims about the app are accurate and
+  scoped, wherever they appear: the App Store
+  listing and its privacy answers, posters
+  and captions, `site/`, the README and
+  in-app copy. Say what the app itself does,
+  not what happens to the user's data
+  everywhere. Before writing "nothing leaves
+  the phone", "offline", "no data collected"
+  or the like, account for each way out: what
+  the user shares or saves on purpose (the
+  Share Sheet, Files, Photos), what the
+  system syncs or backs up (iCloud, CloudKit,
+  device backups, App Groups and the
+  Keychain), and every outside service the
+  app or its backend talks to (an API, a
+  sign-in, a bank or AI provider). Name the
+  exception or narrow the claim, and keep the
+  listing, the privacy manifest and the
+  privacy page saying the same thing. A claim
+  no test or code path backs is rewritten or
+  dropped. For this app: challenges sync
+  through the user's own iCloud (CloudKit)
+  when it is on, and device backups carry
+  them, so say "no account, no server of
+  ours", not that data never leaves the phone
+  (`docs/ICLOUD.md`, `docs/APPSTORE.md`).
 - Dependabot opens PRs for GitHub Actions
   (daily, for template releases) and
   test-only Swift package versions
