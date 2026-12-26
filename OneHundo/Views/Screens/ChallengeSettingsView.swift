@@ -18,7 +18,7 @@ struct ChallengeSettingsView: View {
   @Environment(\.modelContext)
   private var modelContext
   @State private var goalInvalid = false
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
   @State private var draft: ChallengeDraft
   @State private var confirming = false
 
@@ -41,7 +41,7 @@ struct ChallengeSettingsView: View {
 
   var body: some View {
     NavigationStack { page }
-      .saveAlert($failure)
+      .saveAlert(saver.alert)
   }
 
   private var page: some View {
@@ -113,7 +113,7 @@ struct ChallengeSettingsView: View {
   }
 
   private func save() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       draft.apply(to: challenge)
     } success: { _ in
       dismiss()

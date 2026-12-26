@@ -16,7 +16,7 @@ struct CustomChallengeView: View {
   private var modelContext
   @State private var countInvalid = false
   @State private var goalInvalid = false
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
   @State private var draft: ChallengeDraft
 
   /// `unit` starts the form on another unit,
@@ -64,7 +64,7 @@ struct CustomChallengeView: View {
       startBar
     }
     .navigationTitle("Custom challenge")
-    .saveAlert($failure)
+    .saveAlert(saver.alert)
     .navigationBarTitleDisplayMode(.inline)
   }
 
@@ -115,7 +115,7 @@ struct CustomChallengeView: View {
   }
 
   private func start() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       draft.start(into: modelContext)
     } success: { _ in
       onStarted?()

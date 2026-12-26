@@ -21,7 +21,7 @@ struct ChallengeListView: View {
   @State private var deleting: Challenge?
   @Environment(\.modelContext)
   private var modelContext
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
   @Environment(\.now)
   private var now
   @Environment(\.dynamicTypeSize)
@@ -50,7 +50,7 @@ struct ChallengeListView: View {
     NavigationStack(path: $path) {
       screen
     }
-    .saveAlert($failure)
+    .saveAlert(saver.alert)
   }
 
   /// The grid (or the welcome screen) with
@@ -268,7 +268,7 @@ struct ChallengeListView: View {
   private func delete(
     _ challenge: Challenge
   ) {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       modelContext.delete(challenge)
     } success: { _ in
       deleting = nil

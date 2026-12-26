@@ -57,7 +57,7 @@ ChallengeDetailView.swift
   return
   self.attempt = attempt
   sheet = LogSheet(attempt: attempt)
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
 
 # Taps: open a challenge, Add
@@ -76,7 +76,7 @@ ChallengeListView.swift
   modelContext.delete(challenge)
   path.append(challenge)
   return LogAttemptView(
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
 
 # Taps: Save, Delete and its
@@ -88,7 +88,7 @@ ChallengeSettingsView.swift
   onDelete?()
   private func delete() {
   private func save() {
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
 
 # Tap: picks a color.
@@ -101,7 +101,7 @@ CustomChallengeView.swift
   onStarted?()
   private func start() {
   start()
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
 
 # Taps: Next, Back and Start
@@ -135,7 +135,7 @@ EnrollFlowView.swift
   reminderMinutes: minutes
   start()
   startingCount: count,
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
   withAnimation { step = next }
 
@@ -153,7 +153,7 @@ LogAttemptView.swift
   dismiss()
   challenge.recordAttempt(
   private func save() {
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { result in
   withAnimation { outcome = result }
   withAnimation { picking.toggle() }
@@ -168,7 +168,7 @@ NewGoalView.swift
   keepGoing()
   onDone?()
   private func keepGoing() {
-  $failure.save(in: modelContext) {
+  saver.save(in: modelContext) {
   } success: { _ in
 
 # Set only by snapshot tests,

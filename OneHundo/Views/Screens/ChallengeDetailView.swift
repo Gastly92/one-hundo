@@ -18,7 +18,7 @@ struct ChallengeDetailView: View {
   private var dismiss
   @Environment(\.modelContext)
   private var modelContext
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
   @Environment(\.now)
   private var now
   @State private var sheet: LogSheet?
@@ -83,7 +83,7 @@ struct ChallengeDetailView: View {
     // would also fade the bottom rows.
     .toolbar(.hidden, for: .tabBar)
     .toolbar { gear }
-    .saveAlert($failure)
+    .saveAlert(saver.alert)
     .sheet(item: $sheet) {
       LogAttemptView(
         challenge,
@@ -134,7 +134,7 @@ struct ChallengeDetailView: View {
   }
 
   private func deleteChallenge() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       modelContext.delete(challenge)
     } success: { _ in
       dismiss()
@@ -364,7 +364,7 @@ extension ChallengeDetailView {
   }
 
   private func delete(_ attempt: Attempt) {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       challenge.attempts?.removeAll {
         $0 == attempt
       }

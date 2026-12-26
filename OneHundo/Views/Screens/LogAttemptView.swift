@@ -17,7 +17,7 @@ struct LogAttemptView: View {
   @Environment(\.modelContext)
   private var modelContext
   @State private var countInvalid = false
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
 
   @State private var count: Int
   @State private var date: Date
@@ -77,7 +77,7 @@ struct LogAttemptView: View {
 
   var body: some View {
     NavigationStack { page }
-      .saveAlert($failure)
+      .saveAlert(saver.alert)
       .sensoryFeedback(
         .success, trigger: outcome
       )
@@ -277,7 +277,7 @@ struct LogAttemptView: View {
   }
 
   private func save() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       challenge.recordAttempt(
         count: count,
         on: attempt?.noon() ?? date

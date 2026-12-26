@@ -14,7 +14,7 @@ struct EnrollFlowView: View {
   private var modelContext
   @State private var countInvalid = false
   @State private var goalInvalid = false
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
 
   enum Step: Int, CaseIterable {
     case intro, test, goal, reminder
@@ -67,7 +67,7 @@ struct EnrollFlowView: View {
       bottomBar
     }
     .navigationTitle(builtIn.name)
-    .saveAlert($failure)
+    .saveAlert(saver.alert)
     .navigationBarTitleDisplayMode(.inline)
   }
 
@@ -167,7 +167,7 @@ struct EnrollFlowView: View {
   }
 
   private func start() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       let minutes = ReminderTime.minutes(
         of: time
       )

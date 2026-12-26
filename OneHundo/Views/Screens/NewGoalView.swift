@@ -20,7 +20,7 @@ struct NewGoalView: View {
   @Environment(\.modelContext)
   private var modelContext
   @State private var goalInvalid = false
-  @State private var failure: SaveFailure?
+  private var saver = SaveAction()
   @State private var goal: Int
 
   /// `goal` starts the entry somewhere
@@ -76,7 +76,7 @@ struct NewGoalView: View {
       keepGoingBar
     }
     .navigationTitle("Set a new goal")
-    .saveAlert($failure)
+    .saveAlert(saver.alert)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if cancels { cancel }
@@ -110,7 +110,7 @@ struct NewGoalView: View {
   }
 
   private func keepGoing() {
-    $failure.save(in: modelContext) {
+    saver.save(in: modelContext) {
       challenge.keepGoing(to: goal)
     } success: { _ in
       onDone?()

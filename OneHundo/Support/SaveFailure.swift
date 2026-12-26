@@ -13,8 +13,19 @@ struct SaveFailure: Identifiable {
   }
 }
 
-extension Binding
-  where Value == SaveFailure? {
+/// The pending retry belongs to the screen
+/// that initiated the write.
+struct SaveAction: DynamicProperty {
+  @State private var failure: SaveFailure?
+
+  var alert: Binding<SaveFailure?> {
+    Binding {
+      failure
+    } set: { value in
+      failure = value
+    }
+  }
+
   /// Retry the original edit, including
   /// its inputs, after rolling it back.
   @MainActor
@@ -28,7 +39,7 @@ extension Binding
     if let result = context.commit(change) {
       success(result)
     } else {
-      wrappedValue = SaveFailure {
+      failure = SaveFailure {
         save(
           in: context,
           change: change,
