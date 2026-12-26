@@ -13,9 +13,12 @@ which calls the shared workflows of
 at a pinned release. On a macOS runner it
 builds the app and runs the unit tests in
 `OneHundoTests/` and the UI tests in
-`OneHundoUITests/`; a docs-only change skips
-that. The `CI Gate` check shows whether a PR
-passed. Details: [AGENTS.md](AGENTS.md).
+`OneHundoUITests/`. A docs-only PR skips
+that; a push to `main` follows the pinned
+template's reuse policy (its
+`docs/CI-REUSE.md`). The `CI Gate` check
+shows whether a PR passed. Details:
+[AGENTS.md](AGENTS.md), "Building".
 
 To install on a real iPhone, run the
 **TestFlight** workflow (Actions → TestFlight
