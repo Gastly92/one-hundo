@@ -14,6 +14,9 @@ struct CustomChallengeView: View {
 
   @Environment(\.modelContext)
   private var modelContext
+  @State private var countInvalid = false
+  @State private var goalInvalid = false
+  @State private var failure: SaveFailure?
   @State private var draft: ChallengeDraft
 
   /// `unit` starts the form on another unit,
@@ -48,9 +51,11 @@ struct CustomChallengeView: View {
       CustomSections(draft: $draft)
       test
       PlanSections(
+        invalid: $goalInvalid,
         draft: $draft,
         goals: draft.quickGoals,
-        note: draft.paceText
+        note: countInvalid
+          ? "" : draft.paceText
       )
       IconSection(draft: $draft)
     }
@@ -59,6 +64,7 @@ struct CustomChallengeView: View {
       startBar
     }
     .navigationTitle("Custom challenge")
+    .saveAlert($failure)
     .navigationBarTitleDisplayMode(.inline)
   }
 
@@ -72,6 +78,7 @@ struct CustomChallengeView: View {
         .font(.subheadline)
       NumberEntry(
         value: $draft.startingCount,
+        invalid: $countInvalid,
         id: "testCount",
         range: 0...999
       )
@@ -96,7 +103,10 @@ struct CustomChallengeView: View {
     }
     .buttonStyle(.borderedProminent)
     .controlSize(.large)
-    .disabled(!draft.canStart)
+    .disabled(
+      !draft.canStart || countInvalid
+        || goalInvalid
+    )
     .testID("customStart")
     .padding()
     .background(
@@ -105,8 +115,10 @@ struct CustomChallengeView: View {
   }
 
   private func start() {
-    draft.start(into: modelContext)
-    try? modelContext.save()
-    onStarted?()
+    $failure.save(in: modelContext) {
+      draft.start(into: modelContext)
+    } success: { _ in
+      onStarted?()
+    }
   }
 }

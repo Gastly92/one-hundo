@@ -17,6 +17,8 @@ struct ChallengeSettingsView: View {
   private var dismiss
   @Environment(\.modelContext)
   private var modelContext
+  @State private var goalInvalid = false
+  @State private var failure: SaveFailure?
   @State private var draft: ChallengeDraft
   @State private var confirming = false
 
@@ -39,6 +41,7 @@ struct ChallengeSettingsView: View {
 
   var body: some View {
     NavigationStack { page }
+      .saveAlert($failure)
   }
 
   private var page: some View {
@@ -70,6 +73,7 @@ struct ChallengeSettingsView: View {
         CustomSections(draft: $draft)
       }
       PlanSections(
+        invalid: $goalInvalid,
         draft: $draft,
         goals: ChallengeDraft.goals,
         note: goalNote
@@ -101,15 +105,19 @@ struct ChallengeSettingsView: View {
       placement: .confirmationAction
     ) {
       Button("Save") { save() }
-        .disabled(!draft.canSave)
+        .disabled(
+          !draft.canSave || goalInvalid
+        )
         .testID("settingsSave")
     }
   }
 
   private func save() {
-    draft.apply(to: challenge)
-    try? modelContext.save()
-    dismiss()
+    $failure.save(in: modelContext) {
+      draft.apply(to: challenge)
+    } success: { _ in
+      dismiss()
+    }
   }
 
   private func delete() {

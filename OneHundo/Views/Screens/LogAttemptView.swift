@@ -16,6 +16,8 @@ struct LogAttemptView: View {
   private var dismiss
   @Environment(\.modelContext)
   private var modelContext
+  @State private var countInvalid = false
+  @State private var failure: SaveFailure?
 
   @State private var count: Int
   @State private var date: Date
@@ -75,6 +77,7 @@ struct LogAttemptView: View {
 
   var body: some View {
     NavigationStack { page }
+      .saveAlert($failure)
       .sensoryFeedback(
         .success, trigger: outcome
       )
@@ -109,6 +112,7 @@ struct LogAttemptView: View {
       placement: .confirmationAction
     ) {
       Button("Save") { save() }
+        .disabled(countInvalid)
         .testID("logSaveButton")
     }
   }
@@ -119,7 +123,9 @@ struct LogAttemptView: View {
         Text("How many did you do?")
           .font(.title2.bold())
         NumberEntry(
-          value: $count, id: "logCount"
+          value: $count,
+          invalid: $countInvalid,
+          id: "logCount"
         )
         if challenge.unit != .reps {
           Text(challenge.unit.name)
@@ -271,11 +277,13 @@ struct LogAttemptView: View {
   }
 
   private func save() {
-    let result = challenge.recordAttempt(
-      count: count,
-      on: attempt?.noon() ?? date
-    )
-    try? modelContext.save()
-    withAnimation { outcome = result }
+    $failure.save(in: modelContext) {
+      challenge.recordAttempt(
+        count: count,
+        on: attempt?.noon() ?? date
+      )
+    } success: { result in
+      withAnimation { outcome = result }
+    }
   }
 }

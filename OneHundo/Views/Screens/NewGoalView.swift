@@ -19,6 +19,8 @@ struct NewGoalView: View {
   private var dismiss
   @Environment(\.modelContext)
   private var modelContext
+  @State private var goalInvalid = false
+  @State private var failure: SaveFailure?
   @State private var goal: Int
 
   /// `goal` starts the entry somewhere
@@ -56,6 +58,7 @@ struct NewGoalView: View {
       Section {
         NumberEntry(
           value: $goal,
+          invalid: $goalInvalid,
           id: "newGoal",
           range: 1...9999
         )
@@ -63,6 +66,7 @@ struct NewGoalView: View {
         Text(note)
           .font(.subheadline)
           .testID("newGoalNote")
+          .opacity(goalInvalid ? 0 : 1)
       } header: {
         SectionTitle("New goal")
       }
@@ -72,6 +76,7 @@ struct NewGoalView: View {
       keepGoingBar
     }
     .navigationTitle("Set a new goal")
+    .saveAlert($failure)
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if cancels { cancel }
@@ -96,7 +101,7 @@ struct NewGoalView: View {
     }
     .buttonStyle(.borderedProminent)
     .controlSize(.large)
-    .disabled(goal <= current)
+    .disabled(goalInvalid || goal <= current)
     .testID("keepGoing")
     .padding()
     .background(
@@ -105,8 +110,10 @@ struct NewGoalView: View {
   }
 
   private func keepGoing() {
-    challenge.keepGoing(to: goal)
-    try? modelContext.save()
-    onDone?()
+    $failure.save(in: modelContext) {
+      challenge.keepGoing(to: goal)
+    } success: { _ in
+      onDone?()
+    }
   }
 }

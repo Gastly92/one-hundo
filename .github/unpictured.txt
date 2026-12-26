@@ -37,6 +37,9 @@ ChallengeDetailView.swift
   delete(attempt)
   dismiss()
   editing: $0.attempt,
+  isDeleting = false
+  deleteChallenge()
+  private func deleteChallenge() {
   guard isDeleting else {
   init(attempt: Attempt?) {
   isContinuing = false
@@ -54,7 +57,8 @@ ChallengeDetailView.swift
   return
   self.attempt = attempt
   sheet = LogSheet(attempt: attempt)
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
 
 # Taps: open a challenge, Add
 # challenge and Log attempt sheets (own
@@ -72,7 +76,8 @@ ChallengeListView.swift
   modelContext.delete(challenge)
   path.append(challenge)
   return LogAttemptView(
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
 
 # Taps: Save, Delete and its
 # confirmation dialog.
@@ -83,7 +88,8 @@ ChallengeSettingsView.swift
   onDelete?()
   private func delete() {
   private func save() {
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
 
 # Tap: picks a color.
 ColorSwatches.swift
@@ -95,12 +101,13 @@ CustomChallengeView.swift
   onStarted?()
   private func start() {
   start()
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
 
 # Taps: Next, Back and Start
 # (each step is pictured).
 EnrollFlowView.swift
-  // Today's test is the first attempt.
+  let minutes = ReminderTime.minutes(
   advance()
   challenge.logAttempt(count: count)
   colorName: builtIn.colorName,
@@ -125,14 +132,16 @@ EnrollFlowView.swift
   private func move(by offset: Int) {
   private func start() {
   reminderEnabled: remind,
-  reminderMinutes: ReminderTime.minutes(
+  reminderMinutes: minutes,
   start()
   startingCount: count,
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
   withAnimation { step = next }
 
 # Tap: picks a goal.
 GoalChips.swift
+  invalid = false
   goal = choice
 
 # Taps: Save, Cancel and the day (the
@@ -142,9 +151,10 @@ LogAttemptView.swift
   count: count,
   on: attempt?.noon() ?? date
   dismiss()
-  let result = challenge.recordAttempt(
+  challenge.recordAttempt(
   private func save() {
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { result in
   withAnimation { outcome = result }
   withAnimation { picking.toggle() }
 
@@ -158,7 +168,8 @@ NewGoalView.swift
   keepGoing()
   onDone?()
   private func keepGoing() {
-  try? modelContext.save()
+  $failure.save(in: modelContext) {
+  } success: { _ in
 
 # Set only by snapshot tests,
 # which fix the day.
@@ -167,8 +178,12 @@ Now.swift
 
 # Taps on − and +, and typing.
 NumberEntry.swift
-  if Int(text) != newValue {
-  text = String(newValue)
+  let number = NumberText.clean(
+  text, in: range
+  ).value
+  invalid = number == nil
+  value = number ?? range.lowerBound
+  invalid = false
   value + delta, to: range
   value = NumberText.clamp(
 
@@ -184,3 +199,16 @@ RootView.swift
 # (AppLaunch); snapshots use this case.
 ScreenHost.swift
   StoreErrorView(details: Self.error)
+
+# Save errors only, exercised with a
+# failed write in RecordInputTests.
+SaveAlert.swift
+  Alert(
+  title: Text(
+  "Couldn’t save changes"
+  primaryButton: .default(
+  Text("Retry")
+  Task { @MainActor in
+  action.retry()
+  secondaryButton: .cancel(
+  Text("Cancel")

@@ -12,6 +12,9 @@ struct EnrollFlowView: View {
 
   @Environment(\.modelContext)
   private var modelContext
+  @State private var countInvalid = false
+  @State private var goalInvalid = false
+  @State private var failure: SaveFailure?
 
   enum Step: Int, CaseIterable {
     case intro, test, goal, reminder
@@ -64,6 +67,7 @@ struct EnrollFlowView: View {
       bottomBar
     }
     .navigationTitle(builtIn.name)
+    .saveAlert($failure)
     .navigationBarTitleDisplayMode(.inline)
   }
 
@@ -138,7 +142,10 @@ struct EnrollFlowView: View {
         Text("Next").fullWidth()
       }
       .buttonStyle(.borderedProminent)
-      .disabled(step == .goal && !isValid)
+      .disabled(
+        (step == .test && countInvalid)
+          || (step == .goal && !isValid)
+      )
       .testID("enrollNext")
     }
   }
@@ -160,24 +167,26 @@ struct EnrollFlowView: View {
   }
 
   private func start() {
-    let challenge = Challenge(
-      name: builtIn.name,
-      colorName: builtIn.colorName,
-      startingCount: count,
-      kind: builtIn.id,
-      marker: builtIn.marker,
-      goal: goal,
-      dailyIncrease: increase,
-      reminderEnabled: remind,
-      reminderMinutes: ReminderTime.minutes(
+    $failure.save(in: modelContext) {
+      let minutes = ReminderTime.minutes(
         of: time
       )
-    )
-    modelContext.insert(challenge)
-    // Today's test is the first attempt.
-    challenge.logAttempt(count: count)
-    try? modelContext.save()
-    onStarted?()
+      let challenge = Challenge(
+        name: builtIn.name,
+        colorName: builtIn.colorName,
+        startingCount: count,
+        kind: builtIn.id,
+        marker: builtIn.marker,
+        goal: goal,
+        dailyIncrease: increase,
+        reminderEnabled: remind,
+        reminderMinutes: minutes
+      )
+      modelContext.insert(challenge)
+      challenge.logAttempt(count: count)
+    } success: { _ in
+      onStarted?()
+    }
   }
 }
 
@@ -204,6 +213,7 @@ extension EnrollFlowView {
         .font(.title2.bold())
       NumberEntry(
         value: $count,
+        invalid: $countInvalid,
         id: "testCount",
         range: 0...999
       )
@@ -229,6 +239,7 @@ extension EnrollFlowView {
       goalPicker
       dailyStep
       planPreview
+        .opacity(goalInvalid ? 0 : 1)
     }
   }
 
@@ -238,11 +249,13 @@ extension EnrollFlowView {
         .font(.headline)
       NumberEntry(
         value: $goal,
+        invalid: $goalInvalid,
         id: "goal",
         range: 1...9999
       )
       GoalChips(
-        goals: quickGoals, goal: $goal
+        goals: quickGoals, goal: $goal,
+        invalid: $goalInvalid
       )
     }
   }
@@ -295,7 +308,9 @@ extension EnrollFlowView {
     )
   }
 
-  private var isValid: Bool { goal > count }
+  private var isValid: Bool {
+    !goalInvalid && goal > count
+  }
 
   private var paceColor: Color {
     isValid ? .primary : .red
