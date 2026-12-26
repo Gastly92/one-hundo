@@ -7,6 +7,7 @@ import SwiftUI
 struct GoalChips: View {
   let goals: [Int]
   @Binding var goal: Int
+  @Binding var invalid: Bool
 
   @Environment(\.dynamicTypeSize)
   private var textSize
@@ -34,12 +35,13 @@ struct GoalChips: View {
   private func chip(
     _ choice: Int
   ) -> some View {
-    let picked = goal == choice
+    let picked = !invalid && goal == choice
     let ink = picked ? Color.white : .primary
     let fill = picked
       ? Color.accentColor
       : Color(.tertiarySystemFill)
     return Button {
+      invalid = false
       goal = choice
     } label: {
       Text("\(choice)")

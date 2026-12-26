@@ -30,6 +30,18 @@ step a day.
    "6 / 100", with a progress bar and your
    history.
 
+## Entering and saving numbers
+
+Clearing a count or goal disables the next
+action until you enter a number, step it up
+or choose a goal preset. You can enter zero
+for a test or attempt.
+
+If a change fails to save, the app keeps
+the draft and offers Retry or Cancel. A
+failed deletion leaves the record in place.
+Results appear only after a successful save.
+
 ## Daily reminders
 
 The app can send a phone notification each

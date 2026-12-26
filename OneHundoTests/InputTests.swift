@@ -25,6 +25,16 @@ final class InputTests: XCTestCase {
     XCTAssertEqual(low.value, 1)
   }
 
+  func testOverflowHasNoValue() {
+    let pasted = String(
+      repeating: "9", count: 40
+    )
+    XCTAssertNil(
+      NumberText.clean(pasted, in: range)
+        .value
+    )
+  }
+
   func testCleanWithoutDigits() {
     let empty = NumberText.clean(
       "", in: range

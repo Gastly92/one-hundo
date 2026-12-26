@@ -83,6 +83,7 @@ struct IconSection: View {
 /// Goal, daily step and reminder, in the
 /// custom challenge form and settings.
 struct PlanSections: View {
+  @Binding var invalid: Bool
   @Binding var draft: ChallengeDraft
   /// The quick goal buttons.
   let goals: [Int]
@@ -94,6 +95,7 @@ struct PlanSections: View {
     Section {
       NumberEntry(
         value: $draft.goal,
+        invalid: $invalid,
         id: "goal",
         range: 1...9999
       )
@@ -101,11 +103,14 @@ struct PlanSections: View {
       // row.
       .buttonStyle(.borderless)
       GoalChips(
-        goals: goals, goal: $draft.goal
+        goals: goals,
+        goal: $draft.goal,
+        invalid: $invalid
       )
       Text(note)
         .font(.subheadline)
         .testID("goalNote")
+        .opacity(invalid ? 0 : 1)
     } header: {
       SectionTitle("Goal")
     }
