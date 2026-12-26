@@ -42,6 +42,10 @@ These risks follow from the code. Confirm
 each with a failing test before choosing the
 fix.
 
+[First implementation PR][18] covers A1
+and A5. A2–A4 still need product decisions.
+A6 and A7 remain open.
+
 ### A1. Empty fields can submit stale data
 
 [NumberEntry][6] updates its binding only
@@ -327,3 +331,5 @@ how the daily increase works.
   ../OneHundo/Models/Duplicates.swift
 [17]:
   ../OneHundo/Support/SyncWatcher.swift
+[18]:
+  https://github.com/Gastly92/one-hundo/pull/153

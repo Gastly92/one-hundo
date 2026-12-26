@@ -18,6 +18,7 @@ struct ChallengeDetailView: View {
   private var dismiss
   @Environment(\.modelContext)
   private var modelContext
+  private var saver = SaveAction()
   @Environment(\.now)
   private var now
   @State private var sheet: LogSheet?
@@ -82,6 +83,7 @@ struct ChallengeDetailView: View {
     // would also fade the bottom rows.
     .toolbar(.hidden, for: .tabBar)
     .toolbar { gear }
+    .saveAlert(saver.alert)
     .sheet(item: $sheet) {
       LogAttemptView(
         challenge,
@@ -122,15 +124,21 @@ struct ChallengeDetailView: View {
     }
   }
 
-  /// Leaves this screen first, then deletes
-  /// the challenge.
+  /// Keep the screen for a failed delete.
   private func deleteIfAsked() {
     guard isDeleting else {
       return
     }
-    dismiss()
-    modelContext.delete(challenge)
-    try? modelContext.save()
+    isDeleting = false
+    deleteChallenge()
+  }
+
+  private func deleteChallenge() {
+    saver.save(in: modelContext) {
+      modelContext.delete(challenge)
+    } success: { _ in
+      dismiss()
+    }
   }
 
   private func openLog(_ attempt: Attempt?) {
@@ -356,10 +364,13 @@ extension ChallengeDetailView {
   }
 
   private func delete(_ attempt: Attempt) {
-    challenge.attempts?.removeAll {
-      $0 == attempt
+    saver.save(in: modelContext) {
+      challenge.attempts?.removeAll {
+        $0 == attempt
+      }
+      modelContext.delete(attempt)
+    } success: { _ in
+      // History refreshes automatically.
     }
-    modelContext.delete(attempt)
-    try? modelContext.save()
   }
 }

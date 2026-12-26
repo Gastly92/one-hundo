@@ -6,6 +6,7 @@ import SwiftUI
 /// challenge form, and logging attempts.
 struct NumberEntry: View {
   @Binding var value: Int
+  @Binding var invalid: Bool
   let range: ClosedRange<Int>
   /// Prefix for accessibility identifiers:
   /// `<id>.field`, `<id>.plus`,
@@ -14,15 +15,16 @@ struct NumberEntry: View {
 
   init(
     value: Binding<Int>,
+    invalid: Binding<Bool>,
     id: String,
     range: ClosedRange<Int> = 0...9999
   ) {
     _value = value
+    _invalid = invalid
     self.range = range
     self.id = id
   }
 
-  @State private var text = ""
   // The number scales fully with the user's
   // text size setting. The − / + buttons
   // grow less, so a three-digit number and
@@ -48,19 +50,25 @@ struct NumberEntry: View {
     .sensoryFeedback(
       .selection, trigger: value
     )
-    .onAppear { text = String(value) }
-    .onChange(of: text) { _, newText in
-      textChanged(to: newText)
-    }
-    .onChange(of: value) { _, newValue in
-      if Int(text) != newValue {
-        text = String(newValue)
-      }
+  }
+
+  /// Read the same state the form checks.
+  /// An empty field stays empty even after
+  /// scrolling a form row out of view.
+  private var input: Binding<String> {
+    Binding {
+      invalid ? "" : String(value)
+    } set: { text in
+      let number = NumberText.clean(
+        text, in: range
+      ).value
+      invalid = number == nil
+      value = number ?? range.lowerBound
     }
   }
 
   private var field: some View {
-    TextField("0", text: $text)
+    TextField("0", text: input)
       .keyboardType(.numberPad)
       .multilineTextAlignment(.center)
       .font(.system(
@@ -73,26 +81,13 @@ struct NumberEntry: View {
       .testID("\(id).field")
   }
 
-  /// Keeps only digits, clamps to `range`,
-  /// and updates `value` (see `NumberText`).
-  private func textChanged(
-    to newText: String
-  ) {
-    let clean = NumberText.clean(
-      newText, in: range
-    )
-    text = clean.text
-    if let number = clean.value {
-      value = number
-    }
-  }
-
   private func stepButton(
     _ sign: String,
     _ label: LocalizedStringKey,
     by delta: Int
   ) -> some View {
     Button {
+      invalid = false
       value = NumberText.clamp(
         value + delta, to: range
       )
