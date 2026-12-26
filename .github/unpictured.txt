@@ -132,7 +132,7 @@ EnrollFlowView.swift
   private func move(by offset: Int) {
   private func start() {
   reminderEnabled: remind,
-  reminderMinutes: minutes,
+  reminderMinutes: minutes
   start()
   startingCount: count,
   $failure.save(in: modelContext) {

@@ -30,7 +30,8 @@ extension Binding
     } else {
       wrappedValue = SaveFailure {
         save(
-          in: context, change: change,
+          in: context,
+          change: change,
           success: success
         )
       }

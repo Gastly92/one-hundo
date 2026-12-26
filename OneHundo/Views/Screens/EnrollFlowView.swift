@@ -254,7 +254,8 @@ extension EnrollFlowView {
         range: 1...9999
       )
       GoalChips(
-        goals: quickGoals, goal: $goal,
+        goals: quickGoals,
+        goal: $goal,
         invalid: $goalInvalid
       )
     }

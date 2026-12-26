@@ -103,7 +103,8 @@ struct PlanSections: View {
       // row.
       .buttonStyle(.borderless)
       GoalChips(
-        goals: goals, goal: $draft.goal,
+        goals: goals,
+        goal: $draft.goal,
         invalid: $invalid
       )
       Text(note)
