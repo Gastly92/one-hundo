@@ -14,6 +14,9 @@ When authoring a pull request, follow
 For local time and notifications, follow
 [PREFERENCES.md](PREFERENCES.md):
 @PREFERENCES.md
+For decisions and session handoffs, follow
+[CONTINUITY.md](CONTINUITY.md):
+@CONTINUITY.md
 
 Use your agent's default branch prefix
 and target main. Push to your own branch.
