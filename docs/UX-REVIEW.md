@@ -82,8 +82,9 @@ unrelated settings while still above goal can
 also stamp a new completion date.
 
 - [ ] Match **Set a new goal** when raising
-  the goal above the current result. Verify
-  active placement, history and reminder
+  the goal above the current result, subject
+  to the A3/A4 rule below. Verify active
+  placement, history and reminder
   eligibility. Preserve the original date on
   unrelated edits. Check lowering the goal
   against the celebration described in
@@ -99,13 +100,52 @@ completion.
 - [ ] Decide whether completion survives a
   correction. Proposed rule — if the only
   qualifying entry was a mistake, reopen the
-  challenge. Test editing 100 to 90 and
+  challenge subject to the rule below.
+  Test editing 100 to 90 and
   deleting 100, with and without another
   qualifying entry. Include backdated
   attempts, a goal lowered in Settings and a
   later goal on the same challenge. Verify
   the date, card, ring, reminders and history
   agree after reload.
+
+#### A3/A4. Separate runs and iCloud
+
+[AddChallengeView][15] allows one active run
+per built-in. A fresh run has its own ID.
+[Duplicates][16] groups by ID, then by day
+within a run. [SyncWatcher][17] merges and
+plans reminders without checking completion.
+
+**Maintainer decision before implementation**
+Choose how to represent an older run that
+no longer qualifies while a newer run is
+active. Proposal — keep the newer run active
+and the corrected one inactive, with its
+history visible and no false “Reached” claim.
+Allow an explicit resume once the active
+slot is free. Never silently merge or delete
+either history to satisfy the limit.
+
+- [ ] Finish Push-ups, start a fresh run,
+  then raise the older goal or correct its
+  only winning attempt. Test both goal
+  entry points. Keep both IDs and histories,
+  one active run and only that run eligible
+  for reminders. Repeat with no active run
+  to check normal reopening.
+- [ ] Sync a correction from another device.
+  Also merge competing same-day entries of
+  100 and 90 in both arrival orders. Vary
+  which was logged last. After merging days,
+  reconcile completion against surviving
+  evidence for that goal before scheduling
+  reminders. Retain a valid completion date
+  if supported by another win or a recorded
+  goal reduction. Define how to preserve
+  that evidence across sync. Verify both
+  devices agree after repeated sync and
+  relaunch, including the two-run case.
 
 ### A5. A failed save can still show success
 
@@ -281,3 +321,9 @@ how the daily increase works.
   ../OneHundo/Support/Notifier.swift
 [14]:
   ../OneHundoTests/__Snapshots__/SnapshotTests/testEveryScreen.logReplace-light.png
+[15]:
+  ../OneHundo/Views/Screens/AddChallengeView.swift
+[16]:
+  ../OneHundo/Models/Duplicates.swift
+[17]:
+  ../OneHundo/Support/SyncWatcher.swift
