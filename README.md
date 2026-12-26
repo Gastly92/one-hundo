@@ -7,12 +7,15 @@ phone with Claude Code and GitHub Actions.
 See [docs/PRODUCT.md](docs/PRODUCT.md) for
 what the app does.
 
-Every PR and push to `main` runs
-`.github/workflows/ios-build.yml` on a macOS
-runner. It runs the unit tests in
+CI is `.github/workflows/ios-build.yml`,
+which calls the shared workflows of
+[Gastly92/ios-template](https://github.com/Gastly92/ios-template)
+at a pinned release. On a macOS runner it
+builds the app and runs the unit tests in
 `OneHundoTests/` and the UI tests in
-`OneHundoUITests/`; the `CI Gate` check shows
-whether a PR passed.
+`OneHundoUITests/`; a docs-only change skips
+that. The `CI Gate` check shows whether a PR
+passed. Details: [AGENTS.md](AGENTS.md).
 
 To install on a real iPhone, run the
 **TestFlight** workflow (Actions → TestFlight
