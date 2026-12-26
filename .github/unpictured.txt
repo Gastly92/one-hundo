@@ -26,6 +26,7 @@ CalendarView.swift
 # and new goal sheets (each pictured as its
 # own screen), edit and delete attempts.
 ChallengeDetailView.swift
+  // History refreshes automatically.
   $0 == attempt
   ChallengeSettingsView(challenge) {
   LogAttemptView(
