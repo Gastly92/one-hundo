@@ -1,15 +1,29 @@
 # One Hundo UX review and implementation plan
 
-**Status** — Proposed for review.
-[PRODUCT.md][1] describes current behavior.
-Merging this plan records the findings and
-leaves implementation decisions open.
+**Status** — Five of seven A items shipped
+to TestFlight. A2 and A4 need decisions.
+B and C are design proposals. See
+[PRODUCT.md][1] for current behavior.
 
-Reviewed [cf0a670][2] using Swift source and
-[saved screens][3] in light, dark, large text
-and Duo layouts. No live device run. The
-examples below are checks to reproduce, not
-observed device results.
+The original audit used [cf0a670][2] and
+[saved screens][3] in light, dark, large
+text and Duo layouts. Device results below
+came from later TestFlight builds.
+
+## Verification so far
+
+- [PR #153][18] · 1.2.3 (34) — A1 and A5.
+  The device checklist passed. Automated
+  tests cover injected save failures.
+- [PR #156][19] · [1.2.4 (35)][20] — A3,
+  A6 and A7. All device checks in the
+  test plan passed, including relaunch,
+  dark mode and large text. [CI][21]
+  passed on the reviewed head.
+- [ ] Check VoiceOver and denial at the
+  first permission prompt on device. The
+  build 35 checklist covered switching
+  access off and on in Settings.
 
 ## How to pick this up
 
@@ -19,9 +33,9 @@ observed device results.
    reason. Settle A2 and A4 before changing
    units or how corrections affect wins.
 2. On the latest main, reproduce the selected
-   items. Work in the
-   three suggested batches below, grouping
-   related changes to conserve CI.
+   items. Group related changes by section
+   to conserve CI. B can proceed while A2
+   and A4 are open.
 3. In each implementation PR, list covered
    IDs, test evidence and remaining
    decisions. Link the PR here, update
@@ -37,29 +51,13 @@ clear and support goals other than 100.
 
 ## A. Protect the user's record
 
-These risks follow from the code. Confirm
-each with a failing test before choosing the
-fix.
+### A1. Invalid numeric input
 
-[PR #153][18] shipped A1 and A5 to
-TestFlight 1.2.3 (34). The device check
-passed. [PR #156][19] covers A3, A6 and A7.
-A2 and A4 still need decisions.
-
-### A1. Empty fields can submit stale data
-
-[NumberEntry][6] updates its binding only
-when [NumberText][7] returns a number. Clear
-a prefilled 11, then try Save. The field can
-look like zero while the binding still holds
-11.
-
-- [ ] Block submission while empty or
-  invalid. Preserve explicit zero where
-  allowed. Retest typing, pasting, stepping
-  and goal presets across logging,
-  enrollment, custom challenges, settings and
-  new goals.
+- [x] [NumberEntry][6] blocks submission
+  when [NumberText][7] has no valid value.
+  Clearing a prefilled count cannot submit
+  the old number. Explicit zero still works
+  for tests and attempts.
 
 ### A2. Changing units relabels history
 
@@ -114,10 +112,12 @@ completion.
   existing **Set a new goal** behavior.
   [AddChallengeView][15] still blocks a
   fresh start while any run is active.
-  No archive state or queue is needed.
-  Test both ways to raise the older goal,
-  reload and check both histories and
-  reminder schedules independently.
+  Independent runs keep schema V2 simple.
+  No archive state, automatic queue or
+  schema migration is needed.
+  [Run tests][23] cover both goal entry
+  points, independent histories and
+  reminder schedules after reload.
   [Duplicates][16] groups by ID, then by
   day within a run. [SyncWatcher][17]
   merges and plans reminders. Automatic
@@ -135,20 +135,13 @@ completion.
   devices agree after repeated sync and
   relaunch, including the two-run case.
 
-### A5. A failed save can still show success
+### A5. Failed saves
 
-[LogAttemptView.save][12] ignores save errors
-before presenting the outcome. Search other
-screens for `try? modelContext.save()` when
-fixing this.
-
-- [ ] Inject a failure. Keep the input
-  available, show a retry action and suppress
-  success feedback. Check that retry persists
-  exactly one entry and cancellation leaves
-  no unintended pending changes. Cover
-  creation, edits, deletion and goal changes
-  too.
+- [x] [Logging][12] shows results only
+  after saving. A failed save preserves the
+  draft for Retry or Cancel. [Save tests][22]
+  cover rollback and retry across creation,
+  logging, edits, goal changes and deletion.
 
 ### A6. Blocked reminders
 
@@ -157,9 +150,10 @@ fixing this.
   access and offer **Open Settings**. Keep
   the synced preference unchanged. Cover
   permission changes with a fake hub.
-- [ ] On device, deny the prompt, then
-  enable notifications in Settings. Check
-  that the warning clears on return.
+- [x] On device, turning notifications off
+  showed the warning. **Open Settings**
+  worked. Re-enabling access cleared the
+  warning on return and kept preferences.
 
 ### A7. Replacing a past result
 
@@ -167,9 +161,10 @@ fixing this.
   old value and new value together. Use
   **Replace** for a collision. Keep **Save**
   for ordinary edits and new days.
-- [ ] On device, switch to an unused date
-  and back. Cancel must preserve 20.
-  Replace must leave one entry of 16.
+- [x] On device, switching to an unused
+  date restored Save. Switching back and
+  cancelling kept 20. Replace left a single
+  entry of 16.
 
 ## B. Make everyday actions clearer
 
@@ -314,3 +309,11 @@ how the daily increase works.
   https://github.com/Gastly92/one-hundo/pull/153
 [19]:
   https://github.com/Gastly92/one-hundo/pull/156
+[20]:
+  https://github.com/Gastly92/one-hundo/actions/runs/52136062736
+[21]:
+  https://github.com/Gastly92/one-hundo/actions/runs/52088069922
+[22]:
+  ../OneHundoTests/SaveTests.swift
+[23]:
+  ../OneHundoTests/RunTests.swift
