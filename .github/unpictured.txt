@@ -80,13 +80,15 @@ ChallengeListView.swift
   saver.save(in: modelContext) {
   } success: { _ in
 
-# Taps: Save, Delete and its
-# confirmation dialog.
+# Save shows the goal result or dismisses
+# Settings. Both paths require a tap, as
+# do Delete and its confirmation dialog.
 ChallengeSettingsView.swift
   LogAttemptView(
   challenge, outcome: outcome
   if let result {
   outcome = result
+  } else {
   } success: { result in
   confirming = true
   dismiss()
