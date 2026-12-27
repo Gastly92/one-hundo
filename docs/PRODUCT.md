@@ -174,10 +174,9 @@ list of choices:
 - Each built-in challenge, with its name and
   a one-line description. Built-ins you're
   currently doing are shown greyed out with
-  "In progress", so there is only one active
-  challenge per built-in. Once it's
-  completed, the built-in is available to
-  start again (as a fresh challenge). Custom
+  "In progress" while any run is active.
+  Once all runs are complete, you can start
+  a fresh run with its own history. Custom
   challenges have no such limit.
 - **Custom challenge** at the bottom, which
   opens the custom challenge form.
@@ -274,9 +273,11 @@ Opened from a card or from the calendar.
   **Delete challenge** button at the
   bottom, with a confirmation.
   - The goal can be raised or lowered at any
-    time. Lowering it to at or below your
-    current count counts as reaching it: you
-    get the goal-reached celebration.
+    time. Raising it above your current
+    count reopens a completed run. Other
+    settings keep the completion date.
+    Lowering the goal to your current count
+    or below completes an active run.
 
 ### Log attempt (sheet)
 
@@ -326,6 +327,11 @@ success haptic, then two choices:
   **Set a new goal** button (Cancel leaves
   it completed), which moves it back to the
   active list.
+- Reopening a run leaves any other active
+  runs alone, even for the same built-in.
+  Each keeps its own history, goal and
+  reminders. Finishing one only completes
+  that run.
 
 ### Calendar (Calendar tab)
 

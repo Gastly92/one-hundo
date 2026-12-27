@@ -8,8 +8,8 @@ struct AddChallengeView: View {
   private var dismiss
   @Query private var challenges: [Challenge]
 
-  /// One active challenge per built-in; a
-  /// completed one can be started again.
+  /// Any active run blocks a fresh start,
+  /// including reopened runs.
   private func isActive(
     _ builtIn: BuiltIn
   ) -> Bool {

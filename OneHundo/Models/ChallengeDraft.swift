@@ -121,12 +121,23 @@ struct ChallengeDraft {
       challenge.colorName = colorName
       challenge.marker = marker
     }
-    challenge.goal = goal
     challenge.dailyIncrease = increase
     challenge.reminderEnabled = remind
     challenge.reminderMinutes = minutes
-    // A goal at or below the current count
-    // counts as reached.
+
+    guard goal != challenge.goal else {
+      return
+    }
+    let raised = goal > challenge.goal
+    let count = challenge.currentCount
+    if raised, goal > count {
+      challenge.keepGoing(to: goal)
+      return
+    }
+    challenge.goal = goal
+    guard !challenge.isCompleted else {
+      return
+    }
     if challenge.isGoalReached {
       challenge.complete()
     }
