@@ -124,6 +124,22 @@ final class DetailScreenTests: XCTestCase {
     XCTAssertTrue(empty.appears())
   }
 
+  /// Deleting the only entry that reached
+  /// the goal (10) reopens the challenge.
+  @MainActor
+  func testDeletingWinReopens() {
+    let app = App.show(.completedDetail)
+    let row = app.button("attemptRow")
+      .firstMatch
+    XCTAssertTrue(row.appears(within: 10))
+    let goal = app.button("newGoalButton")
+    XCTAssertTrue(goal.exists)
+    pick("Delete", on: row, app)
+    let log = app.button("logAttemptButton")
+    XCTAssertTrue(log.appears())
+    XCTAssertFalse(goal.exists)
+  }
+
   /// Below the history: the chart, and the
   /// form tips, closed until tapped.
   @MainActor

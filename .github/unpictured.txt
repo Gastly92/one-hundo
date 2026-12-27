@@ -27,14 +27,13 @@ CalendarView.swift
 # own screen), edit and delete attempts.
 ChallengeDetailView.swift
   // History refreshes automatically.
-  $0 == attempt
   ChallengeSettingsView(challenge) {
   LogAttemptView(
   NavigationStack {
   NewGoalView(
   challenge,
   challenge, cancels: true
-  challenge.attempts?.removeAll {
+  challenge.remove(attempt)
   delete(attempt)
   dismiss()
   editing: $0.attempt,
@@ -48,7 +47,6 @@ ChallengeDetailView.swift
   isDeleting = true
   isEditing = true
   let id = UUID()
-  modelContext.delete(attempt)
   modelContext.delete(challenge)
   on: now
   openLog(attempt)

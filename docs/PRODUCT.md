@@ -346,6 +346,15 @@ success haptic, then two choices:
   **Set a new goal** button (Cancel leaves
   it completed), which moves it back to the
   active list.
+- A win stands only while an entry in the
+  history reaches the goal (the starting
+  test counts). Editing the winning entry
+  below the goal, or deleting it, moves
+  the challenge back to the active list
+  with its reminders, unless another entry
+  still reaches the goal. No message says
+  so. Only a correction on this device
+  does this; the change then syncs.
 - Reopening a run leaves any other active
   runs alone, even for the same built-in.
   Each keeps its own history, goal and

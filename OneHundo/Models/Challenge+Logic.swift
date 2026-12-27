@@ -88,6 +88,30 @@ extension Challenge {
     completedDate = date
   }
 
+  /// A win stands on the history: once no
+  /// entry (the starting test included)
+  /// reaches the goal, a completed
+  /// challenge is active again. Run after
+  /// a correction on this device only,
+  /// never on what iCloud brings in: a
+  /// sync can deliver a challenge before
+  /// its attempts, and would take a real
+  /// win away on every device
+  /// (`docs/UX-REVIEW.md`, A4).
+  func reopenIfUnearned() {
+    guard isCompleted, personalBest < goal
+    else { return }
+    completedDate = nil
+  }
+
+  /// Deletes `attempt` from the history. A
+  /// win it alone earned goes with it.
+  func remove(_ attempt: Attempt) {
+    attempts?.removeAll { $0 == attempt }
+    modelContext?.delete(attempt)
+    reopenIfUnearned()
+  }
+
   /// The new goal to suggest: half as much
   /// again over the goal, or over the
   /// count if it went past the goal (so
@@ -262,6 +286,9 @@ extension Challenge {
   /// personal best, and the next target.
   /// Reaching the goal completes the
   /// challenge (a new goal continues it).
+  /// Correcting a day to below the goal
+  /// takes back a win no other entry
+  /// earned.
   @discardableResult
   func recordAttempt(
     count: Int,
@@ -275,7 +302,11 @@ extension Challenge {
     logAttempt(
       count: count, on: date, in: cal
     )
-    if count >= goal { complete(on: date) }
+    if count >= goal {
+      complete(on: date)
+    } else {
+      reopenIfUnearned()
+    }
     return LogOutcome(
       count: count,
       target: dayTarget,

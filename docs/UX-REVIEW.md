@@ -1,10 +1,12 @@
 # One Hundo UX review and implementation plan
 
-**Status** — Five of seven A items shipped
-to TestFlight. A2 is in [PR #158][24],
-not yet on a device. A4 needs a decision.
-B and C are design proposals. See
-[PRODUCT.md][1] for current behavior.
+**Status** — Six of seven A items are
+merged. A2 (1.2.5) awaits its device
+check. A4's rule is proposed in
+[PR #159][25], where the decision itself
+is up for review. B and C are design
+proposals. See [PRODUCT.md][1] for current
+behavior.
 
 The original audit used [cf0a670][2] and
 [saved screens][3] in light, dark, large
@@ -31,8 +33,8 @@ came from later TestFlight builds.
 1. Reviewers can cite the IDs below,
    challenge the evidence and mark proposals
    **accept**, **revise** or **defer** with a
-   reason. Settle A4 before changing how
-   corrections affect wins.
+   reason. A4's rule is reviewed in
+   [PR #159][25].
 2. On the latest main, reproduce the selected
    items. Group related changes by section
    to conserve CI. B can proceed while A4
@@ -94,22 +96,75 @@ nobody has asked for it.
 
 ### A4. Correcting the winning entry
 
-[Recording][10] sets completion when the
-count qualifies. [History deletion][11]
-removes the attempt without revisiting
-completion.
+**Decision under review** — chosen by the
+maintainer on 2026-12-27 and built in
+[PR #159][25]. Reviewers, challenge the
+rule here as well as the code.
 
-- [ ] Decide whether completion survives a
-  correction. Proposed rule — if the only
-  qualifying entry was a mistake, reopen the
-  challenge subject to the rule below.
-  Test editing 100 to 90 and
-  deleting 100, with and without another
-  qualifying entry. Include backdated
-  attempts, a goal lowered in Settings and a
-  later goal on the same challenge. Verify
-  the date, card, ring, reminders and history
-  agree after reload.
+> A win stands only while an entry
+> reaches the goal. When a correction on
+> this device leaves none, the challenge
+> is active again.
+
+The starting test counts as an entry. The
+history is the evidence, so nothing new is
+stored and nothing new syncs. No schema
+version, migration or CloudKit deploy.
+
+| Correction | Result |
+| --- | --- |
+| Edit the only 100 to 90 | Reopens |
+| Delete the only 100 | Reopens |
+| Another entry is at the goal | Stays won, same date |
+| Goal lowered to the count, entry kept | Stays won |
+| Goal lowered, then that entry cut below it | Reopens |
+| Old goal's entry deleted after a new goal's win | Stays won |
+
+What the rule leaves out, on purpose:
+
+- **No message.** The challenge moves back
+  to the active list with its ring,
+  target and reminders. No alert or
+  confirmation says the win was taken
+  back.
+- **The win date never moves.** If the
+  winning entry goes and another still
+  qualifies, the date stays.
+- **Nothing completes by itself.** Only
+  logging or a goal change in Settings
+  completes a challenge.
+- **Never on what iCloud brings in.** A
+  sync can deliver a challenge before its
+  attempts. Checking then could clear a
+  real win and sync that to every device.
+  This is a risk not ruled out, not one
+  seen. The correcting device clears the
+  win and that syncs like any other field.
+- **Old data stays as it is.** A win whose
+  entry was deleted before this version
+  stays won until the next correction.
+
+Alternatives set aside:
+
+- **A win is permanent.** Simplest, but
+  the list would say "Reached 100" with no
+  100 in the history.
+- **Store the evidence** (which entry or
+  goal change won). Covers every sync
+  order, at the cost of a schema version
+  and a CloudKit deploy.
+
+- [x] [Recording][10] and
+  [history deletion][11] apply the rule.
+  [Correction tests][26] cover each row
+  above, a backdated win and agreement of
+  the card, reminders and history after a
+  reload. A UI test deletes the winning
+  entry on `completedDetail`. 1.2.6.
+- [ ] On device, finish a challenge, then
+  delete the winning entry. Check the
+  card, ring, Today row and reminders.
+  Repeat by editing it below the goal.
 
 #### A3/A4. Separate runs and iCloud
 
@@ -128,18 +183,24 @@ completion.
   day within a run. [SyncWatcher][17]
   merges and plans reminders. Automatic
   reopening after corrections remains A4.
-- [ ] Sync a correction from another device.
-  Also merge competing same-day entries of
-  100 and 90 in both arrival orders. Vary
-  which was logged last. After merging days,
-  reconcile completion against surviving
-  evidence for that goal before scheduling
-  reminders. Retain a valid completion date
-  if supported by another win or a recorded
-  goal reduction. Define how to preserve
-  that evidence across sync. Verify both
-  devices agree after repeated sync and
-  relaunch, including the two-run case.
+- [ ] Two gaps remain across devices,
+  both rare and neither loses an entry.
+  One — two devices log 100 and 90 for
+  the same day, and merging keeps the 90
+  with the win still set. Two — one
+  device deletes the winning 100 while
+  another, offline, logs a different 100.
+  If "reopened" arrives last, the
+  challenge is active with a 100 in it
+  until the next qualifying log. Closing
+  either means checking wins after sync,
+  which needs the stored evidence set
+  aside under A4. Revisit if either shows
+  up on real devices.
+- [ ] On two devices, correct a win on one
+  and confirm the other agrees after sync
+  and relaunch, including the two-run
+  case.
 
 ### A5. Failed saves
 
@@ -325,3 +386,7 @@ how the daily increase works.
   ../OneHundoTests/RunTests.swift
 [24]:
   https://github.com/Gastly92/one-hundo/pull/158
+[25]:
+  https://github.com/Gastly92/one-hundo/pull/159
+[26]:
+  ../OneHundoTests/CorrectionTests.swift
