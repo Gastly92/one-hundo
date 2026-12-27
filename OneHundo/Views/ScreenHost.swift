@@ -181,6 +181,23 @@ struct ScreenHost: View {
       enroll(at: .test)
     case .enrollGoal:
       enroll(at: .goal)
+    case .blockedList:
+      ChallengeListView()
+        .environment(
+          \.remindersBlocked, true
+        )
+    case .blockedSettings:
+      if let pushUps {
+        ChallengeSettingsView(pushUps)
+          .environment(
+            \.remindersBlocked, true
+          )
+      }
+    case .blockedEnrollment:
+      enroll(at: .reminder)
+        .environment(
+          \.remindersBlocked, true
+        )
     case .enrollReminder:
       enroll(at: .reminder)
     case .challengeDetail:

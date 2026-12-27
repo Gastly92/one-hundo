@@ -83,6 +83,8 @@ struct IconSection: View {
 /// Goal, daily step and reminder, in the
 /// custom challenge form and settings.
 struct PlanSections: View {
+  @Environment(\.remindersBlocked)
+  private var blocked
   @Binding var invalid: Bool
   @Binding var draft: ChallengeDraft
   /// The quick goal buttons.
@@ -143,14 +145,16 @@ struct PlanSections: View {
         // Times are moments on a fixed day
         // in GMT (see `ReminderTime`).
         .environment(\.timeZone, .gmt)
-        // Only with the reminder on: "this
-        // time" means the time above.
-        Text("""
-          On days you haven't logged yet, a \
-          notification reminds you at this \
-          time.
-          """)
-          .font(.footnote)
+        if blocked {
+          ReminderWarning()
+        } else {
+          Text("""
+            On days you haven't logged \
+            yet, a notification reminds \
+            you at this time.
+            """)
+            .font(.footnote)
+        }
       }
     } header: {
       SectionTitle("Daily reminder")

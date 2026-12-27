@@ -40,6 +40,8 @@ struct EnrollFlowView: View {
   @State private var goal = 100
   @State private var increase = 1
   @State private var remind = true
+  @Environment(\.remindersBlocked)
+  private var blocked
   /// The reminder time, as `ReminderTime`
   /// keeps it for the picker.
   @State private var time = ReminderTime
@@ -353,15 +355,17 @@ extension EnrollFlowView {
         // Times are moments on a fixed day
         // in GMT (see `ReminderTime`).
         .environment(\.timeZone, .gmt)
-        // Only with the reminder on: "this
-        // time" means the time above.
-        Text("""
-          On days you haven't logged yet, a \
-          notification reminds you at this \
-          time.
-          """)
-          .font(.footnote)
-          .foregroundStyle(.secondary)
+        if blocked {
+          ReminderWarning()
+        } else {
+          Text("""
+            On days you haven't logged \
+            yet, a notification reminds \
+            you at this time.
+            """)
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
       }
     }
   }

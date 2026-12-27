@@ -47,6 +47,7 @@ struct AppLaunch {
     .newGoalLow, .addInProgress, .dayMissed,
     .detailToday, .settingsNoReminder,
     .tabs, .logCalendar,
+    .blockedList, .blockedSettings,
   ]
 
   /// How the sample data differs for

@@ -152,8 +152,8 @@ final class LoggingTests: XCTestCase {
       day: 2, hour: 20
     )
     XCTAssertEqual(note, """
-      This replaces the 31 seconds you \
-      logged that day.
+      Replace 31 seconds with 16 seconds \
+      on Jan 2, 2026?
       """)
   }
 

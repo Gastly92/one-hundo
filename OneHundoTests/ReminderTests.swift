@@ -8,6 +8,8 @@ private final class FakeNotifier: Notifier {
   var asked = 0
   var pending: [UNNotificationRequest] = []
 
+  func blocked() -> Bool { false }
+
   func ask() { asked += 1 }
 
   func replace(

@@ -8,6 +8,7 @@ struct RootView: View {
   /// checking iCloud for challenges.
   let restore: RestoreCheck
 
+  @State private var blocked = false
   @Query private var challenges: [Challenge]
   @Environment(\.now)
   private var now
@@ -45,6 +46,7 @@ struct RootView: View {
       CalendarView()
         .tabItem { calendarTab }
     }
+    .environment(\.remindersBlocked, blocked)
     .overlay { LaunchCover() }
     .environment(
       \.restorePhase, restore.phase
@@ -54,6 +56,10 @@ struct RootView: View {
         await ReminderSync.update(
           plan, with: notifier
         )
+        let denied = await notifier.blocked()
+        if !Task.isCancelled {
+          blocked = denied
+        }
       }
     }
   }

@@ -16,11 +16,10 @@ observed device results.
 1. Reviewers can cite the IDs below,
    challenge the evidence and mark proposals
    **accept**, **revise** or **defer** with a
-   reason. Settle the history and unit rules
-   in A2–A4 before changing stored data.
+   reason. Settle A2 and A4 before changing
+   units or how corrections affect wins.
 2. On the latest main, reproduce the selected
-   items. Start with A1 and A5 if product
-   decisions are still open. Work in the
+   items. Work in the
    three suggested batches below, grouping
    related changes to conserve CI.
 3. In each implementation PR, list covered
@@ -42,9 +41,10 @@ These risks follow from the code. Confirm
 each with a failing test before choosing the
 fix.
 
-[First implementation PR][18] covers A1
-and A5. A2–A4 still need product decisions.
-A6 and A7 remain open.
+[PR #153][18] shipped A1 and A5 to
+TestFlight 1.2.3 (34). The device check
+passed. [PR #156][19] covers A3, A6 and A7.
+A2 and A4 still need decisions.
 
 ### A1. Empty fields can submit stale data
 
@@ -79,20 +79,14 @@ daily increase and goal.
 
 ### A3. Completion changes in Settings
 
-Finish at 100, then raise the goal to 150 in
-Settings. [Applying settings][9] can set
-completion but never clears it. Saving
-unrelated settings while still above goal can
-also stamp a new completion date.
-
-- [ ] Match **Set a new goal** when raising
-  the goal above the current result, subject
-  to the A3/A4 rule below. Verify active
-  placement, history and reminder
-  eligibility. Preserve the original date on
-  unrelated edits. Check lowering the goal
-  against the celebration described in
-  PRODUCT.md.
+- [x] Finish at 100, then raise the goal
+  to 150 in [Settings][9]. Match **Set a
+  new goal** by reopening that run. Keep
+  the win date on unrelated saves and when
+  the raised goal is already met.
+- [x] Lowering a goal to the current count
+  or below completes an active run. Show
+  the celebration only after saving.
 
 ### A4. Correcting the winning entry
 
@@ -115,29 +109,19 @@ completion.
 
 #### A3/A4. Separate runs and iCloud
 
-[AddChallengeView][15] allows one active run
-per built-in. A fresh run has its own ID.
-[Duplicates][16] groups by ID, then by day
-within a run. [SyncWatcher][17] merges and
-plans reminders without checking completion.
-
-**Maintainer decision before implementation**
-Choose how to represent an older run that
-no longer qualifies while a newer run is
-active. Proposal — keep the newer run active
-and the corrected one inactive, with its
-history visible and no false “Reached” claim.
-Allow an explicit resume once the active
-slot is free. Never silently merge or delete
-either history to satisfy the limit.
-
-- [ ] Finish Push-ups, start a fresh run,
-  then raise the older goal or correct its
-  only winning attempt. Test both goal
-  entry points. Keep both IDs and histories,
-  one active run and only that run eligible
-  for reminders. Repeat with no active run
-  to check normal reopening.
+- [x] Allow explicit reopening even with
+  another active run. This preserves the
+  existing **Set a new goal** behavior.
+  [AddChallengeView][15] still blocks a
+  fresh start while any run is active.
+  No archive state or queue is needed.
+  Test both ways to raise the older goal,
+  reload and check both histories and
+  reminder schedules independently.
+  [Duplicates][16] groups by ID, then by
+  day within a run. [SyncWatcher][17]
+  merges and plans reminders. Automatic
+  reopening after corrections remains A4.
 - [ ] Sync a correction from another device.
   Also merge competing same-day entries of
   100 and 90 in both arrival orders. Vary
@@ -168,29 +152,24 @@ fixing this.
 
 ### A6. Blocked reminders
 
-[PhoneNotifier.ask][13] discards the
-authorization result. Enable reminders, deny
-access and reopen Settings.
-
-- [ ] Explain when this device cannot deliver
-  reminders and offer **Open Settings**.
-  Refresh on return. Keep the synced
-  preference separate from device permission.
-  Test denied, granted and changed access
-  with a fake notification hub and verify the
-  prompt on device.
+- [x] Read [device permission][13] after
+  scheduling and on return. Explain denied
+  access and offer **Open Settings**. Keep
+  the synced preference unchanged. Cover
+  permission changes with a fake hub.
+- [ ] On device, deny the prompt, then
+  enable notifications in Settings. Check
+  that the warning clears on return.
 
 ### A7. Replacing a past result
 
-In [logReplace][14], a small note is the only
-warning before replacing 20 with 16.
-
-- [ ] Show date, old value and new value
-  together. Change **Save** to **Replace**
-  for a collision. Choose an unused date and
-  verify the warning clears. Cancel must
-  preserve 20. Replace must leave one entry.
-  Keep ordinary edits and new logs quick.
+- [x] In [logReplace][14], show the date,
+  old value and new value together. Use
+  **Replace** for a collision. Keep **Save**
+  for ordinary edits and new days.
+- [ ] On device, switch to an unused date
+  and back. Cancel must preserve 20.
+  Replace must leave one entry of 16.
 
 ## B. Make everyday actions clearer
 
@@ -333,3 +312,5 @@ how the daily increase works.
   ../OneHundo/Support/SyncWatcher.swift
 [18]:
   https://github.com/Gastly92/one-hundo/pull/153
+[19]:
+  https://github.com/Gastly92/one-hundo/pull/156

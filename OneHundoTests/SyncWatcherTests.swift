@@ -13,6 +13,8 @@ private final class Recorder: Notifier {
     // Set by each test.
   }
 
+  func blocked() -> Bool { false }
+
   func ask() {
     // The watcher never asks.
   }

@@ -26,6 +26,8 @@ struct ChallengeListView: View {
   private var now
   @Environment(\.dynamicTypeSize)
   private var textSize
+  @Environment(\.remindersBlocked)
+  private var blocked
   @Environment(\.restorePhase)
   private var restore
 
@@ -39,6 +41,13 @@ struct ChallengeListView: View {
 
   private var active: [Challenge] {
     challenges.filter { !$0.isCompleted }
+  }
+
+  private var showWarning: Bool {
+    blocked
+      && active.contains(
+        where: \.remindsDaily
+      )
   }
 
   /// Reached goals, below the active ones.
@@ -76,7 +85,13 @@ struct ChallengeListView: View {
   @ViewBuilder
   private var content: some View {
     if !challenges.isEmpty {
-      ScrollView { grid }
+      ScrollView {
+        if showWarning {
+          ReminderWarning()
+            .padding()
+        }
+        grid
+      }
     } else {
       WelcomeView(phase: restore) {
         isAdding = true

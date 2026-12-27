@@ -17,6 +17,28 @@ final class RecordInputTests: XCTestCase {
     )
   }
 
+  func testReplacementTracksInput() {
+    let app = App.show(.logReplace)
+    let save = app.button("logSaveButton")
+    XCTAssertTrue(save.appears())
+    XCTAssertEqual(save.label, "Replace")
+    let field = app.field("logCount.field")
+    let note = app.text("replaceNote")
+    clear(field, in: app)
+    XCTAssertFalse(save.isEnabled)
+    XCTAssertFalse(note.exists)
+    field.typeText("16")
+    XCTAssertTrue(note.appears())
+    let prompt = note.label
+    XCTAssertTrue(
+      prompt.contains("Replace 20 with 16")
+    )
+    save.tap()
+    XCTAssertTrue(
+      app.text("logOutcomeTitle").appears()
+    )
+  }
+
   func testEmptyLogAndExplicitZero() {
     let app = App.show(.logAttempt)
     let field = app.field("logCount.field")
@@ -74,6 +96,29 @@ final class RecordInputTests: XCTestCase {
     clear(goal, in: more)
     XCTAssertFalse(
       more.button("keepGoing").isEnabled
+    )
+  }
+
+  func testLowerGoalAfterRetry() {
+    let app = App.start(
+      screen: .challengeSettings,
+      arguments: ["-failFirstSave"]
+    )
+    let field = app.field("goal.field")
+    clear(field, in: app)
+    field.typeText("10")
+    app.button("settingsSave").tap()
+    let retry = app.buttons["Retry"]
+    XCTAssertTrue(retry.appears())
+    let title = app.text("logOutcomeTitle")
+    XCTAssertFalse(title.exists)
+    retry.tap()
+    XCTAssertTrue(title.appears())
+    XCTAssertEqual(
+      title.label, "Goal reached!"
+    )
+    XCTAssertTrue(
+      app.button("setNewGoal").exists
     )
   }
 

@@ -54,6 +54,14 @@ logged it on another device. Reminder
 settings sync like the rest, so they're
 the same on every device.
 
+Notification permission is local. When
+blocked, the Challenges list shows **Open
+Settings** if any active run has reminders
+on. The same warning appears by enabled
+reminders in setup and Settings. Returning
+from iOS Settings refreshes permission
+without changing the synced preference.
+
 ## Challenges
 
 **Built-in challenges** come ready to start,
@@ -174,10 +182,9 @@ list of choices:
 - Each built-in challenge, with its name and
   a one-line description. Built-ins you're
   currently doing are shown greyed out with
-  "In progress", so there is only one active
-  challenge per built-in. Once it's
-  completed, the built-in is available to
-  start again (as a fresh challenge). Custom
+  "In progress" while any run is active.
+  Once all runs are complete, you can start
+  a fresh run with its own history. Custom
   challenges have no such limit.
 - **Custom challenge** at the bottom, which
   opens the custom challenge form.
@@ -274,9 +281,14 @@ Opened from a card or from the calendar.
   **Delete challenge** button at the
   bottom, with a confirmation.
   - The goal can be raised or lowered at any
-    time. Lowering it to at or below your
-    current count counts as reaching it: you
-    get the goal-reached celebration.
+    time. Raising it above your current
+    count reopens a completed run. Other
+    settings keep the completion date.
+    Lowering the goal to your current count
+    or below completes an active run. A
+    successful save shows the goal reached
+    celebration once, without adding an
+    attempt or claiming a personal best.
 
 ### Log attempt (sheet)
 
@@ -290,9 +302,12 @@ Opened from a card or from the calendar.
   sheet, History, a calendar day), in the
   phone's region format, with the year
   added for a day in another year. (1.1.2)
-- **Save**. One attempt per challenge per
-  day: logging the same day again replaces
-  that day's count.
+- **Save** logs one attempt per challenge
+  per day. Picking an occupied day for a
+  new log shows the date and both values.
+  **Replace** updates that entry. Cancel
+  keeps the old one. Picking an unused day
+  restores **Save**.
 - Editing an attempt (swipe in History, or
   **Edit today**) opens the same sheet with
   its count; the date stays fixed.
@@ -326,6 +341,11 @@ success haptic, then two choices:
   **Set a new goal** button (Cancel leaves
   it completed), which moves it back to the
   active list.
+- Reopening a run leaves any other active
+  runs alone, even for the same built-in.
+  Each keeps its own history, goal and
+  reminders. Finishing one only completes
+  that run.
 
 ### Calendar (Calendar tab)
 

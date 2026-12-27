@@ -72,7 +72,7 @@ struct LogAttemptView: View {
       return nil
     }
     return challenge
-      .replacementNote(on: date)
+      .replacementNote(on: date, with: count)
   }
 
   var body: some View {
@@ -111,9 +111,17 @@ struct LogAttemptView: View {
     ToolbarItem(
       placement: .confirmationAction
     ) {
-      Button("Save") { save() }
-        .disabled(countInvalid)
-        .testID("logSaveButton")
+      Button {
+        save()
+      } label: {
+        if replacementNote == nil {
+          Text("Save")
+        } else {
+          Text("Replace")
+        }
+      }
+      .disabled(countInvalid)
+      .testID("logSaveButton")
     }
   }
 
@@ -133,11 +141,14 @@ struct LogAttemptView: View {
             .fullWidth()
         }
         dateRow
-        if let replacementNote {
+        if let replacementNote,
+          !countInvalid {
           Text(replacementNote)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+            .font(.headline)
+            .wrapsText()
+            .testID("replaceNote")
         }
+        if picking { dayPicker }
       }
       .padding()
     }
@@ -150,7 +161,6 @@ struct LogAttemptView: View {
   private var dateRow: some View {
     if attempt == nil {
       dayButton
-      if picking { dayPicker }
     } else {
       LabeledContent("Date") { dayText }
     }
