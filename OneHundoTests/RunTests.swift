@@ -83,6 +83,25 @@ final class RunTests: XCTestCase {
     XCTAssertEqual(run.completedDate, day(2))
   }
 
+  func testCelebrateOnce() throws {
+    let store = try TestStore()
+    let run = store.pushUps()
+    run.log(50, day: 2)
+    var draft = ChallengeDraft(run)
+    draft.goal = 40
+    let win = try XCTUnwrap(
+      draft.apply(to: run)
+    )
+    XCTAssertTrue(win.reachedGoal)
+    XCTAssertFalse(win.isNewBest)
+    XCTAssertEqual(win.count, 50)
+    XCTAssertEqual(win.goal, 40)
+    XCTAssertNil(draft.apply(to: run))
+    draft.goal = 30
+    XCTAssertNil(draft.apply(to: run))
+    XCTAssertEqual(run.allAttempts.count, 1)
+  }
+
   func testRaiseBelowResult() throws {
     let store = try TestStore()
     let run = store.pushUps()

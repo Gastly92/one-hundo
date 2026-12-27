@@ -15,6 +15,29 @@ final class PhoneNotifierTests: XCTestCase {
     )
   }
 
+  func testDeviceAccessChanges() async {
+    let hub = FakeHub()
+    let phone = PhoneNotifier(hub: hub)
+    let unknown = await phone.blocked()
+    XCTAssertFalse(unknown)
+    hub.status = .denied
+    let denied = await phone.blocked()
+    XCTAssertTrue(denied)
+    hub.status = .authorized
+    let allowed = await phone.blocked()
+    XCTAssertFalse(allowed)
+    XCTAssertTrue(hub.log.isEmpty)
+  }
+
+  func testReadWithoutPrompt() async {
+    let phone = PhoneNotifier()
+    let denied = await phone.blocked()
+    let hub = UNUserNotificationCenter
+      .current()
+    let status = await hub.permission()
+    XCTAssertEqual(denied, status == .denied)
+  }
+
   func testReplacesWhatIsPending() async {
     let hub = FakeHub()
     let reminder = Reminder(
@@ -36,6 +59,14 @@ final class PhoneNotifierTests: XCTestCase {
 @MainActor
 private final class FakeHub:
   NotificationHub {
+  var status: UNAuthorizationStatus =
+    .notDetermined
+
+  func permission()
+    -> UNAuthorizationStatus {
+    status
+  }
+
   private(set) var log: [String] = []
   private(set) var options:
     UNAuthorizationOptions = []

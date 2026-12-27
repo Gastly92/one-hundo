@@ -54,6 +54,14 @@ logged it on another device. Reminder
 settings sync like the rest, so they're
 the same on every device.
 
+Notification permission is local. When
+blocked, the Challenges list shows **Open
+Settings** if any active run has reminders
+on. The same warning appears by enabled
+reminders in setup and Settings. Returning
+from iOS Settings refreshes permission
+without changing the synced preference.
+
 ## Challenges
 
 **Built-in challenges** come ready to start,
@@ -277,7 +285,10 @@ Opened from a card or from the calendar.
     count reopens a completed run. Other
     settings keep the completion date.
     Lowering the goal to your current count
-    or below completes an active run.
+    or below completes an active run. A
+    successful save shows the goal reached
+    celebration once, without adding an
+    attempt or claiming a personal best.
 
 ### Log attempt (sheet)
 
@@ -291,9 +302,12 @@ Opened from a card or from the calendar.
   sheet, History, a calendar day), in the
   phone's region format, with the year
   added for a day in another year. (1.1.2)
-- **Save**. One attempt per challenge per
-  day: logging the same day again replaces
-  that day's count.
+- **Save** logs one attempt per challenge
+  per day. Picking an occupied day for a
+  new log shows the date and both values.
+  **Replace** updates that entry. Cancel
+  keeps the old one. Picking an unused day
+  restores **Save**.
 - Editing an attempt (swipe in History, or
   **Edit today**) opens the same sheet with
   its count; the date stays fixed.

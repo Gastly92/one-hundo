@@ -148,14 +148,20 @@ extension Challenge {
   /// replaces.
   func replacementNote(
     on day: Date,
+    with count: Int,
     in cal: Calendar = .current
   ) -> String? {
     guard let old = attempt(on: day, in: cal)
     else { return nil }
-    let count = unit.format(old.count)
+    let before = unit.format(old.count)
+    let after = unit.format(count)
+    var style = Date.FormatStyle.dateTime
+      .year().month().day()
+    style.timeZone = cal.timeZone
+    let date = day.formatted(style)
     return String(localized: """
-      This replaces the \(count) you logged \
-      that day.
+      Replace \(before) with \(after) on \
+      \(date)?
       """)
   }
 

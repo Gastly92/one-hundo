@@ -43,9 +43,8 @@ fix.
 
 [PR #153][18] shipped A1 and A5 to
 TestFlight 1.2.3 (34). The device check
-passed. [A3 follow-up][19] covers explicit
-reopening. A2 and A4 still need decisions.
-A6 and A7 remain open.
+passed. [PR #156][19] covers A3, A6 and A7.
+A2 and A4 still need decisions.
 
 ### A1. Empty fields can submit stale data
 
@@ -85,9 +84,9 @@ daily increase and goal.
   new goal** by reopening that run. Keep
   the win date on unrelated saves and when
   the raised goal is already met.
-- [ ] Lowering a goal to the current count
-  or below completes the run. The planned
-  celebration in Settings remains open.
+- [x] Lowering a goal to the current count
+  or below completes an active run. Show
+  the celebration only after saving.
 
 ### A4. Correcting the winning entry
 
@@ -153,29 +152,24 @@ fixing this.
 
 ### A6. Blocked reminders
 
-[PhoneNotifier.ask][13] discards the
-authorization result. Enable reminders, deny
-access and reopen Settings.
-
-- [ ] Explain when this device cannot deliver
-  reminders and offer **Open Settings**.
-  Refresh on return. Keep the synced
-  preference separate from device permission.
-  Test denied, granted and changed access
-  with a fake notification hub and verify the
-  prompt on device.
+- [x] Read [device permission][13] after
+  scheduling and on return. Explain denied
+  access and offer **Open Settings**. Keep
+  the synced preference unchanged. Cover
+  permission changes with a fake hub.
+- [ ] On device, deny the prompt, then
+  enable notifications in Settings. Check
+  that the warning clears on return.
 
 ### A7. Replacing a past result
 
-In [logReplace][14], a small note is the only
-warning before replacing 20 with 16.
-
-- [ ] Show date, old value and new value
-  together. Change **Save** to **Replace**
-  for a collision. Choose an unused date and
-  verify the warning clears. Cancel must
-  preserve 20. Replace must leave one entry.
-  Keep ordinary edits and new logs quick.
+- [x] In [logReplace][14], show the date,
+  old value and new value together. Use
+  **Replace** for a collision. Keep **Save**
+  for ordinary edits and new days.
+- [ ] On device, switch to an unused date
+  and back. Cancel must preserve 20.
+  Replace must leave one entry of 16.
 
 ## B. Make everyday actions clearer
 

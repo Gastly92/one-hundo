@@ -114,7 +114,10 @@ struct ChallengeDraft {
   /// Saves settings. Name, unit, shape and
   /// color only change on custom
   /// challenges.
-  func apply(to challenge: Challenge) {
+  @discardableResult
+  func apply(
+    to challenge: Challenge
+  ) -> LogOutcome? {
     if challenge.isCustom {
       challenge.name = cleanName
       challenge.unit = unit
@@ -126,21 +129,29 @@ struct ChallengeDraft {
     challenge.reminderMinutes = minutes
 
     guard goal != challenge.goal else {
-      return
+      return nil
     }
     let raised = goal > challenge.goal
     let count = challenge.currentCount
     if raised, goal > count {
       challenge.keepGoing(to: goal)
-      return
+      return nil
     }
     challenge.goal = goal
-    guard !challenge.isCompleted else {
-      return
-    }
-    if challenge.isGoalReached {
-      challenge.complete()
-    }
+    guard
+      !challenge.isCompleted,
+      challenge.isGoalReached
+    else { return nil }
+    challenge.complete()
+    // Celebrate without logging a new set.
+    return LogOutcome(
+      count: count,
+      target: goal,
+      goal: goal,
+      nextTarget: goal,
+      isNewBest: false,
+      unit: challenge.unit
+    )
   }
 }
 

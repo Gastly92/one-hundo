@@ -20,6 +20,7 @@ struct ChallengeSettingsView: View {
   @State private var goalInvalid = false
   private var saver = SaveAction()
   @State private var draft: ChallengeDraft
+  @State private var outcome: LogOutcome?
   @State private var confirming = false
 
   init(
@@ -40,8 +41,14 @@ struct ChallengeSettingsView: View {
   }
 
   var body: some View {
-    NavigationStack { page }
-      .saveAlert(saver.alert)
+    if let outcome {
+      LogAttemptView(
+        challenge, outcome: outcome
+      )
+    } else {
+      NavigationStack { page }
+        .saveAlert(saver.alert)
+    }
   }
 
   private var page: some View {
@@ -115,8 +122,12 @@ struct ChallengeSettingsView: View {
   private func save() {
     saver.save(in: modelContext) {
       draft.apply(to: challenge)
-    } success: { _ in
-      dismiss()
+    } success: { result in
+      if let result {
+        outcome = result
+      } else {
+        dismiss()
+      }
     }
   }
 

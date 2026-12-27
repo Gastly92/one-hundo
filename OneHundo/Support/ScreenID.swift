@@ -31,6 +31,8 @@ enum ScreenID: String, CaseIterable,
   case noHistory, logMissed, logReplace
   case newGoalLow, addInProgress, dayMissed
   case detailToday, settingsNoReminder
+  case blockedList, blockedSettings
+  case blockedEnrollment
   case tabs, customTimed, customIcon
   // The tabs with no challenges yet, as on
   // a first launch.

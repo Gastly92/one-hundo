@@ -76,7 +76,9 @@ extension Challenge {
     day number: Int, hour: Int = 12
   ) -> String? {
     let date = day(number, hour: hour)
-    return replacementNote(on: date, in: utc)
+    return replacementNote(
+      on: date, with: 16, in: utc
+    )
   }
 }
 

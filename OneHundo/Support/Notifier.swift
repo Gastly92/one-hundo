@@ -9,6 +9,7 @@ protocol Notifier: Sendable {
   /// Asks to show notifications. iOS shows
   /// its prompt only the first time.
   func ask() async
+  func blocked() async -> Bool
   /// Replaces every pending reminder.
   func replace(
     with requests: [UNNotificationRequest]
@@ -22,6 +23,8 @@ protocol Notifier: Sendable {
 /// answer the permission prompt.)
 @MainActor
 protocol NotificationHub {
+  func permission() async
+    -> UNAuthorizationStatus
   func requestAuthorization(
     options: UNAuthorizationOptions
   ) async throws -> Bool
@@ -32,7 +35,18 @@ protocol NotificationHub {
 }
 
 extension UNUserNotificationCenter:
-  NotificationHub {}
+  NotificationHub {
+  func permission() async
+    -> UNAuthorizationStatus {
+    await withCheckedContinuation { reply in
+      getNotificationSettings { settings in
+        let status =
+          settings.authorizationStatus
+        reply.resume(returning: status)
+      }
+    }
+  }
+}
 
 /// The phone's notification center.
 @MainActor
@@ -44,6 +58,10 @@ final class PhoneNotifier: Notifier {
       UNUserNotificationCenter.current()
   ) {
     self.hub = hub
+  }
+
+  func blocked() async -> Bool {
+    await hub.permission() == .denied
   }
 
   func ask() async {
@@ -66,6 +84,8 @@ final class PhoneNotifier: Notifier {
 /// UI tests: no permission prompt, and
 /// nothing scheduled.
 struct SilentNotifier: Notifier {
+  func blocked() -> Bool { false }
+
   func ask() {
     // Never prompts.
   }

@@ -1266,16 +1266,6 @@
         }
       }
     },
-    "This replaces the %@ you logged that day.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "그날 기록한 내용(%@)을 대체해요."
-          }
-        }
-      }
-    },
     "Time": {
       "localizations": {
         "ko": {
@@ -1512,6 +1502,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "초"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "덮어쓰기"
+          }
+        }
+      }
+    },
+    "Replace %@ with %@ on %@?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%3$@ 기록을 %1$@에서 %2$@(으)로 바꿀까요?"
+          }
+        }
+      }
+    },
+    "Notifications are off on this device. Turn them on to receive reminders.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기에서 알림이 꺼져 있어요. 리마인더를 받으려면 알림을 켜 주세요."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 열기"
           }
         }
       }
