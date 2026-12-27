@@ -1,7 +1,8 @@
 # One Hundo UX review and implementation plan
 
 **Status** — Five of seven A items shipped
-to TestFlight. A2 and A4 need decisions.
+to TestFlight. A2 is in [PR #158][24],
+not yet on a device. A4 needs a decision.
 B and C are design proposals. See
 [PRODUCT.md][1] for current behavior.
 
@@ -30,12 +31,12 @@ came from later TestFlight builds.
 1. Reviewers can cite the IDs below,
    challenge the evidence and mark proposals
    **accept**, **revise** or **defer** with a
-   reason. Settle A2 and A4 before changing
-   units or how corrections affect wins.
+   reason. Settle A4 before changing how
+   corrections affect wins.
 2. On the latest main, reproduce the selected
    items. Group related changes by section
-   to conserve CI. B can proceed while A2
-   and A4 are open.
+   to conserve CI. B can proceed while A4
+   is open.
 3. In each implementation PR, list covered
    IDs, test evidence and remaining
    decisions. Link the PR here, update
@@ -61,19 +62,24 @@ clear and support goals other than 100.
 
 ### A2. Changing units relabels history
 
-[ChallengeDraft.apply][8] changes the unit
-without converting values. Change a 45-second
-plank to minutes and inspect history, best,
-daily increase and goal.
+Decided 2026-12-27 — lock the unit, as
+recommended. Conversion with a preview was
+set aside: it needs rounding rules, and
+nobody has asked for it.
 
-- [ ] Decide whether to lock units after the
-  first entry (recommended, including the
-  starting test) or offer an explicit
-  migration with a preview. Never silently
-  turn 45 seconds into 45 minutes. Define
-  rounding for partial minutes and keep reps
-  separate from time. Test cancellation and
-  reopening the challenge.
+- [x] [ChallengeDraft.apply][8] no longer
+  changes the unit. Every challenge starts
+  with its test logged, so the unit is
+  fixed from the start. Settings show it
+  with a note in place of the picker
+  (`customSettings`). The form for a new
+  custom challenge still picks it.
+  [PR #158][24], 1.2.5.
+- [ ] On device, open a timed custom
+  challenge's Settings. Check the unit and
+  note with VoiceOver and at the largest
+  text size. Rename it, save and confirm
+  history, best and goal keep their unit.
 
 ### A3. Completion changes in Settings
 
@@ -317,3 +323,5 @@ how the daily increase works.
   ../OneHundoTests/SaveTests.swift
 [23]:
   ../OneHundoTests/RunTests.swift
+[24]:
+  https://github.com/Gastly92/one-hundo/pull/158

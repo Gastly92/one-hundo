@@ -2,9 +2,12 @@ import SwiftUI
 
 /// A custom challenge's name and unit, in
 /// the custom challenge form and its
-/// settings.
+/// settings. Settings only show the unit
+/// (`locked`): the test, goal and history
+/// are counted in it.
 struct CustomSections: View {
   @Binding var draft: ChallengeDraft
+  let locked: Bool
 
   var body: some View {
     Section {
@@ -19,17 +22,33 @@ struct CustomSections: View {
       SectionTitle("Name")
     }
     Section {
-      Picker(
-        "Unit", selection: $draft.unit
-      ) {
-        ForEach(
-          CountUnit.allCases, id: \.self
-        ) { Text($0.title).tag($0) }
+      if locked {
+        Text(draft.unit.title)
+      } else {
+        picker
       }
-      .pickerStyle(.segmented)
     } header: {
       SectionTitle("Unit")
+    } footer: {
+      if locked {
+        Text("""
+          A challenge keeps the unit it \
+          started with, so your history \
+          stays true.
+          """)
+      }
     }
+  }
+
+  private var picker: some View {
+    Picker(
+      "Unit", selection: $draft.unit
+    ) {
+      ForEach(
+        CountUnit.allCases, id: \.self
+      ) { Text($0.title).tag($0) }
+    }
+    .pickerStyle(.segmented)
   }
 }
 

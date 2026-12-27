@@ -48,7 +48,9 @@ struct CustomChallengeView: View {
 
   private var form: some View {
     Form {
-      CustomSections(draft: $draft)
+      CustomSections(
+        draft: $draft, locked: false
+      )
       test
       PlanSections(
         invalid: $goalInvalid,
