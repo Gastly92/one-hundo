@@ -232,6 +232,9 @@ form:
   minutes (default reps). The unit is used in
   labels, e.g. "Try 46 seconds today". Higher
   is always better.
+  Pick it here: once the challenge starts
+  its unit is fixed, as the test, goal and
+  history are counted in it.
 - **Test yourself**: the starting count
   (today's test, default 1).
 - Then the same fields as the enroll flow:
@@ -273,8 +276,10 @@ Opened from a card or from the calendar.
 - **Settings** (the gear in the top bar, a
   sheet with Cancel and Save): edit goal,
   daily increase, reminder, and for custom
-  challenges name, unit and icon (last,
-  as in the form).
+  challenges name and icon (last, as in
+  the form). A custom challenge's unit
+  shows but can't change, so 45 seconds
+  never turns into 45 minutes.
   Under
   the goal, the pace ("At this pace you'd
   hit 150 in about 140 days"). A red
