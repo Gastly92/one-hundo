@@ -111,16 +111,19 @@ struct ChallengeDraft {
     return challenge
   }
 
-  /// Saves settings. Name, unit, shape and
-  /// color only change on custom
-  /// challenges.
+  /// Saves settings. Name, shape and color
+  /// only change on custom challenges. The
+  /// unit never changes after the start:
+  /// the test, goal and every attempt are
+  /// counted in it, and a new unit would
+  /// relabel them (45 seconds as 45
+  /// minutes).
   @discardableResult
   func apply(
     to challenge: Challenge
   ) -> LogOutcome? {
     if challenge.isCustom {
       challenge.name = cleanName
-      challenge.unit = unit
       challenge.colorName = colorName
       challenge.marker = marker
     }

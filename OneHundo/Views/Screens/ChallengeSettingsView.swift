@@ -3,8 +3,9 @@ import SwiftUI
 
 /// A challenge's settings, from the gear on
 /// its screen: goal, daily step and
-/// reminder (plus name, unit and icon for
-/// custom ones), and Delete challenge.
+/// reminder (plus name and icon for
+/// custom ones, whose unit shows but can't
+/// change), and Delete challenge.
 struct ChallengeSettingsView: View {
   let challenge: Challenge
   /// Called once Delete is confirmed. The
@@ -77,7 +78,9 @@ struct ChallengeSettingsView: View {
   private var form: some View {
     Form {
       if challenge.isCustom {
-        CustomSections(draft: $draft)
+        CustomSections(
+          draft: $draft, locked: true
+        )
       }
       PlanSections(
         invalid: $goalInvalid,

@@ -156,7 +156,8 @@ final class ChallengeDraftTests: XCTestCase {
     draft.minutes = 60
     draft.apply(to: plank)
     XCTAssertEqual(plank.name, "Side plank")
-    XCTAssertEqual(plank.unit, .minutes)
+    // The unit is fixed once started.
+    XCTAssertEqual(plank.unit, .reps)
     XCTAssertEqual(plank.colorName, "red")
     XCTAssertEqual(plank.marker, .triangle)
     XCTAssertEqual(plank.goal, 100)
