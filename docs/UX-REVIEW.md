@@ -1,12 +1,12 @@
 # One Hundo UX review and implementation plan
 
-**Status** — Six of seven A items are
-merged. A2 (1.2.5) awaits its device
-check. A4's rule is proposed in
-[PR #159][25], where the decision itself
-is up for review. B and C are design
-proposals. See [PRODUCT.md][1] for current
-behavior.
+**Status** — All seven A items are merged
+(A2 in 1.2.5, A4 in 1.2.6). Neither is
+on TestFlight yet, so their device checks
+are open. B and C remain, planned as
+three PRs under [Plan for the remaining
+work](#plan-for-the-remaining-work). See
+[PRODUCT.md][1] for current behavior.
 
 The original audit used [cf0a670][2] and
 [saved screens][3] in light, dark, large
@@ -33,12 +33,11 @@ came from later TestFlight builds.
 1. Reviewers can cite the IDs below,
    challenge the evidence and mark proposals
    **accept**, **revise** or **defer** with a
-   reason. A4's rule is reviewed in
-   [PR #159][25].
+   reason.
 2. On the latest main, reproduce the selected
-   items. Group related changes by section
-   to conserve CI. B can proceed while A4
-   is open.
+   items. Follow the three PRs planned
+   below. They group changes to conserve
+   CI.
 3. In each implementation PR, list covered
    IDs, test evidence and remaining
    decisions. Link the PR here, update
@@ -51,6 +50,185 @@ progress rings, shape and color markers,
 single-column cards at large sizes and
 forgiving missed days. Keep the one-set goal
 clear and support goals other than 100.
+
+## Plan for the remaining work
+
+B and C ship as three PRs. Section A is
+done. Each PR changes how screens look, so
+it costs Mac time twice a push: once to
+record the snapshots, once for the full
+suite on them. The rules below keep that
+to one push a PR where review allows.
+
+| PR | Items | Screens |
+| --- | --- | --- |
+| 1 | B2, B3, copy for those screens | Challenge detail, logging, results |
+| 2 | B1, B4, the remaining copy | Dashboard, enrollment, custom form |
+| 3 | C1, C2, C3 | Calendar, form tips, celebrations |
+
+Take them in this order. PR 1 covers the
+flow used every day. PR 3 waits on the
+most decisions.
+
+### Rules for each PR
+
+- **Decide first, push once.** Put the
+  PR's open decisions below to the
+  maintainer and record the answers here
+  before any push. [PR #159][25] ran the
+  full suite three times because one
+  decision arrived during review.
+- **Label, then push.** Open the PR from a
+  docs commit, add `record-snapshots`,
+  then push the code, as [PR #158][24]
+  did. Look at every recorded image in
+  CI's commit.
+- **One push a review round.** Answer every
+  finding of a round in a single push.
+- **No docs-only pushes to a tested PR.**
+  Carry doc fixes in the next code push or
+  the next PR.
+- **In the PR**, list the IDs covered, the
+  decisions taken, test evidence and what
+  is still unverified. Update
+  [PRODUCT.md][4], this file and, where a
+  pictured screen changes,
+  `docs/APPSTORE.md` and the App Store
+  screenshots.
+- **Version.** These are new behavior, so
+  each PR takes a minor version, starting
+  at 1.3.0.
+
+### TestFlight
+
+One upload covers several PRs. Upload
+after PR 1 merges, which also puts 1.2.5
+and 1.2.6 on the phone. Then do the open
+device checks together: A2, A4 (one and
+two devices), A6's first prompt and PR 1's
+own. Upload again after PR 3, or after
+PR 2 if the maintainer wants it sooner.
+
+### Decisions to settle
+
+Each blocks the PR it is listed under.
+Recommendations are Claude's. Mark each
+**accept**, **revise** or **defer**.
+
+#### PR 1 — detail and logging
+
+- [ ] **D1 Save position** (B3). Keep Save
+  in the top bar, or move it to a full
+  width button above the keyboard with
+  Cancel left in the bar. Recommended —
+  the bottom button. The top corner is a
+  long reach with one hand.
+- [ ] **D2 Hit target shortcut** (B3). Add
+  a one-tap "Hit target", or not.
+  Recommended — not. The target is already
+  prefilled, so Save logs it, and a second
+  button invites accidental logs.
+- [ ] **D3 Logging header** (B3). Name the
+  challenge and the day's target on the
+  sheet, e.g. "Push-ups" with "Target 11".
+  Recommended — accept. Nothing on the
+  sheet says which challenge or what the
+  prefilled number is.
+- [ ] **D4 Typing hint** (B3). How to show
+  the number can be typed. Options — a
+  caption under it ("Tap the number to
+  type"), or open the keyboard at once.
+  Recommended — the caption. An open
+  keyboard hides the date row and suits
+  small steps less.
+- [ ] **D5 Detail layout** (B2). Move the
+  chart above a three-row history with
+  **See all**, or keep the full history
+  first. Recommended — defer. See all
+  needs a new screen, and edit and delete
+  must stay within reach. Relabel the ring
+  and show tomorrow's target now.
+- [ ] **D6 Gesture teaching** (B2). Teach
+  swipe and long-press once, or not.
+  Recommended — a one-line footer under
+  the history, not a one-time tip. A tip
+  needs stored state and a reset for
+  tests.
+- [ ] **D7 Copy for these screens.** From
+  the table under B — "Try 11 today",
+  "Done: 20", "How many did you do?" (both
+  rows), "Good effort!", the missed-target
+  message and "Keep going". Recommended —
+  accept the question naming the
+  challenge, with "How long did you go?"
+  for timed ones, the missed-target
+  message and "Start new goal". Keep "Try
+  11 today" and "Done: 20", which read
+  well on a card at a glance.
+  Revise "Every rep counts!" to wording
+  that also fits timed challenges.
+
+#### PR 2 — dashboard and enrollment
+
+- [ ] **D8 Dashboard summary** (B1). Show
+  "2 of 4 challenges done today" above the
+  cards, counting active challenges only,
+  or not. Recommended — accept, hidden
+  with no active challenge.
+- [ ] **D9 Logged cards** (B1). How a
+  logged card differs beyond color. It
+  already shows a checkmark. Recommended —
+  keep the checkmark and strengthen the
+  progress text and bar. Skip a new
+  badge.
+- [ ] **D10 Add card** (B1). Soften the
+  dashed Add card, or leave it.
+  Recommended — soften once there is at
+  least one challenge. Keep it prominent
+  on an empty list.
+- [ ] **D11 Enrollment progress** (B4).
+  Four progress segments with a spoken
+  step count and a visible Cancel on every
+  step. Recommended — accept.
+- [ ] **D12 Onboarding copy.** The first
+  six rows of the table under B and "Daily
+  step". Recommended — accept "Start
+  wherever you are.", "Create your own
+  challenge." and "Daily increase". Keep
+  a line that says how the daily increase
+  works, which "Build your strength"
+  drops.
+
+#### PR 3 — calendar, tips, celebrations
+
+- [ ] **D13 Calendar** (C1). A marker
+  legend and a monthly summary such as
+  "4 days logged". Recommended — accept
+  both, with a hint on empty months.
+- [ ] **D14 Form tip art** (C2). Who draws
+  the exercise illustrations. Nothing
+  here can draw them well. Recommended —
+  defer the art. Ship the concise
+  descriptions now and add images when
+  the maintainer supplies them.
+- [ ] **D15 Milestones** (C3). Celebrate
+  25%, 50% and 75%, and how to remember
+  them. Recommended — accept, with no new
+  stored state. A log that crosses a
+  milestone, judged from the best before
+  it, shows it on that result screen.
+  Storing "seen" flags needs a schema
+  version and a CloudKit deploy.
+- [ ] **D16 Repeats** (C3). What an edit
+  down and up again, or a new goal, does.
+  Recommended — milestones follow the
+  current goal, and crossing one again
+  after a correction shows it again. Rare,
+  and harmless next to stored state.
+- [ ] **D17 Reaching 100** (C3). A special
+  celebration at 100, or the same one for
+  every goal. Recommended — the same one,
+  so custom goals are celebrated equally.
 
 ## A. Protect the user's record
 
@@ -96,10 +274,9 @@ nobody has asked for it.
 
 ### A4. Correcting the winning entry
 
-**Decision under review** — chosen by the
-maintainer on 2026-12-27 and built in
-[PR #159][25]. Reviewers, challenge the
-rule here as well as the code.
+**Decided** by the maintainer on
+2026-12-27, reviewed and merged in
+[PR #159][25] (1.2.6).
 
 > A win stands only while an entry
 > reaches the goal. When a correction on
@@ -115,11 +292,11 @@ target. Nothing new is stored and nothing
 new syncs. No schema version, migration
 or CloudKit deploy.
 
-Review so far ([PR #159][25]) — Dot
-accepts reopening on a correction, the
+In review ([PR #159][25]) Dot
+accepted reopening on a correction, the
 kept win date, no confirmation dialog and
 no check on incoming iCloud data. Its two
-findings are fixed: the starting count
+findings were fixed: the starting count
 no longer keeps a win, and a qualifying
 edit no longer moves the date.
 
