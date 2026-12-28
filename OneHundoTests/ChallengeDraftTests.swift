@@ -61,20 +61,31 @@ final class ChallengeDraftTests: XCTestCase {
   func testGoalText() {
     var draft = ChallengeDraft()
     draft.unit = .seconds
-    XCTAssertEqual(
-      draft.goalText(current: 40), """
-        At this pace you'd hit 100 in \
-        about 60 days.
-        """
+    let pace = draft.goalText(
+      current: 40, logged: true
     )
+    XCTAssertEqual(pace, """
+      At this pace you'd hit 100 in \
+      about 60 days.
+      """)
     // At or below the current count: the
     // goal counts as reached.
     draft.goal = 40
+    let reached = draft.goalText(
+      current: 40, logged: true
+    )
+    XCTAssertEqual(reached, """
+      You're at 40 seconds, so this goal \
+      counts as reached.
+      """)
+    // An empty history: the starting
+    // count alone reaches no goal.
+    let empty = draft.goalText(
+      current: 40, logged: false
+    )
     XCTAssertEqual(
-      draft.goalText(current: 40), """
-        You're at 40 seconds, so this goal \
-        counts as reached.
-        """
+      empty,
+      "Log 40 seconds to reach this goal."
     )
   }
 
@@ -164,13 +175,13 @@ final class ChallengeDraftTests: XCTestCase {
     XCTAssertEqual(plank.dailyIncrease, 3)
     XCTAssertFalse(plank.reminderEnabled)
     XCTAssertEqual(plank.reminderMinutes, 60)
-    // Lowered to the current count: reached.
+    // Lowered to the starting count, with
+    // nothing logged: not reached.
+    draft.goal = 30
+    XCTAssertNil(draft.apply(to: plank))
+    XCTAssertEqual(plank.goal, 30)
     XCTAssertFalse(plank.isGoalReached)
     XCTAssertFalse(plank.isCompleted)
-    draft.goal = 30
-    draft.apply(to: plank)
-    XCTAssertTrue(plank.isGoalReached)
-    XCTAssertTrue(plank.isCompleted)
   }
 
   func testApplyKeepsBuiltInLook() throws {

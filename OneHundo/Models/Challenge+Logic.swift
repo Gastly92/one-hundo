@@ -88,17 +88,14 @@ extension Challenge {
     completedDate = date
   }
 
-  /// What the history shows for the goal:
-  /// the highest logged entry. The
-  /// starting test is one of them, and can
-  /// be corrected like any other, so the
-  /// stored starting count isn't evidence
-  /// beside it. With no entries left, the
-  /// starting count stands in, as it does
-  /// for `currentCount`.
-  private var evidence: Int {
-    let counts = allAttempts.map(\.count)
-    return counts.max() ?? startingCount
+  /// Whether a logged entry reaches the
+  /// goal. The starting test is an entry,
+  /// corrected like any other; the stored
+  /// starting count is no evidence, even
+  /// with no entries left (it still sets
+  /// the next target).
+  private var hasEarnedGoal: Bool {
+    allAttempts.contains { $0.count >= goal }
   }
 
   /// A win stands on the history: once no
@@ -111,7 +108,7 @@ extension Challenge {
   /// win away on every device
   /// (`docs/UX-REVIEW.md`, A4).
   func reopenIfUnearned() {
-    guard isCompleted, evidence < goal
+    guard isCompleted, !hasEarnedGoal
     else { return }
     completedDate = nil
   }
@@ -258,8 +255,18 @@ extension Challenge {
     )
   }
 
+  /// Whether there's a count to speak of:
+  /// an entry in the history.
+  var hasHistory: Bool {
+    !allAttempts.isEmpty
+  }
+
+  /// Whether the latest logged count is at
+  /// the goal. Never with an empty
+  /// history: the starting count alone
+  /// reaches no goal.
   var isGoalReached: Bool {
-    currentCount >= goal
+    hasHistory && currentCount >= goal
   }
 
   /// The highest count ever, including the

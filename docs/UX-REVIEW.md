@@ -108,23 +108,29 @@ rule here as well as the code.
 
 The logged entries are the evidence. The
 starting test is one of them and is
-corrected like any other, so the stored
-starting count keeps no win beside it.
-With no entries left, the starting count
-stands in, as it does wherever the app
-shows a count. Nothing new is stored and
-nothing new syncs. No schema version,
-migration or CloudKit deploy.
+corrected like any other. The stored
+starting count is no evidence, even with
+no entries left. It still sets the next
+target. Nothing new is stored and nothing
+new syncs. No schema version, migration
+or CloudKit deploy.
 
 Review so far ([PR #159][25]) — Dot
 accepts reopening on a correction, the
 kept win date, no confirmation dialog and
 no check on incoming iCloud data. Its two
 findings are fixed: the starting count
-alone no longer keeps a win, and a
-qualifying edit no longer moves the date.
-The empty-history case below is still the
-maintainer's to confirm.
+no longer keeps a win, and a qualifying
+edit no longer moves the date.
+
+Decided by the maintainer on 2026-12-27,
+relayed by Dot on the PR — **reopen when
+the last entry is deleted**, chosen over
+keeping the win on the starting count.
+Settings follow the same rule: with an
+empty history, lowering the goal to the
+starting count completes nothing, and the
+note under the goal says to log it.
 
 | Correction | Result |
 | --- | --- |
@@ -135,7 +141,8 @@ maintainer's to confirm.
 | Goal lowered, then that entry cut below it | Reopens |
 | Old goal's entry deleted after a new goal's win | Stays won |
 | Starting test edited below the goal | Reopens |
-| Every entry deleted, goal at or below the starting count | Stays won |
+| Every entry deleted, goal at or below the starting count | Reopens |
+| Empty history, goal lowered to the starting count | Not completed |
 | Another day edited up to the goal | Stays won, same date |
 
 What the rule leaves out, on purpose:
@@ -150,11 +157,10 @@ What the rule leaves out, on purpose:
   qualifies, the date stays. Editing
   another day up to the goal keeps it
   too. Only a new win sets a date.
-- **An empty history falls back to the
-  starting count.** Delete every entry
-  and the card reads e.g. "45 / 45", so a
-  goal of 45 stays won. Editing the
-  starting test down to 30 reopens it.
+- **An empty history has no win.** Delete
+  every entry and the card reads e.g.
+  "45 / 45" with "Try 45 today", still
+  active. Logging 45 wins it again.
 - **Nothing completes by itself.** Only
   logging or a goal change in Settings
   completes a challenge.

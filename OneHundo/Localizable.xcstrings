@@ -746,6 +746,16 @@
         }
       }
     },
+    "Log %@ to reach this goal.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@을(를) 기록하면 이 목표를 달성해요."
+          }
+        }
+      }
+    },
     "Log attempt": {
       "localizations": {
         "ko": {

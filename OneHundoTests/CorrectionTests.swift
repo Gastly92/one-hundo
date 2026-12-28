@@ -130,9 +130,10 @@ final class CorrectionTests: XCTestCase {
     )
   }
 
-  /// With no entries left, the starting
-  /// count is the count again, as on the
-  /// card ("45 / 45"), and the win stays.
+  /// No entry left means no win, even
+  /// though the starting count (45) meets
+  /// the goal. It still sets the target,
+  /// and logging it wins again.
   func testStartingTestDeleted() throws {
     let store = try TestStore()
     let run = started(in: store)
@@ -142,9 +143,23 @@ final class CorrectionTests: XCTestCase {
     run.remove(test)
     try store.context.save()
     let saved = try reloaded(store)
-    XCTAssertTrue(saved.allAttempts.isEmpty)
-    XCTAssertEqual(saved.currentCount, 45)
-    XCTAssertTrue(saved.isCompleted)
+    XCTAssertFalse(saved.hasHistory)
+    XCTAssertFalse(saved.isCompleted)
+    XCTAssertFalse(saved.isGoalReached)
+    XCTAssertEqual(
+      saved.cardDetail, "45 / 45"
+    )
+    XCTAssertEqual(saved.target(day: 2), 45)
+    // Settings can't complete it either.
+    var draft = ChallengeDraft(saved)
+    draft.goal = 40
+    XCTAssertNil(draft.apply(to: saved))
+    XCTAssertFalse(saved.isCompleted)
+    let win = saved.record(40, day: 2)
+    XCTAssertTrue(win.reachedGoal)
+    XCTAssertEqual(
+      saved.completedDate, day(2)
+    )
   }
 
   /// A win keeps its date when another day
