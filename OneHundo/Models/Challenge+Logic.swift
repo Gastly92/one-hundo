@@ -88,9 +88,21 @@ extension Challenge {
     completedDate = date
   }
 
+  /// What the history shows for the goal:
+  /// the highest logged entry. The
+  /// starting test is one of them, and can
+  /// be corrected like any other, so the
+  /// stored starting count isn't evidence
+  /// beside it. With no entries left, the
+  /// starting count stands in, as it does
+  /// for `currentCount`.
+  private var evidence: Int {
+    let counts = allAttempts.map(\.count)
+    return counts.max() ?? startingCount
+  }
+
   /// A win stands on the history: once no
-  /// entry (the starting test included)
-  /// reaches the goal, a completed
+  /// entry reaches the goal, a completed
   /// challenge is active again. Run after
   /// a correction on this device only,
   /// never on what iCloud brings in: a
@@ -99,7 +111,7 @@ extension Challenge {
   /// win away on every device
   /// (`docs/UX-REVIEW.md`, A4).
   func reopenIfUnearned() {
-    guard isCompleted, personalBest < goal
+    guard isCompleted, evidence < goal
     else { return }
     completedDate = nil
   }
@@ -285,7 +297,8 @@ extension Challenge {
   /// that day's target, whether it's a new
   /// personal best, and the next target.
   /// Reaching the goal completes the
-  /// challenge (a new goal continues it).
+  /// challenge (a new goal continues it);
+  /// one already won keeps its date.
   /// Correcting a day to below the goal
   /// takes back a win no other entry
   /// earned.
@@ -302,10 +315,10 @@ extension Challenge {
     logAttempt(
       count: count, on: date, in: cal
     )
-    if count >= goal {
-      complete(on: date)
-    } else {
+    if count < goal {
       reopenIfUnearned()
+    } else if !isCompleted {
+      complete(on: date)
     }
     return LogOutcome(
       count: count,

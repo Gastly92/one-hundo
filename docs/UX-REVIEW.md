@@ -106,10 +106,25 @@ rule here as well as the code.
 > this device leaves none, the challenge
 > is active again.
 
-The starting test counts as an entry. The
-history is the evidence, so nothing new is
-stored and nothing new syncs. No schema
-version, migration or CloudKit deploy.
+The logged entries are the evidence. The
+starting test is one of them and is
+corrected like any other, so the stored
+starting count keeps no win beside it.
+With no entries left, the starting count
+stands in, as it does wherever the app
+shows a count. Nothing new is stored and
+nothing new syncs. No schema version,
+migration or CloudKit deploy.
+
+Review so far ([PR #159][25]) — Dot
+accepts reopening on a correction, the
+kept win date, no confirmation dialog and
+no check on incoming iCloud data. Its two
+findings are fixed: the starting count
+alone no longer keeps a win, and a
+qualifying edit no longer moves the date.
+The empty-history case below is still the
+maintainer's to confirm.
 
 | Correction | Result |
 | --- | --- |
@@ -119,6 +134,9 @@ version, migration or CloudKit deploy.
 | Goal lowered to the count, entry kept | Stays won |
 | Goal lowered, then that entry cut below it | Reopens |
 | Old goal's entry deleted after a new goal's win | Stays won |
+| Starting test edited below the goal | Reopens |
+| Every entry deleted, goal at or below the starting count | Stays won |
+| Another day edited up to the goal | Stays won, same date |
 
 What the rule leaves out, on purpose:
 
@@ -129,7 +147,14 @@ What the rule leaves out, on purpose:
   back.
 - **The win date never moves.** If the
   winning entry goes and another still
-  qualifies, the date stays.
+  qualifies, the date stays. Editing
+  another day up to the goal keeps it
+  too. Only a new win sets a date.
+- **An empty history falls back to the
+  starting count.** Delete every entry
+  and the card reads e.g. "45 / 45", so a
+  goal of 45 stays won. Editing the
+  starting test down to 30 reopens it.
 - **Nothing completes by itself.** Only
   logging or a goal change in Settings
   completes a challenge.
@@ -183,8 +208,10 @@ Alternatives set aside:
   day within a run. [SyncWatcher][17]
   merges and plans reminders. Automatic
   reopening after corrections remains A4.
-- [ ] Two gaps remain across devices,
-  both rare and neither loses an entry.
+- [ ] Two gaps remain across devices.
+  Neither loses an entry. How often they
+  happen is unknown until the device
+  checks.
   One — two devices log 100 and 90 for
   the same day, and merging keeps the 90
   with the win still set. Two — one

@@ -113,16 +113,54 @@ final class CorrectionTests: XCTestCase {
     XCTAssertEqual(run.goal, 40)
   }
 
-  /// The starting test counts as an entry.
-  func testStartingTestEarnsWin() throws {
+  /// A real start logs its test, which is
+  /// corrected like any other entry: the
+  /// stored starting count doesn't keep a
+  /// win beside it.
+  func testStartingTestEditedDown() throws {
+    let store = try TestStore()
+    let run = started(in: store)
+    run.record(30, day: 1)
+    XCTAssertFalse(run.isCompleted)
+    try store.context.save()
+    let saved = try reloaded(store)
+    XCTAssertNil(saved.completedDate)
+    XCTAssertEqual(
+      saved.cardDetail, "30 / 45"
+    )
+  }
+
+  /// With no entries left, the starting
+  /// count is the count again, as on the
+  /// card ("45 / 45"), and the win stays.
+  func testStartingTestDeleted() throws {
+    let store = try TestStore()
+    let run = started(in: store)
+    let test = try XCTUnwrap(
+      run.attempt(day: 1)
+    )
+    run.remove(test)
+    try store.context.save()
+    let saved = try reloaded(store)
+    XCTAssertTrue(saved.allAttempts.isEmpty)
+    XCTAssertEqual(saved.currentCount, 45)
+    XCTAssertTrue(saved.isCompleted)
+  }
+
+  /// A win keeps its date when another day
+  /// is corrected up to the goal.
+  func testQualifyingEditKeepsDate() throws {
     let store = try TestStore()
     let run = store.pushUps()
-    var draft = ChallengeDraft(run)
-    draft.goal = 5
-    draft.apply(to: run)
-    XCTAssertTrue(run.isCompleted)
-    run.reopenIfUnearned()
-    XCTAssertTrue(run.isCompleted)
+    run.log(6, day: 1)
+    run.record(100, day: 2)
+    run.record(100, day: 1)
+    run.record(120, day: 2)
+    try store.context.save()
+    let saved = try reloaded(store)
+    XCTAssertEqual(
+      saved.completedDate, day(2)
+    )
   }
 
   /// After Set a new goal, only the new
@@ -141,6 +179,39 @@ final class CorrectionTests: XCTestCase {
     run.record(140, day: 3)
     XCTAssertFalse(run.isCompleted)
     XCTAssertEqual(run.goal, 150)
+  }
+
+  /// A custom challenge started at 45 on
+  /// day 1 (its test logged), its goal
+  /// then lowered to 45: won.
+  private func started(
+    in store: TestStore
+  ) -> Challenge {
+    var draft = ChallengeDraft()
+    draft.name = "Squats"
+    draft.startingCount = 45
+    let run = draft.start(
+      into: store.context,
+      on: day(1),
+      in: utc
+    )
+    draft.goal = 45
+    draft.apply(to: run)
+    XCTAssertTrue(run.isCompleted)
+    return run
+  }
+
+  /// The only challenge, read afresh.
+  private func reloaded(
+    _ store: TestStore
+  ) throws -> Challenge {
+    let context = ModelContext(
+      store.container
+    )
+    let runs = try context.fetch(
+      FetchDescriptor<Challenge>()
+    )
+    return try XCTUnwrap(runs.first)
   }
 
   /// What iCloud brings in never reopens a

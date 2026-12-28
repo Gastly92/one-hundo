@@ -348,7 +348,11 @@ success haptic, then two choices:
   active list.
 - A win stands only while an entry in the
   history reaches the goal (the starting
-  test counts). Editing the winning entry
+  test is an entry; with none left, the
+  starting count stands in). Editing an
+  entry up to the goal on a challenge
+  already won keeps its date. Editing the
+  winning entry
   below the goal, or deleting it, moves
   the challenge back to the active list
   with its reminders, unless another entry
