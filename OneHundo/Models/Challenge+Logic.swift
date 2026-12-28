@@ -88,6 +88,39 @@ extension Challenge {
     completedDate = date
   }
 
+  /// Whether a logged entry reaches the
+  /// goal. The starting test is an entry,
+  /// corrected like any other; the stored
+  /// starting count is no evidence, even
+  /// with no entries left (it still sets
+  /// the next target).
+  private var hasEarnedGoal: Bool {
+    allAttempts.contains { $0.count >= goal }
+  }
+
+  /// A win stands on the history: once no
+  /// entry reaches the goal, a completed
+  /// challenge is active again. Run after
+  /// a correction on this device only,
+  /// never on what iCloud brings in: a
+  /// sync can deliver a challenge before
+  /// its attempts, and would take a real
+  /// win away on every device
+  /// (`docs/UX-REVIEW.md`, A4).
+  func reopenIfUnearned() {
+    guard isCompleted, !hasEarnedGoal
+    else { return }
+    completedDate = nil
+  }
+
+  /// Deletes `attempt` from the history. A
+  /// win it alone earned goes with it.
+  func remove(_ attempt: Attempt) {
+    attempts?.removeAll { $0 == attempt }
+    modelContext?.delete(attempt)
+    reopenIfUnearned()
+  }
+
   /// The new goal to suggest: half as much
   /// again over the goal, or over the
   /// count if it went past the goal (so
@@ -222,8 +255,18 @@ extension Challenge {
     )
   }
 
+  /// Whether there's a count to speak of:
+  /// an entry in the history.
+  var hasHistory: Bool {
+    !allAttempts.isEmpty
+  }
+
+  /// Whether the latest logged count is at
+  /// the goal. Never with an empty
+  /// history: the starting count alone
+  /// reaches no goal.
   var isGoalReached: Bool {
-    currentCount >= goal
+    hasHistory && currentCount >= goal
   }
 
   /// The highest count ever, including the
@@ -261,7 +304,11 @@ extension Challenge {
   /// that day's target, whether it's a new
   /// personal best, and the next target.
   /// Reaching the goal completes the
-  /// challenge (a new goal continues it).
+  /// challenge (a new goal continues it);
+  /// one already won keeps its date.
+  /// Correcting a day to below the goal
+  /// takes back a win no other entry
+  /// earned.
   @discardableResult
   func recordAttempt(
     count: Int,
@@ -275,7 +322,11 @@ extension Challenge {
     logAttempt(
       count: count, on: date, in: cal
     )
-    if count >= goal { complete(on: date) }
+    if count < goal {
+      reopenIfUnearned()
+    } else if !isCompleted {
+      complete(on: date)
+    }
     return LogOutcome(
       count: count,
       target: dayTarget,

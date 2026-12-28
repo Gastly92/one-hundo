@@ -365,10 +365,7 @@ extension ChallengeDetailView {
 
   private func delete(_ attempt: Attempt) {
     saver.save(in: modelContext) {
-      challenge.attempts?.removeAll {
-        $0 == attempt
-      }
-      modelContext.delete(attempt)
+      challenge.remove(attempt)
     } success: { _ in
       // History refreshes automatically.
     }

@@ -290,7 +290,10 @@ Opened from a card or from the calendar.
     count reopens a completed run. Other
     settings keep the completion date.
     Lowering the goal to your current count
-    or below completes an active run. A
+    or below completes an active run, if
+    that count was logged. With an empty
+    history the note says e.g. "Log 45 to
+    reach this goal." A
     successful save shows the goal reached
     celebration once, without adding an
     attempt or claiming a personal best.
@@ -346,6 +349,20 @@ success haptic, then two choices:
   **Set a new goal** button (Cancel leaves
   it completed), which moves it back to the
   active list.
+- A win stands only while an entry in the
+  history reaches the goal (the starting
+  test is an entry; with none left there
+  is no win, whatever the starting
+  count). Editing an
+  entry up to the goal on a challenge
+  already won keeps its date. Editing the
+  winning entry
+  below the goal, or deleting it, moves
+  the challenge back to the active list
+  with its reminders, unless another entry
+  still reaches the goal. No message says
+  so. Only a correction on this device
+  does this; the change then syncs.
 - Reopening a run leaves any other active
   runs alone, even for the same built-in.
   Each keeps its own history, goal and

@@ -67,20 +67,38 @@ struct ChallengeDraft {
 
   /// Under the goal in settings. A goal at
   /// or below `current` (the latest count)
-  /// counts as reached.
-  func goalText(current: Int) -> String {
+  /// counts as reached, if that count was
+  /// `logged`. With an empty history it
+  /// takes a log to reach.
+  func goalText(
+    current: Int, logged: Bool
+  ) -> String {
     guard goal > current else {
-      let count = unit.format(current)
-      return String(localized: """
-        You're at \(count), so this goal \
-        counts as reached.
-        """)
+      return reachedText(
+        current: current, logged: logged
+      )
     }
     return Progression.paceText(
       from: current,
       goal: goal,
       step: increase
     )
+  }
+
+  private func reachedText(
+    current: Int, logged: Bool
+  ) -> String {
+    guard logged else {
+      let need = unit.format(goal)
+      return String(localized: """
+        Log \(need) to reach this goal.
+        """)
+    }
+    let count = unit.format(current)
+    return String(localized: """
+      You're at \(count), so this goal \
+      counts as reached.
+      """)
   }
 
   /// Starts a custom challenge, with today's

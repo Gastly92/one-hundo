@@ -37,7 +37,8 @@ struct ChallengeSettingsView: View {
 
   private var goalNote: String {
     draft.goalText(
-      current: challenge.currentCount
+      current: challenge.currentCount,
+      logged: challenge.hasHistory
     )
   }
 
