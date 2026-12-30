@@ -323,9 +323,9 @@ Opened from a card or from the calendar.
   added for a day in another year. (1.1.2)
 - **Save**, a wide button at the bottom
   or above the keyboard, logs one attempt
-  per challenge
-  per day. Picking an occupied day for a
-  new log shows the date and both values.
+  per challenge per day. Picking an
+  occupied day for a new log shows the
+  date and both values.
   **Replace** updates that entry. Cancel
   keeps the old one. Picking an unused day
   restores **Save**.

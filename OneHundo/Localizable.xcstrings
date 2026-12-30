@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ logged. Aim for %@ next time.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 기록했어요. 다음엔 %2$@에 도전해 보세요."
+          }
+        }
+      }
+    },
     "%@ today  →  %@ tomorrow  →  %@ goal": {
       "localizations": {
         "ko": {
@@ -536,6 +546,16 @@
         }
       }
     },
+    "Every bit counts!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "조금씩 쌓여요!"
+          }
+        }
+      }
+    },
     "Get to 100 in one go.": {
       "localizations": {
         "ko": {
@@ -562,16 +582,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "목표 달성!"
-          }
-        }
-      }
-    },
-    "Good effort!": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "수고했어요!"
           }
         }
       }
@@ -636,6 +646,16 @@
         }
       }
     },
+    "How long did you go?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "얼마 동안 했나요?"
+          }
+        }
+      }
+    },
     "How many did you do?": {
       "localizations": {
         "ko": {
@@ -656,6 +676,16 @@
         }
       }
     },
+    "How many pull-ups did you do?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "턱걸이를 몇 개 했나요?"
+          }
+        }
+      }
+    },
     "How many push-ups can you do in one go?": {
       "localizations": {
         "ko": {
@@ -666,12 +696,32 @@
         }
       }
     },
+    "How many push-ups did you do?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팔굽혀펴기를 몇 개 했나요?"
+          }
+        }
+      }
+    },
     "How many sit-ups can you do in one go?": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "윗몸일으키기를 한 번에 몇 개 할 수 있나요?"
+          }
+        }
+      }
+    },
+    "How many sit-ups did you do?": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "윗몸일으키기를 몇 개 했나요?"
           }
         }
       }
@@ -716,22 +766,32 @@
         }
       }
     },
-    "Keep going": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "계속하기"
-          }
-        }
-      }
-    },
     "Keep your body in a straight line from head to heels.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "머리부터 발뒤꿈치까지 몸을 일직선으로 유지해요."
+          }
+        }
+      }
+    },
+    "Latest result": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 기록"
+          }
+        }
+      }
+    },
+    "Latest result (%@)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 기록 (%@)"
           }
         }
       }
@@ -1176,6 +1236,16 @@
         }
       }
     },
+    "Start new goal": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 목표 시작하기"
+          }
+        }
+      }
+    },
     "Start your first challenge": {
       "localizations": {
         "ko": {
@@ -1192,6 +1262,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "챌린지 시작"
+          }
+        }
+      }
+    },
+    "Starting point": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 기록"
+          }
+        }
+      }
+    },
+    "Starting point (%@)": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시작 기록 (%@)"
           }
         }
       }
@@ -1222,6 +1312,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "기록을 탭하면 수정하고, 왼쪽으로 쓸어 넘기면 삭제해요."
+          }
+        }
+      }
+    },
+    "Tap the number to type": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "숫자를 탭하면 직접 입력할 수 있어요"
+          }
+        }
+      }
+    },
+    "Target %@": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목표치 %@"
           }
         }
       }
@@ -1346,6 +1456,16 @@
         }
       }
     },
+    "Try %@ tomorrow": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내일 %@ 도전"
+          }
+        }
+      }
+    },
     "Try for %@ today.": {
       "localizations": {
         "ko": {
@@ -1412,16 +1532,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "오늘은 %lld개 할 수 있어요. 목표는 얼마로 할까요?"
-          }
-        }
-      }
-    },
-    "You did %@, and every one counts. %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ 해냈어요. 하나하나가 모두 소중해요. %2$@"
           }
         }
       }

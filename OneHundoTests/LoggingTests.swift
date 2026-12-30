@@ -36,11 +36,10 @@ final class LoggingTests: XCTestCase {
     XCTAssertFalse(outcome.isNewBest)
     XCTAssertEqual(outcome.nextTarget, 5)
     XCTAssertEqual(
-      outcome.title, "Good effort!"
+      outcome.title, "Every bit counts!"
     )
     XCTAssertEqual(outcome.message, """
-      You did 4, and every one counts. \
-      Next time, try for 5.
+      4 logged. Aim for 5 next time.
       """)
   }
 
@@ -118,6 +117,70 @@ final class LoggingTests: XCTestCase {
       You did 46 seconds. \
       Next time, try for 47 seconds.
       """)
+  }
+
+  func testMissedMessageUsesUnit() throws {
+    let store = try TestStore()
+    let plank = store.pushUps(
+      start: 45, increase: 5
+    )
+    plank.unit = .seconds
+    let outcome = plank.record(40, day: 2)
+    XCTAssertEqual(outcome.message, """
+      40 seconds logged. \
+      Aim for 45 seconds next time.
+      """)
+  }
+
+  func testLogQuestions() {
+    for builtIn in BuiltIn.all {
+      let what = builtIn.name.lowercased()
+      let run = Challenge(
+        name: builtIn.name,
+        colorName: builtIn.colorName,
+        startingCount: 5,
+        kind: builtIn.id
+      )
+      XCTAssertEqual(
+        run.logQuestion,
+        "How many \(what) did you do?"
+      )
+    }
+    let custom = Challenge(
+      name: "Squats",
+      colorName: "teal",
+      startingCount: 5
+    )
+    XCTAssertEqual(
+      custom.logQuestion,
+      "How many did you do?"
+    )
+    custom.unit = .minutes
+    XCTAssertEqual(
+      custom.logQuestion,
+      "How long did you go?"
+    )
+  }
+
+  /// The picked day's own target; none for
+  /// the starting test.
+  func testTargetText() throws {
+    let store = try TestStore()
+    let plank = store.pushUps(
+      start: 30, increase: 5
+    )
+    plank.unit = .seconds
+    plank.log(30, day: 1)
+    plank.log(40, day: 3)
+    XCTAssertNil(plank.targetText(day: 1))
+    XCTAssertEqual(
+      plank.targetText(day: 2),
+      "Target 35 seconds"
+    )
+    XCTAssertEqual(
+      plank.targetText(day: 4),
+      "Target 45 seconds"
+    )
   }
 
   func testLogButtonTitle() throws {

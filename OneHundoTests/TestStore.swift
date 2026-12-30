@@ -62,6 +62,18 @@ extension Challenge {
     todayText(on: day(number), in: utc)
   }
 
+  func tomorrowText(
+    day number: Int
+  ) -> String? {
+    tomorrowText(on: day(number), in: utc)
+  }
+
+  func targetText(
+    day number: Int
+  ) -> String? {
+    targetText(on: day(number), in: utc)
+  }
+
   func attempt(day number: Int) -> Attempt? {
     attempt(on: day(number), in: utc)
   }

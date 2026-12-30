@@ -138,66 +138,6 @@ extension Challenge {
     completedDate = nil
   }
 
-  /// Card text for `day`: "Try 6 today",
-  /// "Done: 6" once logged, or "Reached 100"
-  /// once completed.
-  func todayText(
-    on day: Date = Date(),
-    in cal: Calendar = .current
-  ) -> String {
-    if isCompleted {
-      let text = unit.format(goal)
-      return String(
-        localized: "Reached \(text)"
-      )
-    }
-    if let done = attempt(on: day, in: cal) {
-      let text = unit.format(done.count)
-      return String(
-        localized: "Done: \(text)"
-      )
-    }
-    let next = target(on: day, in: cal)
-    let text = unit.format(next)
-    return String(
-      localized: "Try \(text) today"
-    )
-  }
-
-  /// The Today button and card menu item:
-  /// "Log attempt", or "Edit today" once
-  /// logged.
-  func logButtonTitle(
-    on day: Date = Date(),
-    in cal: Calendar = .current
-  ) -> String {
-    attempt(on: day, in: cal) == nil
-      ? String(localized: "Log attempt")
-      : String(localized: "Edit today")
-  }
-
-  /// Shown when logging a day that already
-  /// has an attempt, which a new log
-  /// replaces.
-  func replacementNote(
-    on day: Date,
-    with count: Int,
-    in cal: Calendar = .current
-  ) -> String? {
-    guard let old = attempt(on: day, in: cal)
-    else { return nil }
-    let before = unit.format(old.count)
-    let after = unit.format(count)
-    var style = Date.FormatStyle.dateTime
-      .year().month().day()
-    style.timeZone = cal.timeZone
-    let date = day.formatted(style)
-    return String(localized: """
-      Replace \(before) with \(after) on \
-      \(date)?
-      """)
-  }
-
   /// The count a day's target builds on: the
   /// latest attempt before that day, or the
   /// starting count if there is none. Missed
@@ -224,6 +164,16 @@ extension Challenge {
     let base = baseline(before: day, in: cal)
     return Progression.target(
       baseline: base,
+      step: dailyIncrease,
+      goal: goal
+    )
+  }
+
+  /// The target after the latest logged
+  /// count.
+  var nextTarget: Int {
+    Progression.target(
+      baseline: currentCount,
       step: dailyIncrease,
       goal: goal
     )
@@ -331,11 +281,7 @@ extension Challenge {
       count: count,
       target: dayTarget,
       goal: goal,
-      nextTarget: Progression.target(
-        baseline: currentCount,
-        step: dailyIncrease,
-        goal: goal
-      ),
+      nextTarget: nextTarget,
       isNewBest: count > top,
       unit: unit
     )
