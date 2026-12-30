@@ -52,4 +52,45 @@ final class ChallengeCardTests: XCTestCase {
       )
     )
   }
+
+  /// Only once today is logged, and not
+  /// after a win.
+  func testTomorrowText() throws {
+    let store = try TestStore()
+    let plank = store.pushUps(
+      goal: 40, increase: 5
+    )
+    plank.unit = .seconds
+    XCTAssertNil(plank.tomorrowText(day: 2))
+    plank.record(20, day: 2)
+    XCTAssertEqual(
+      plank.tomorrowText(day: 2),
+      "Try 25 seconds tomorrow"
+    )
+    XCTAssertNil(plank.tomorrowText(day: 3))
+    plank.record(40, day: 3)
+    XCTAssertNil(plank.tomorrowText(day: 3))
+  }
+
+  func testRingLabel() throws {
+    let store = try TestStore()
+    let run = store.pushUps()
+    XCTAssertEqual(
+      run.ringLabel, "Starting point"
+    )
+    run.unit = .seconds
+    XCTAssertEqual(
+      run.ringLabel,
+      "Starting point (seconds)"
+    )
+    run.log(6, day: 2)
+    XCTAssertEqual(
+      run.ringLabel,
+      "Latest result (seconds)"
+    )
+    run.unit = .reps
+    XCTAssertEqual(
+      run.ringLabel, "Latest result"
+    )
+  }
 }

@@ -24,7 +24,7 @@ struct LogOutcome: Equatable {
     } else if hitTarget {
       String(localized: "Nice work!")
     } else {
-      String(localized: "Good effort!")
+      String(localized: "Every bit counts!")
     }
   }
 
@@ -37,17 +37,17 @@ struct LogOutcome: Equatable {
         """)
     }
     let nextText = unit.format(nextTarget)
+    guard hitTarget else {
+      return String(localized: """
+        \(done) logged. Aim for \
+        \(nextText) next time.
+        """)
+    }
     let next = String(localized: """
       Next time, try for \(nextText).
       """)
-    if hitTarget {
-      return String(localized: """
-        You did \(done). \(next)
-        """)
-    }
     return String(localized: """
-      You did \(done), and every one \
-      counts. \(next)
+      You did \(done). \(next)
       """)
   }
 

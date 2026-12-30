@@ -8,6 +8,26 @@ extension Challenge {
     "\(currentCount) / \(goal)"
   }
 
+  /// What the challenge screen's ring
+  /// shows: the latest result, or with an
+  /// empty history the starting count. With
+  /// the unit, unless it's plain reps.
+  var ringLabel: String {
+    let name = unit.name
+    if unit == .reps {
+      return hasHistory
+        ? String(localized: "Latest result")
+        : String(localized: "Starting point")
+    }
+    return hasHistory
+      ? String(
+        localized: "Latest result (\(name))"
+      )
+      : String(
+        localized: "Starting point (\(name))"
+      )
+  }
+
   /// Under a card's progress bar: the
   /// progress, or once completed the day it
   /// was reached (e.g. "Oct 8, 2026"), which

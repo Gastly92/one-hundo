@@ -168,7 +168,7 @@ LogAttemptView.swift
 MarkerPicker.swift
   marker = shape
 
-# Tap: Keep going.
+# Tap: Start new goal.
 NewGoalView.swift
   challenge.keepGoing(to: goal)
   keepGoing()

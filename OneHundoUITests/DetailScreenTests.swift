@@ -168,6 +168,30 @@ final class DetailScreenTests: XCTestCase {
     XCTAssertTrue(tip.appears())
   }
 
+  /// The log sheet says which challenge and
+  /// target the number is for.
+  @MainActor
+  func testLogSheetNamesTarget() {
+    let app = App.show(.logAttempt)
+    let target = app.text("logTarget")
+    XCTAssertTrue(target.appears(within: 10))
+    XCTAssertEqual(target.label, "Target 11")
+    let name = app.text("logName")
+    XCTAssertEqual(name.label, "Push-ups")
+  }
+
+  /// Once today is logged (5), tomorrow's
+  /// target shows under it.
+  @MainActor
+  func testTomorrowAfterLogging() {
+    let app = App.show(.detailToday)
+    let next = app.text("tomorrowText")
+    XCTAssertTrue(next.appears(within: 10))
+    XCTAssertEqual(
+      next.label, "Try 6 tomorrow"
+    )
+  }
+
   /// The log sheet's day opens a calendar
   /// below it, and closes it again.
   @MainActor

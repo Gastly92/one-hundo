@@ -88,7 +88,7 @@ struct LogAttemptView: View {
       .navigationTitle(title)
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
-        if outcome == nil { buttons }
+        if outcome == nil { cancel }
       }
   }
 
@@ -101,45 +101,41 @@ struct LogAttemptView: View {
     }
   }
 
-  @ToolbarContentBuilder
-  private var buttons: some ToolbarContent {
+  private var cancel: some ToolbarContent {
     ToolbarItem(
       placement: .cancellationAction
     ) {
       Button("Cancel") { dismiss() }
     }
-    ToolbarItem(
-      placement: .confirmationAction
-    ) {
-      Button {
-        save()
-      } label: {
-        if replacementNote == nil {
-          Text("Save")
-        } else {
-          Text("Replace")
-        }
-      }
-      .disabled(countInvalid)
-      .testID("logSaveButton")
+  }
+
+  /// Save, in reach of a thumb: at the
+  /// bottom, or above the keyboard.
+  private var saveBar: some View {
+    Button {
+      save()
+    } label: {
+      saveTitle.fullWidth()
     }
+    .buttonStyle(.borderedProminent)
+    .controlSize(.large)
+    .disabled(countInvalid)
+    .testID("logSaveButton")
+    .padding()
+    .background(Color(.systemBackground))
+  }
+
+  private var saveTitle: Text {
+    replacementNote == nil
+      ? Text("Save")
+      : Text("Replace")
   }
 
   private var form: some View {
     ScrollView {
       LeadingStack(spacing: 24) {
-        Text("How many did you do?")
-          .font(.title2.bold())
-        NumberEntry(
-          value: $count,
-          invalid: $countInvalid,
-          id: "logCount"
-        )
-        if challenge.unit != .reps {
-          Text(challenge.unit.name)
-            .foregroundStyle(.secondary)
-            .fullWidth()
-        }
+        header
+        number
         dateRow
         if let replacementNote,
           !countInvalid {
@@ -153,6 +149,67 @@ struct LogAttemptView: View {
       .padding()
     }
     .scrollDismissesKeyboard(.interactively)
+    .safeAreaInset(edge: .bottom) {
+      saveBar
+    }
+  }
+
+  private var target: String? {
+    challenge.targetText(on: date)
+  }
+
+  /// The challenge, the picked day's target
+  /// and the question.
+  private var header: some View {
+    LeadingStack(spacing: 4) {
+      name
+        .font(.headline)
+      if let target {
+        Text(target)
+          .foregroundStyle(.secondary)
+          .wrapsText()
+          .testID("logTarget")
+      }
+      Text(challenge.logQuestion)
+        .font(.title2.bold())
+        .wrapsText()
+        .padding(.top, 12)
+    }
+  }
+
+  /// The name after its shape, as on its
+  /// card.
+  private var name: some View {
+    HStack(alignment: .firstTextBaseline) {
+      Image(
+        systemName: challenge.marker.symbol
+      )
+        .foregroundStyle(color)
+        .accessibilityHidden(true)
+      Text(challenge.displayName)
+        .wrapsText()
+        .testID("logName")
+    }
+  }
+
+  private var number: some View {
+    VStack(spacing: 4) {
+      NumberEntry(
+        value: $count,
+        invalid: $countInvalid,
+        id: "logCount"
+      )
+      if challenge.unit != .reps {
+        Text(challenge.unit.name)
+          .foregroundStyle(.secondary)
+      }
+      Text("Tap the number to type")
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.center)
+        .wrapsText()
+    }
+    .fullWidth()
   }
 
   /// A new attempt can pick its day; an
@@ -212,7 +269,11 @@ struct LogAttemptView: View {
     .tint(color)
     .testID("logCalendar")
   }
+}
 
+// The result, kept apart so the main type
+// stays short.
+extension LogAttemptView {
   private func result(
     _ outcome: LogOutcome
   ) -> some View {
@@ -225,6 +286,7 @@ struct LogAttemptView: View {
         .accessibilityHidden(true)
       Text(outcome.title)
         .font(.largeTitle.bold())
+        .multilineTextAlignment(.center)
         .testID("logOutcomeTitle")
       Text(outcome.message)
         .font(.title3)

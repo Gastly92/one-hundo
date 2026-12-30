@@ -13,6 +13,9 @@ struct BuiltIn: Identifiable, Hashable {
   /// sentence per challenge, since other
   /// languages can't build it from the name.
   let testQuestion: String
+  /// The log sheet's question, a whole
+  /// sentence for the same reason.
+  let logQuestion: String
   let colorName: String
   let marker: Marker
   let tips: [String]
@@ -33,6 +36,9 @@ struct BuiltIn: Identifiable, Hashable {
     testQuestion: String(localized: """
       How many push-ups can you do in one \
       go?
+      """),
+    logQuestion: String(localized: """
+      How many push-ups did you do?
       """),
     colorName: "violet",
     marker: .circle,
@@ -61,6 +67,9 @@ struct BuiltIn: Identifiable, Hashable {
     testQuestion: String(localized: """
       How many sit-ups can you do in one go?
       """),
+    logQuestion: String(localized: """
+      How many sit-ups did you do?
+      """),
     colorName: "blue",
     marker: .square,
     tips: [
@@ -88,6 +97,9 @@ struct BuiltIn: Identifiable, Hashable {
     testQuestion: String(localized: """
       How many pull-ups can you do in one \
       go?
+      """),
+    logQuestion: String(localized: """
+      How many pull-ups did you do?
       """),
     colorName: "green",
     marker: .triangle,

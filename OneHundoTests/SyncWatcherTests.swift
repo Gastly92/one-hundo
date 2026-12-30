@@ -103,6 +103,7 @@ final class SyncWatcherTests: XCTestCase {
       notifier: recorder,
       center: center
     ) { day(1, hour: 8) }
+    await mainQueueCatchesUp()
     if inBackground {
       DispatchQueue.global().async {
         center.post(name: name, object: nil)
@@ -118,5 +119,19 @@ final class SyncWatcherTests: XCTestCase {
       // Kept until here.
     }
     return recorder.updates
+  }
+
+  /// Lets work already queued on the main
+  /// thread finish. The snapshot tests, run
+  /// before these, leave their screens to be
+  /// taken down there: up to 20 s of work
+  /// on CI when recording, which the wait's
+  /// timeout would otherwise count.
+  private func mainQueueCatchesUp() async {
+    await withCheckedContinuation { done in
+      DispatchQueue.main.async {
+        done.resume()
+      }
+    }
   }
 }

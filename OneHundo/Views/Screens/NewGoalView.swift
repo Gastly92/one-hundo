@@ -7,8 +7,8 @@ import SwiftUI
 /// Suggests half as much again.
 struct NewGoalView: View {
   let challenge: Challenge
-  /// Called after Keep going, to close the
-  /// sheet.
+  /// Called after Start new goal, to close
+  /// the sheet.
   let onDone: (() -> Void)?
   /// Shows Cancel: opened as a sheet (from
   /// a completed challenge), not pushed
@@ -73,7 +73,7 @@ struct NewGoalView: View {
     }
     .scrollDismissesKeyboard(.interactively)
     .safeAreaInset(edge: .bottom) {
-      keepGoingBar
+      startBar
     }
     .navigationTitle("Set a new goal")
     .saveAlert(saver.alert)
@@ -93,11 +93,11 @@ struct NewGoalView: View {
     }
   }
 
-  private var keepGoingBar: some View {
+  private var startBar: some View {
     Button {
       keepGoing()
     } label: {
-      Text("Keep going").fullWidth()
+      Text("Start new goal").fullWidth()
     }
     .buttonStyle(.borderedProminent)
     .controlSize(.large)

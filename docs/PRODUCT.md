@@ -258,12 +258,16 @@ form:
 Opened from a card or from the calendar.
 
 - **Header**: name and a large progress ring
-  showing current / goal. Below it, small
-  stats: personal best and days logged.
+  showing current / goal, labeled "Latest
+  result" ("Starting point" with an empty
+  history), with the unit for a timed
+  challenge. Below it, small stats:
+  personal best and days logged.
 - **Today**: today's target and a big **Log
   attempt** button. If already logged today,
-  it shows your count and the button becomes
-  **Edit today**.
+  it shows your count and tomorrow's target
+  ("Try 12 tomorrow"), and the button
+  becomes **Edit today**.
 - **History**: a list of attempts (date and
   count), newest first. Tap an attempt to
   edit it; swipe left or long-press to delete
@@ -300,8 +304,15 @@ Opened from a card or from the calendar.
 
 ### Log attempt (sheet)
 
-- "How many did you do?" with the number
-  entry, prefilled with today's target.
+- The challenge's name and the picked
+  day's target ("Target 11"; none for the
+  start day's test).
+- "How many push-ups did you do?" ("How
+  many did you do?" for a custom one, "How
+  long did you go?" for a timed one) with
+  the number entry, prefilled with today's
+  target. A caption says to tap the number
+  to type.
 - Date: today by default, written out
   ("Thursday, January 15"); tapping it
   opens a calendar to log a past day, and
@@ -310,9 +321,11 @@ Opened from a card or from the calendar.
   sheet, History, a calendar day), in the
   phone's region format, with the year
   added for a day in another year. (1.1.2)
-- **Save** logs one attempt per challenge
-  per day. Picking an occupied day for a
-  new log shows the date and both values.
+- **Save**, a wide button at the bottom
+  or above the keyboard, logs one attempt
+  per challenge per day. Picking an
+  occupied day for a new log shows the
+  date and both values.
   **Replace** updates that entry. Cancel
   keeps the old one. Picking an unused day
   restores **Save**.
@@ -321,8 +334,10 @@ Opened from a card or from the calendar.
   its count; the date stays fixed.
 - Hitting or beating the target shows a small
   celebration; falling short shows an
-  encouraging message. Both show the next
-  target ("Next time, try for 7").
+  encouraging message ("Every bit
+  counts!"). Both show the next target
+  ("Next time, try for 7", or "4 logged.
+  Aim for 5 next time.").
 - Beating your highest count ever for this
   challenge (including your starting test)
   adds a "New personal best!" badge to the
@@ -337,8 +352,8 @@ success haptic, then two choices:
 
 - **Set a new goal**: back to Goal and pace,
   defaulting to a higher goal (e.g. 150 after
-  100). The challenge keeps going from your
-  current count.
+  100). **Start new goal** continues the
+  challenge from your current count.
 - **Done**: the card moves to a "Completed"
   section at the bottom of the list, saying
   e.g. "Reached 100" and the day it was

@@ -30,10 +30,6 @@ struct ChallengeDetailView: View {
   /// settings; the challenge goes once
   /// settings close.
   @State private var isDeleting = false
-  @ScaledMetric(relativeTo: .largeTitle)
-  private var countSize: CGFloat = 44
-  @ScaledMetric(relativeTo: .largeTitle)
-  private var ringSize: CGFloat = 180
 
   /// Opens the Log attempt sheet, for a new
   /// attempt or for editing one.
@@ -44,14 +40,6 @@ struct ChallengeDetailView: View {
     init(attempt: Attempt?) {
       self.attempt = attempt
     }
-  }
-
-  private static let ring = StrokeStyle(
-    lineWidth: 14, lineCap: .round
-  )
-
-  private var color: Color {
-    challenge.color
   }
 
   var body: some View {
@@ -146,45 +134,11 @@ struct ChallengeDetailView: View {
   }
 
   private var header: some View {
-    VStack(spacing: 20) {
-      ring
+    VStack(spacing: 16) {
+      ProgressRing(challenge)
       stats
     }
     .fullWidth()
-  }
-
-  private var ring: some View {
-    let size = min(ringSize, 280)
-    let progress = challenge.progress
-    return ZStack {
-      Circle()
-        .stroke(
-          color.opacity(0.2), lineWidth: 14
-        )
-      Circle()
-        .trim(from: 0, to: progress)
-        .stroke(color, style: Self.ring)
-        .rotationEffect(.degrees(-90))
-        .animation(.easeOut, value: progress)
-      VStack(spacing: 2) {
-        Text("\(challenge.currentCount)")
-          .font(.system(
-            size: countSize,
-            weight: .bold,
-            design: .rounded
-          ))
-          .monospacedDigit()
-        Text("of \(challenge.goal)")
-          .font(.subheadline)
-          .foregroundStyle(.secondary)
-      }
-    }
-    .frame(width: size, height: size)
-    .accessibilityElement(children: .ignore)
-    .accessibilityLabel("Progress")
-    .accessibilityValue(
-      challenge.progressText
-    )
   }
 
   private var stats: some View {
@@ -222,20 +176,23 @@ struct ChallengeDetailView: View {
     .fullWidth()
   }
 
-  /// Today's target and the Log attempt
-  /// button (or Set a new goal, once
-  /// completed).
-  /// Reads today's attempt once so both
-  /// agree.
+  /// Today's target (once logged, today's
+  /// count and tomorrow's target) and the
+  /// Log attempt button, or Set a new goal
+  /// once completed. Reads today's attempt
+  /// once so both agree.
   private var today: some View {
     let done = challenge.attempt(on: now)
     return Section {
-      HStack(spacing: 6) {
-        if done != nil { DoneMark() }
-        Text(challenge.todayText(on: now))
-          .testID("todayText")
+      LeadingStack(spacing: 4) {
+        HStack(spacing: 6) {
+          if done != nil { DoneMark() }
+          Text(challenge.todayText(on: now))
+            .testID("todayText")
+        }
+        .font(.title2.bold())
+        tomorrow
       }
-      .font(.title2.bold())
       if challenge.isCompleted {
         newGoalButton
       } else {
@@ -243,6 +200,17 @@ struct ChallengeDetailView: View {
       }
     } header: {
       SectionTitle("Today")
+    }
+  }
+
+  @ViewBuilder
+  private var tomorrow: some View {
+    if let text = challenge
+      .tomorrowText(on: now) {
+      Text(text)
+        .foregroundStyle(.secondary)
+        .wrapsText()
+        .testID("tomorrowText")
     }
   }
 
