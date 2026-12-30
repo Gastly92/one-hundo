@@ -286,6 +286,7 @@ extension LogAttemptView {
         .accessibilityHidden(true)
       Text(outcome.title)
         .font(.largeTitle.bold())
+        .multilineTextAlignment(.center)
         .testID("logOutcomeTitle")
       Text(outcome.message)
         .font(.title3)
