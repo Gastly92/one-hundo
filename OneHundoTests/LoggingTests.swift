@@ -183,6 +183,24 @@ final class LoggingTests: XCTestCase {
     )
   }
 
+  /// Deleting the starting test doesn't
+  /// give its day a target: logged again,
+  /// it's still the test.
+  func testNoTargetOnStartDay() throws {
+    let store = try TestStore()
+    let pushUps = store.pushUps()
+    let test = pushUps.log(5, day: 1)
+    pushUps.log(6, day: 2)
+    pushUps.remove(test)
+    XCTAssertNil(pushUps.targetText(day: 1))
+    pushUps.log(7, day: 1)
+    XCTAssertNil(pushUps.targetText(day: 1))
+    let entry = pushUps.entry(
+      on: day(1), in: utc
+    )
+    XCTAssertEqual(entry?.isTest, true)
+  }
+
   func testLogButtonTitle() throws {
     let store = try TestStore()
     let pushUps = store.pushUps()

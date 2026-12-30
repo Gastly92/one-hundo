@@ -64,14 +64,14 @@ extension Challenge {
 
   /// The log sheet's target for the picked
   /// day, e.g. "Target 45 seconds". Nil for
-  /// the start day's entry, a test rather
-  /// than a try at a target.
+  /// the start day, logged or not: its
+  /// entry is a test rather than a try at a
+  /// target (as in the day view).
   func targetText(
     on day: Date,
     in cal: Calendar = .current
   ) -> String? {
-    let done = entry(on: day, in: cal)
-    guard done?.isTest != true else {
+    guard cal.day(of: day) != startDay else {
       return nil
     }
     let aim = target(on: day, in: cal)
