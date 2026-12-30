@@ -3,10 +3,13 @@
 **Status** — All seven A items are merged
 (A2 in 1.2.5, A4 in 1.2.6). Neither is
 on TestFlight yet, so their device checks
-are open. B and C remain, planned as
-three PRs under [Plan for the remaining
-work](#plan-for-the-remaining-work). See
-[PRODUCT.md][1] for current behavior.
+are open. B and C are planned as three
+PRs under [Plan for the remaining
+work](#plan-for-the-remaining-work). PR 1
+(B2, B3) is built as 1.3.0, with D1 to D7
+decided. PR 2 and PR 3 remain, and D8 to
+D17 are open. See [PRODUCT.md][1] for
+current behavior.
 
 The original audit used [cf0a670][2] and
 [saved screens][3] in light, dark, large
@@ -117,56 +120,50 @@ Recommendations are Claude's. Mark each
 
 #### PR 1 — detail and logging
 
-- [ ] **D1 Save position** (B3). Keep Save
-  in the top bar, or move it to a full
-  width button above the keyboard with
-  Cancel left in the bar. Recommended —
-  the bottom button. The top corner is a
-  long reach with one hand.
-- [ ] **D2 Hit target shortcut** (B3). Add
-  a one-tap "Hit target", or not.
-  Recommended — not. The target is already
-  prefilled, so Save logs it, and a second
-  button invites accidental logs.
-- [ ] **D3 Logging header** (B3). Name the
-  challenge and the day's target on the
-  sheet, e.g. "Push-ups" with "Target 11".
-  Recommended — accept. Nothing on the
-  sheet says which challenge or what the
-  prefilled number is.
-- [ ] **D4 Typing hint** (B3). How to show
-  the number can be typed. Options — a
-  caption under it ("Tap the number to
-  type"), or open the keyboard at once.
-  Recommended — the caption. An open
-  keyboard hides the date row and suits
-  small steps less.
-- [ ] **D5 Detail layout** (B2). Move the
-  chart above a three-row history with
-  **See all**, or keep the full history
-  first. Recommended — defer. See all
-  needs a new screen, and edit and delete
-  must stay within reach. Relabel the ring
-  and show tomorrow's target now.
-- [ ] **D6 Gesture teaching** (B2). Teach
-  swipe and long-press once, or not.
-  Recommended — a one-line footer under
-  the history, not a one-time tip. A tip
-  needs stored state and a reset for
-  tests.
-- [ ] **D7 Copy for these screens.** From
-  the table under B — "Try 11 today",
-  "Done: 20", "How many did you do?" (both
-  rows), "Good effort!", the missed-target
-  message and "Keep going". Recommended —
-  accept the question naming the
-  challenge, with "How long did you go?"
-  for timed ones, the missed-target
-  message and "Start new goal". Keep "Try
-  11 today" and "Done: 20", which read
-  well on a card at a glance.
-  Revise "Every rep counts!" to wording
-  that also fits timed challenges.
+Decided by the maintainer on 2026-12-30.
+
+- [x] **D1 Save position** (B3).
+  **Accepted** — a full-width Save above
+  the keyboard, with Cancel left in the
+  bar. The top corner is a long reach with
+  one hand.
+- [x] **D2 Hit target shortcut** (B3).
+  **Rejected** — no second button. The
+  target is prefilled, so Save logs it,
+  and another button invites accidental
+  logs.
+- [x] **D3 Logging header** (B3).
+  **Accepted** — the sheet names the
+  challenge and the picked day's target,
+  e.g. "Push-ups" with "Target 11". The
+  start day shows no target, as its entry
+  is a test (the day view agrees).
+- [x] **D4 Typing hint** (B3).
+  **Accepted** — a caption, "Tap the
+  number to type". The keyboard doesn't
+  open by itself.
+- [x] **D5 Detail layout** (B2). **Labels
+  only** — the ring says "Latest result"
+  or "Starting point", and tomorrow's
+  target shows after logging. The chart
+  above a three-row history with **See
+  all** is deferred. It needs a new
+  screen, and edit and delete must stay
+  within reach.
+- [x] **D6 Gesture teaching** (B2). **No
+  change** — the history already ends with
+  "Tap an attempt to change it, or swipe
+  left to delete."
+- [x] **D7 Copy for these screens.**
+  **Accepted** — "How many push-ups did
+  you do?", "How long did you go?" for
+  timed ones, "Every bit counts!", "8
+  logged. Aim for 9 next time." and
+  "Start new goal". "Try 11 today" and
+  "Done: 20" stay. A custom challenge
+  counted in reps still asks "How many
+  did you do?", as a typed name doesn't
+  fit every sentence. The header names it.
 
 #### PR 2 — dashboard and enrollment
 
@@ -456,23 +453,23 @@ that help the task at hand.
   done today.” Count active challenges only.
   Verify the starting test, a missed target,
   all done and zero active.
-- [ ] **B2 Detail** — In `challengeDetail`,
-  `detailToday` and `noHistory`, label the
-  ring “Latest result” with units or
-  “Starting point” when history is empty.
-  Show tomorrow's target after logging. Try
-  the chart above three recent entries with
-  **See all**. Retain edit and delete access,
-  teach gestures once and keep the primary
-  action easy to reach.
-- [ ] **B3 Logging** — In `logAttempt` and
-  `logTimed`, name the challenge and selected
-  day's target. Make direct typing
-  discoverable. Compare a bottom Save above
-  the keyboard with the toolbar. The target
-  is already prefilled. Only add **Hit
-  target** if it saves taps without causing
-  accidental logs or bypassing A7.
+- [x] **B2 Detail** — The ring is labeled
+  "Latest result", or "Starting point"
+  with an empty history, with the unit
+  when it isn't reps. Tomorrow's target
+  shows after logging. 1.3.0. The new
+  layout is deferred (D5).
+- [x] **B3 Logging** — The sheet names the
+  challenge and the picked day's target,
+  says the number can be typed, and has
+  Save at the bottom. A7's **Replace**
+  works as before. 1.3.0.
+- [ ] On device, log with one hand and
+  with the keyboard open. Check Save sits
+  above the keyboard, the Replace note can
+  be read, and VoiceOver reads the ring
+  with its label. Repeat at the largest
+  text size.
 - [ ] **B4 Enrollment** — In `enrollIntro`,
   `enrollTest`, `enrollGoal` and
   `customTimed`, try four progress segments
@@ -483,6 +480,9 @@ that help the task at hand.
   challenge or reminder.
 
 ### Copy to try in context
+
+D7 settled the rows from "Try 11 today"
+down. The rows above them wait on D12.
 
 | Current English | Candidate |
 | --- | --- |
