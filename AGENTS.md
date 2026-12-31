@@ -38,9 +38,10 @@ develops entirely from an iPhone via Claude
 Code; there is no Mac. What the app does:
 `docs/PRODUCT.md`; keep it updated as
 features land. A feature built over
-several PRs gets its own plan doc (like
-`docs/ICLOUD.md`). How 1.0 was built (a
-finished record): `docs/HISTORY.md`.
+several PRs gets its own plan doc; once it
+has shipped and been checked, move what
+still matters to the docs here and delete
+the plan (git keeps it).
 iCloud sync (1.1): `docs/ICLOUD.md`.
 Before a release: `docs/RELEASE.md`.
 

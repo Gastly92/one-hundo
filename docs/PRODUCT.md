@@ -490,3 +490,18 @@ learned building it: `docs/ICLOUD.md`.
   Connect), only from people who share
   analytics with developers in iOS
   Settings.
+
+## Later
+
+Not started, and not promised:
+
+- **Form tip pictures**: waiting on
+  artwork from the maintainer. Apple has
+  no push-up, sit-up or pull-up symbol.
+  The written tips must still read without
+  them, in light, dark and large text.
+- **Chart first on the challenge screen**:
+  the chart above a short history with
+  **See all**. Deferred, as it needs a new
+  screen, and editing and deleting must
+  stay within reach.

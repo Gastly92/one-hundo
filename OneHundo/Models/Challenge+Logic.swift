@@ -106,7 +106,7 @@ extension Challenge {
   /// sync can deliver a challenge before
   /// its attempts, and would take a real
   /// win away on every device
-  /// (`docs/UX-REVIEW.md`, A4).
+  /// (`docs/ICLOUD.md`, Wins).
   func reopenIfUnearned() {
     guard isCompleted, !hasEarnedGoal
     else { return }

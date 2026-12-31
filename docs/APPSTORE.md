@@ -1,11 +1,10 @@
 # App Store listing
 
 What to fill in on App Store Connect
-(written for 1.0, plan step 9d in
-`docs/HISTORY.md`). Text to
-paste is in the boxes below; each box is
-one field. Keep it true to what the app
-does, and update it as features change.
+for a release. Text to paste is in the
+boxes below; each box is one field. Keep
+it true to what the app does, and update
+it as features change.
 
 ## Screenshots
 
@@ -151,14 +150,6 @@ them too):
 
 ```
 One Hundo now speaks Korean: on an iPhone set to Korean, the app shows in Korean with nothing to set up. It also fills the iPhone Duo's inner screen. And logging a past day is clearer: the date is written out in full, tapping it opens a calendar, and days from another year show their year.
-```
-
-What's New in 1.1.1 (the first App Store
-release after 1.0; 1.1.0 was TestFlight
-only):
-
-```
-Your challenges now sync through your own iCloud: they appear on your other devices and come back after a reinstall or on a new phone. Nothing to set up. To turn it off, go to Settings, your name, iCloud. Plus a new launch screen.
 ```
 
 Keywords (100, commas, no spaces after
