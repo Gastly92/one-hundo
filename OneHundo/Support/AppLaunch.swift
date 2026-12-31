@@ -46,7 +46,7 @@ struct AppLaunch {
     .noHistory, .logMissed, .logReplace,
     .newGoalLow, .addInProgress, .dayMissed,
     .detailToday, .settingsNoReminder,
-    .tabs, .logCalendar,
+    .tabs, .logCalendar, .logMilestone,
     .blockedList, .blockedSettings,
   ]
 

@@ -49,11 +49,7 @@ struct CalendarView: View {
             weekdays
             grid
           }
-          if CalendarLog.isEmpty(
-            month, for: challenges, in: cal
-          ) {
-            hint
-          }
+          footer
         }
         .padding()
       }
@@ -116,6 +112,24 @@ struct CalendarView: View {
     .font(.title3)
   }
 
+  /// The count of days and what the markers
+  /// mean.
+  @ViewBuilder
+  private var footer: some View {
+    if let summary = CalendarLog.summary(
+      of: month, for: challenges, in: cal
+    ) {
+      MonthLegend(
+        summary,
+        challenges: CalendarLog.legend(
+          of: month, for: challenges, in: cal
+        )
+      )
+    } else {
+      hint
+    }
+  }
+
   /// Under an empty month: what the
   /// calendar shows.
   private var hint: some View {
@@ -146,7 +160,7 @@ struct CalendarView: View {
 
   private var grid: some View {
     LazyVGrid(
-      columns: Self.columns, spacing: 8
+      columns: Self.columns, spacing: 4
     ) {
       ForEach(month.slots, id: \.self) {
         slot($0)

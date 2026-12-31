@@ -54,35 +54,6 @@ struct ScreenHost: View {
     pushUps?.sortedAttempts.first
   }
 
-  private static let outcome = LogOutcome(
-    count: 11,
-    target: 11,
-    goal: 100,
-    nextTarget: 12,
-    isNewBest: true,
-    unit: .reps
-  )
-
-  /// Push-ups misses its target of 11.
-  private static let missed = LogOutcome(
-    count: 8,
-    target: 11,
-    goal: 100,
-    nextTarget: 9,
-    isNewBest: false,
-    unit: .reps
-  )
-
-  /// Push-ups reaches its goal of 100.
-  private static let reached = LogOutcome(
-    count: 100,
-    target: 11,
-    goal: 100,
-    nextTarget: 100,
-    isNewBest: true,
-    unit: .reps
-  )
-
   private static let error = """
     The file couldn't be saved because the \
     disk is full.
@@ -262,6 +233,14 @@ struct ScreenHost: View {
           outcome: Self.outcome
         )
       }
+    case .logMilestone:
+      if let pushUps {
+        LogAttemptView(
+          pushUps,
+          on: now,
+          outcome: Self.quarter
+        )
+      }
     case .goalReached:
       if let pushUps {
         LogAttemptView(
@@ -315,6 +294,57 @@ struct ScreenHost: View {
       EnrollFlowView(.pushUps, startAt: step)
     }
   }
+}
+
+// Results to show, kept apart so the main
+// type stays short.
+extension ScreenHost {
+  private static let outcome = LogOutcome(
+    count: 11,
+    target: 11,
+    goal: 100,
+    nextTarget: 12,
+    isNewBest: true,
+    start: 8,
+    milestone: nil,
+    unit: .reps
+  )
+
+  /// Push-ups misses its target of 11.
+  private static let missed = LogOutcome(
+    count: 8,
+    target: 11,
+    goal: 100,
+    nextTarget: 9,
+    isNewBest: false,
+    start: 8,
+    milestone: nil,
+    unit: .reps
+  )
+
+  /// Push-ups reaches its goal of 100.
+  private static let reached = LogOutcome(
+    count: 100,
+    target: 11,
+    goal: 100,
+    nextTarget: 100,
+    isNewBest: true,
+    start: 8,
+    milestone: nil,
+    unit: .reps
+  )
+
+  /// Push-ups passes a quarter of its goal.
+  private static let quarter = LogOutcome(
+    count: 25,
+    target: 11,
+    goal: 100,
+    nextTarget: 26,
+    isNewBest: true,
+    start: 8,
+    milestone: .quarter,
+    unit: .reps
+  )
 }
 
 /// UI tests jump between the screens

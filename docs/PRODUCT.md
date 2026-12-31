@@ -205,7 +205,8 @@ keeps what you entered. **Cancel**, on every
 step, closes the sheet and creates nothing:
 
 1. **Intro**: the challenge name and its
-   form tips (open; images to come), so you
+   form tips (open; how it's done, then
+   the tips; images to come), so you
    warm up with good form before testing
    yourself.
 2. **Test yourself**: "How many push-ups can
@@ -347,16 +348,25 @@ Opened from a card or from the calendar.
   ("Next time, try for 7", or "4 logged.
   Aim for 5 next time.").
 - Beating your highest count ever for this
-  challenge (including your starting test)
+  challenge (including your starting test,
+  as last corrected)
   adds a "New personal best!" badge to the
-  celebration.
+  celebration, and "You started at 5."
+- Passing 25%, 50% or 75% of the goal for
+  the first time changes the title to "A
+  quarter of the way!", "Halfway there!"
+  or "Three quarters there!". It's judged
+  from your best before that log and the
+  current goal. Passing one again after a
+  correction shows it again.
 
 ### Goal reached
 
 When an attempt reaches the goal (or the goal
 is lowered to your current count): a
-full-screen celebration with confetti and a
-success haptic, then two choices:
+full-screen celebration with confetti (not
+with Reduce Motion on) and a success haptic,
+the same for every goal, then two choices:
 
 - **Set a new goal**: back to Goal and pace,
   defaulting to a higher goal (e.g. 150 after
@@ -398,7 +408,10 @@ success haptic, then two choices:
   months (or use the arrows), up to the
   current month; days with logged attempts
   show a marker (one per challenge: its
-  icon, up to 3). A month
+  icon, up to 3) on a tile. Below the
+  month: how many days were logged ("4
+  days logged") and which challenge each
+  marker is. A month
   with nothing logged says so, and what
   the markers mean. Away from the current
   month, Today jumps back to it.

@@ -148,26 +148,66 @@ final class CalendarMonthTests: XCTestCase {
     )
   }
 
-  func testEmptyMonth() throws {
+  func testMonthSummary() throws {
     let store = try TestStore()
     let pushUps = store.pushUps()
-    XCTAssertTrue(
-      CalendarLog.isEmpty(
-        january, for: [], in: utc
+    let plank = store.pushUps(start: 30)
+    let both = [pushUps, plank]
+    let february = january.adding(1)
+    func text(
+      _ month: CalendarMonth
+    ) -> String? {
+      CalendarLog.summary(
+        of: month, for: both, in: utc
       )
-    )
+    }
+    XCTAssertNil(text(january))
     pushUps.log(5, day: 1)
-    XCTAssertFalse(
-      CalendarLog.isEmpty(
-        january, for: [pushUps], in: utc
-      )
+    XCTAssertEqual(
+      text(january), "1 day logged"
     )
-    XCTAssertTrue(
-      CalendarLog.isEmpty(
-        january.adding(1),
-        for: [pushUps],
-        in: utc
+    // Two on one day count once.
+    plank.log(30, day: 1)
+    plank.log(31, day: 31)
+    XCTAssertEqual(
+      text(january), "2 days logged"
+    )
+    XCTAssertNil(text(february))
+    pushUps.log(6, day: 32)
+    XCTAssertEqual(
+      text(february), "1 day logged"
+    )
+  }
+
+  func testMonthLegend() throws {
+    let store = try TestStore()
+    let first = store.pushUps()
+    let again = store.pushUps()
+    let plank = store.pushUps()
+    plank.kind = Challenge.customKind
+    plank.name = "Plank"
+    let runs = [first, again, plank]
+    func names(
+      _ month: CalendarMonth
+    ) -> [String] {
+      CalendarLog.legend(
+        of: month, for: runs, in: utc
       )
+      .map(\.displayName)
+    }
+    XCTAssertEqual(names(january), [])
+    // Two runs that look alike show once.
+    first.log(5, day: 1)
+    again.log(5, day: 2)
+    XCTAssertEqual(
+      names(january), ["Push-ups"]
+    )
+    plank.log(30, day: 3)
+    XCTAssertEqual(
+      names(january), ["Push-ups", "Plank"]
+    )
+    XCTAssertEqual(
+      names(january.adding(1)), []
     )
   }
 

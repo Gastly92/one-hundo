@@ -92,8 +92,11 @@ final class PerformanceTests: XCTestCase {
           for: all, on: date, in: utc
         )
       }
-      _ = CalendarLog.isEmpty(
-        month, for: all, in: utc
+      _ = CalendarLog.summary(
+        of: month, for: all, in: utc
+      )
+      _ = CalendarLog.legend(
+        of: month, for: all, in: utc
       )
     }
   }

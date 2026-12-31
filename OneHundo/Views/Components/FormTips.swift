@@ -1,16 +1,19 @@
 import SwiftUI
 
-/// A built-in challenge's form tips under a
+/// How a built-in challenge is done and its
+/// form tips, under a
 /// "Good form" heading. On the challenge
 /// screen the heading opens and closes
 /// them (`folds`, starting closed); in
 /// the enroll intro they always show.
 struct FormTips: View {
-  let tips: [String]
+  let builtIn: BuiltIn
   let folds: Bool
 
-  init(tips: [String], folds: Bool = false) {
-    self.tips = tips
+  init(
+    _ builtIn: BuiltIn, folds: Bool = false
+  ) {
+    self.builtIn = builtIn
     self.folds = folds
   }
 
@@ -37,7 +40,11 @@ struct FormTips: View {
 
   private var list: some View {
     LeadingStack(spacing: 10) {
-      ForEach(tips, id: \.self) { tip in
+      Text(builtIn.howTo)
+        .wrapsText()
+      ForEach(
+        builtIn.tips, id: \.self
+      ) { tip in
         Label(
           tip,
           systemImage: "checkmark.circle"

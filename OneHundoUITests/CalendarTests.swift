@@ -17,6 +17,8 @@ final class CalendarTests: XCTestCase {
     )
     let cell = app.button("day.\(today)")
     XCTAssertTrue(cell.appears(within: 10))
+    let summary = app.text("monthSummary")
+    XCTAssertTrue(summary.exists)
     // A marker per challenge, by name.
     XCTAssertTrue(
       cell.label.contains("Sit-ups"),
