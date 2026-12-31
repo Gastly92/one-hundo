@@ -22,6 +22,10 @@ struct CalendarDay: View {
   /// number on each side.
   private static let ring: CGFloat = 6
 
+  /// Fits the tallest marker at the largest
+  /// size markers grow to.
+  private static let markerRow: CGFloat = 16
+
   var body: some View {
     // More room than the circle reaches, so
     // it clears the markers below. Every day
@@ -79,22 +83,19 @@ struct CalendarDay: View {
   /// Markers are shapes, not text
   /// (VoiceOver reads their names), so they
   /// stop growing where three still fit a
-  /// cell. A day without any keeps an empty
-  /// row of the same height, so every
-  /// day's number lines up.
+  /// cell. The row has one height, whatever
+  /// shapes are in it (a diamond is taller
+  /// than a circle) or none, so tiles match
+  /// and numbers line up.
   private var markers: some View {
     HStack(spacing: 1) {
-      if shown.isEmpty {
-        Image(systemName: "circle.fill")
-          .hidden()
-          .accessibilityHidden(true)
-      }
       ForEach(shown) { marker($0) }
     }
     .font(.caption2)
     .dynamicTypeSize(
       ...DynamicTypeSize.large
     )
+    .frame(height: Self.markerRow)
   }
 
   /// Named for VoiceOver, so a day reads as
