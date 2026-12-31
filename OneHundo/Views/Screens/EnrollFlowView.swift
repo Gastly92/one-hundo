@@ -208,7 +208,7 @@ extension EnrollFlowView {
     LeadingStack(spacing: 16) {
       Text(builtIn.summary)
         .font(.title3)
-      FormTips(tips: builtIn.tips)
+      FormTips(builtIn)
       Text("""
         Warm up, then test yourself: do as \
         many as you can in one go, with \

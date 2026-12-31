@@ -219,6 +219,16 @@ extension Challenge {
     hasHistory && currentCount >= goal
   }
 
+  /// The starting test as its entry now
+  /// reads, or as first stored once that's
+  /// deleted.
+  var firstCount: Int {
+    let test = allAttempts.first {
+      $0.day == startDay
+    }
+    return test?.count ?? startingCount
+  }
+
   /// The highest count ever, including the
   /// starting test.
   var personalBest: Int {
@@ -252,7 +262,8 @@ extension Challenge {
   /// Logs a count from the Log attempt sheet
   /// and says how it went: whether it hit
   /// that day's target, whether it's a new
-  /// personal best, and the next target.
+  /// personal best or passes a milestone,
+  /// and the next target.
   /// Reaching the goal completes the
   /// challenge (a new goal continues it);
   /// one already won keeps its date.
@@ -269,6 +280,10 @@ extension Challenge {
     let top = best(
       excludingDayOf: date, in: cal
     )
+    // Unlike `top`, with that day's old
+    // count: correcting 26 to 27 passes
+    // nothing again.
+    let before = personalBest
     logAttempt(
       count: count, on: date, in: cal
     )
@@ -283,6 +298,10 @@ extension Challenge {
       goal: goal,
       nextTarget: nextTarget,
       isNewBest: count > top,
+      start: firstCount,
+      milestone: Milestone.crossed(
+        from: before, to: count, goal: goal
+      ),
       unit: unit
     )
   }

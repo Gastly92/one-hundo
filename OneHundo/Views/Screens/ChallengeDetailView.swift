@@ -57,10 +57,7 @@ struct ChallengeDetailView: View {
       }
       if let builtIn = challenge.builtIn {
         Section {
-          FormTips(
-            tips: builtIn.tips,
-            folds: true
-          )
+          FormTips(builtIn, folds: true)
         }
       }
     }

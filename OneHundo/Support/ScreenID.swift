@@ -39,6 +39,7 @@ enum ScreenID: String, CaseIterable,
   case tabsEmpty
   case editAttempt, logTimed, logResult
   case goalReached, newGoal, logCalendar
+  case logMilestone
   case challengeSettings, customSettings
   case storeError
 }

@@ -18,6 +18,8 @@ struct BuiltIn: Identifiable, Hashable {
   let logQuestion: String
   let colorName: String
   let marker: Marker
+  /// How it's done, in a sentence.
+  let howTo: String
   let tips: [String]
 
   static let all = [pushUps, sitUps, pullUps]
@@ -42,6 +44,11 @@ struct BuiltIn: Identifiable, Hashable {
       """),
     colorName: "violet",
     marker: .circle,
+    howTo: String(localized: """
+      Lower your body as one piece, then \
+      press back up until your arms are \
+      straight.
+      """),
     tips: [
       String(localized: """
         Hands just wider than your \
@@ -72,6 +79,10 @@ struct BuiltIn: Identifiable, Hashable {
       """),
     colorName: "blue",
     marker: .square,
+    howTo: String(localized: """
+      Lie on your back, curl up until \
+      you're sitting, then lower back down.
+      """),
     tips: [
       String(localized: """
         Bend your knees and keep your feet \
@@ -103,6 +114,10 @@ struct BuiltIn: Identifiable, Hashable {
       """),
     colorName: "green",
     marker: .triangle,
+    howTo: String(localized: """
+      Hang from a bar, pull yourself up, \
+      then lower all the way down.
+      """),
     tips: [
       String(localized: """
         Start from a full hang with \

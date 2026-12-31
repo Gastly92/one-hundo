@@ -76,6 +76,41 @@
         }
       }
     },
+    "%lld days logged": {
+      "comment": "Distinct days logged in the calendar's month.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day logged"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days logged"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld일 기록했어요"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld minutes": {
       "comment": "A count for a challenge measured in minutes.",
       "localizations": {
@@ -192,6 +227,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "챌린지는 시작할 때 정한 단위를 그대로 써요. 기록이 달라지지 않게요."
+          }
+        }
+      }
+    },
+    "A quarter of the way!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4분의 1 달성!"
           }
         }
       }
@@ -636,12 +681,32 @@
         }
       }
     },
+    "Halfway there!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "절반 달성!"
+          }
+        }
+      }
+    },
     "Hands just wider than your shoulders.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "손은 어깨너비보다 조금 넓게 짚어요."
+          }
+        }
+      }
+    },
+    "Hang from a bar, pull yourself up, then lower all the way down.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "바에 매달려 몸을 끌어 올린 다음, 끝까지 내려와요."
           }
         }
       }
@@ -826,6 +891,16 @@
         }
       }
     },
+    "Lie on your back, curl up until you're sitting, then lower back down.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "등을 대고 누워 상체를 말아 올려 앉은 다음, 다시 천천히 누워요."
+          }
+        }
+      }
+    },
     "Log a couple of days to see your progress here.": {
       "localizations": {
         "ko": {
@@ -872,6 +947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "가슴이 바닥에 거의 닿을 때까지 내려가요."
+          }
+        }
+      }
+    },
+    "Lower your body as one piece, then press back up until your arms are straight.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "몸을 일직선으로 유지하며 내려갔다가 팔이 펴질 때까지 밀어 올려요."
           }
         }
       }
@@ -1426,6 +1511,16 @@
         }
       }
     },
+    "Three quarters there!": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4분의 3 달성!"
+          }
+        }
+      }
+    },
     "Time": {
       "localizations": {
         "ko": {
@@ -1572,6 +1667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "목표 %@에 도달했어요."
+          }
+        }
+      }
+    },
+    "You started at %@.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에서 시작했어요."
           }
         }
       }

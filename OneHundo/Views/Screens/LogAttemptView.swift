@@ -26,6 +26,8 @@ struct LogAttemptView: View {
   /// open.
   @State private var picking: Bool
   @State private var bounce = 0
+  @Environment(\.accessibilityReduceMotion)
+  private var reduceMotion
   @ScaledMetric(relativeTo: .largeTitle)
   private var iconSize: CGFloat = 72
 
@@ -274,11 +276,48 @@ struct LogAttemptView: View {
 // The result, kept apart so the main type
 // stays short.
 extension LogAttemptView {
+  /// Centered over the buttons; scrolls
+  /// when large text doesn't fit.
   private func result(
     _ outcome: LogOutcome
   ) -> some View {
+    GeometryReader { space in
+      ScrollView {
+        praise(outcome)
+          .padding()
+          .frame(
+            maxWidth: .infinity,
+            minHeight: space.size.height
+          )
+      }
+      .scrollBounceBehavior(.basedOnSize)
+    }
+    .safeAreaInset(edge: .bottom) {
+      VStack(spacing: 20) {
+        if outcome.reachedGoal {
+          newGoalLink
+        }
+        doneButton
+          .buttonStyle(.borderedProminent)
+      }
+      .controlSize(.large)
+      .padding()
+      .background(Color(.systemBackground))
+    }
+    .overlay {
+      if outcome.reachedGoal, !reduceMotion {
+        Confetti()
+      }
+    }
+    .onAppear {
+      bounce += reduceMotion ? 0 : 1
+    }
+  }
+
+  private func praise(
+    _ outcome: LogOutcome
+  ) -> some View {
     VStack(spacing: 20) {
-      Spacer()
       Image(systemName: outcome.symbol)
         .font(.system(size: iconSize))
         .foregroundStyle(color)
@@ -287,6 +326,7 @@ extension LogAttemptView {
       Text(outcome.title)
         .font(.largeTitle.bold())
         .multilineTextAlignment(.center)
+        .wrapsText()
         .testID("logOutcomeTitle")
       Text(outcome.message)
         .font(.title3)
@@ -294,17 +334,14 @@ extension LogAttemptView {
         .wrapsText()
         .foregroundStyle(.secondary)
       if outcome.isNewBest { newBest }
-      Spacer()
-      if outcome.reachedGoal { newGoalLink }
-      doneButton
-        .buttonStyle(.borderedProminent)
+      if let start = outcome.startText {
+        Text(start)
+          .multilineTextAlignment(.center)
+          .wrapsText()
+          .foregroundStyle(.secondary)
+          .testID("logStart")
+      }
     }
-    .controlSize(.large)
-    .padding()
-    .overlay {
-      if outcome.reachedGoal { Confetti() }
-    }
-    .onAppear { bounce += 1 }
   }
 
   /// Done leaves a reached goal completed;

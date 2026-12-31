@@ -171,6 +171,8 @@ struct ChallengeDraft {
       goal: goal,
       nextTarget: goal,
       isNewBest: false,
+      start: challenge.firstCount,
+      milestone: nil,
       unit: challenge.unit
     )
   }

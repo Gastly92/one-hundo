@@ -188,17 +188,60 @@ enum CalendarLog {
 }
 
 extension CalendarLog {
-  /// Whether nothing was logged in `month`,
-  /// so the calendar explains its markers.
-  static func isEmpty(
-    _ month: CalendarMonth,
+  /// "4 days logged" in `month`, however
+  /// many challenges were logged on each.
+  /// Nil when nothing was, so the calendar
+  /// explains its markers instead.
+  static func summary(
+    of month: CalendarMonth,
     for challenges: [Challenge],
     in cal: Calendar = .current
-  ) -> Bool {
-    month.days.allSatisfy {
-      entries(
-        for: challenges, on: $0, in: cal
-      ).isEmpty
+  ) -> String? {
+    let inMonth = numbers(month, in: cal)
+    let logged = challenges.flatMap {
+      $0.allAttempts.map(\.day)
     }
+    let count = inMonth
+      .intersection(logged).count
+    guard count > 0 else {
+      return nil
+    }
+    return String(
+      localized: "\(count) days logged"
+    )
+  }
+
+  /// The challenges logged in `month`, in
+  /// the order given. Runs that look the
+  /// same (a built-in started again) show
+  /// once.
+  static func legend(
+    of month: CalendarMonth,
+    for challenges: [Challenge],
+    in cal: Calendar = .current
+  ) -> [Challenge] {
+    let inMonth = numbers(month, in: cal)
+    var seen = Set<[String]>()
+    return challenges.filter { run in
+      let days = run.allAttempts.map(\.day)
+      let isLogged = !inMonth
+        .isDisjoint(with: days)
+      let look = [
+        run.displayName,
+        run.markerName,
+        run.colorName,
+      ]
+      return isLogged
+        && seen.insert(look).inserted
+    }
+  }
+
+  /// The month's days, as attempts store
+  /// theirs.
+  private static func numbers(
+    _ month: CalendarMonth,
+    in cal: Calendar
+  ) -> Set<Int> {
+    Set(month.days.map { cal.day(of: $0) })
   }
 }

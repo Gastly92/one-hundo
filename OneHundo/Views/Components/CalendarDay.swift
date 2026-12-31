@@ -3,7 +3,8 @@ import SwiftUI
 /// A day in the calendar grid: its number,
 /// and the shape of each challenge logged
 /// that day (in its color, up to
-/// `CalendarLog.markers`).
+/// `CalendarLog.markers`), on a tile, as a
+/// tap opens the day.
 struct CalendarDay: View {
   /// The day of the month. Just the
   /// number: a date's day reads "26일" in
@@ -26,10 +27,10 @@ struct CalendarDay: View {
     // it clears the markers below. Every day
     // has it, so the numbers stay in line.
     VStack(spacing: Self.ring + 2) {
-      // Shrinks rather than breaking "26"
-      // over two lines at large text. Every
-      // day has the same weight, so they
-      // shrink alike.
+      // Stops growing while two digits still
+      // leave a gap to the next day, and
+      // shrinks rather than breaking "26"
+      // over two lines on a narrow screen.
       Text(number, format: .number)
         .lineLimit(1)
         .minimumScaleFactor(0.5)
@@ -37,8 +38,14 @@ struct CalendarDay: View {
           isToday ? Color.white : .primary
         )
         .background { todayMark }
+        .dynamicTypeSize(
+          ...DynamicTypeSize.accessibility1
+        )
       markers
     }
+    // Room for today's circle on the tile.
+    .padding(.top, Self.ring + 2)
+    .padding(.bottom, Self.ring)
     // From the top, so every number in a
     // row lines up whatever shapes sit
     // below it (a triangle is taller than a
@@ -47,6 +54,12 @@ struct CalendarDay: View {
       maxWidth: .infinity,
       minHeight: 44,
       alignment: .top
+    )
+    .background(
+      entries.isEmpty
+        ? Color.clear
+        : Color(.secondarySystemBackground),
+      in: .rect(cornerRadius: 10)
     )
     .contentShape(Rectangle())
   }

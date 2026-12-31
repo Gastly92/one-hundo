@@ -13,6 +13,10 @@ struct LogOutcome: Equatable {
   /// increase, capped at the goal.
   let nextTarget: Int
   let isNewBest: Bool
+  /// The starting test's count.
+  let start: Int
+  /// The part of the way this log passed.
+  let milestone: Milestone?
   let unit: CountUnit
 
   var hitTarget: Bool { count >= target }
@@ -21,6 +25,8 @@ struct LogOutcome: Equatable {
   var title: String {
     if reachedGoal {
       String(localized: "Goal reached!")
+    } else if let milestone {
+      milestone.title
     } else if hitTarget {
       String(localized: "Nice work!")
     } else {
@@ -51,10 +57,24 @@ struct LogOutcome: Equatable {
       """)
   }
 
+  /// With a new best: "You started at 5."
+  var startText: String? {
+    guard isNewBest, count > start else {
+      return nil
+    }
+    let text = unit.format(start)
+    return String(
+      localized: "You started at \(text)."
+    )
+  }
+
   /// SF Symbol for the result screen.
   var symbol: String {
     if reachedGoal {
       return "trophy.fill"
+    }
+    if milestone != nil {
+      return "flag.fill"
     }
     return hitTarget
       ? "hands.clap.fill"
