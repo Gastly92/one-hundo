@@ -348,7 +348,8 @@ Opened from a card or from the calendar.
   ("Next time, try for 7", or "4 logged.
   Aim for 5 next time.").
 - Beating your highest count ever for this
-  challenge (including your starting test)
+  challenge (including your starting test,
+  as last corrected)
   adds a "New personal best!" badge to the
   celebration, and "You started at 5."
 - Passing 25%, 50% or 75% of the goal for

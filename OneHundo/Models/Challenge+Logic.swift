@@ -244,7 +244,8 @@ extension Challenge {
   }
 
   /// The best count on any day other than
-  /// `day`'s, or the starting count. Logging
+  /// `day`'s, or the starting count if
+  /// there's none. Logging
   /// a day replaces that day's count, so
   /// it's left out when checking for a new
   /// best.
@@ -347,13 +348,14 @@ extension Challenge {
     attempts.max { $0.day < $1.day }
   }
 
-  /// The highest of `attempts` and the
-  /// starting count.
+  /// The highest of `attempts`. The starting
+  /// test is one of them, so a correction to
+  /// it counts. The stored starting count
+  /// only stands in when there are none.
   private func best(
     of attempts: [Attempt]
   ) -> Int {
-    let top =
-      attempts.map(\.count).max() ?? 0
-    return max(startingCount, top)
+    attempts.map(\.count).max()
+      ?? startingCount
   }
 }

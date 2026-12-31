@@ -75,6 +75,37 @@ final class MilestoneTests: XCTestCase {
     )
   }
 
+  /// A test corrected down no longer counts
+  /// as the best; the next target still
+  /// builds on the latest count.
+  func testCorrectedStart() throws {
+    let store = try TestStore()
+    let pushUps = store.pushUps(start: 30)
+    pushUps.log(30, day: 1)
+    pushUps.record(20, day: 1)
+    XCTAssertEqual(pushUps.personalBest, 20)
+    let next = pushUps.record(25, day: 2)
+    XCTAssertEqual(next.target, 21)
+    XCTAssertEqual(next.milestone, .quarter)
+    XCTAssertTrue(next.isNewBest)
+    XCTAssertEqual(
+      next.startText, "You started at 20."
+    )
+  }
+
+  /// With no entries left, the starting
+  /// count is all there is to beat.
+  func testEmptyHistory() throws {
+    let store = try TestStore()
+    let pushUps = store.pushUps(start: 30)
+    let test = pushUps.log(30, day: 1)
+    pushUps.remove(test)
+    XCTAssertEqual(pushUps.personalBest, 30)
+    let lower = pushUps.record(26, day: 2)
+    XCTAssertNil(lower.milestone)
+    XCTAssertFalse(lower.isNewBest)
+  }
+
   func testFollowsNewGoal() throws {
     let store = try TestStore()
     let pushUps = store.pushUps(goal: 40)
