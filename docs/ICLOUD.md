@@ -132,6 +132,36 @@ CloudKit schema: `docs/CLOUDKIT.md`.
   Collected": the private database isn't
   visible to the developer.
 
+## Wins
+A win stands only while an entry in the
+history reaches the goal (what users see:
+`docs/PRODUCT.md`, Goal reached).
+- Only a correction on this device takes a
+  win back (`reopenIfUnearned`), never
+  what iCloud brings in. A sync can
+  deliver a challenge before its attempts;
+  checking then could clear a real win and
+  sync that to every device. A risk not
+  ruled out, not one seen. The cleared win
+  syncs like any other field.
+- Two gaps are known. Neither loses an
+  entry, and neither has been seen on real
+  devices:
+  - Two devices log 100 and 90 for the
+    same day. Merging can keep the 90 with
+    the win still set.
+  - One device deletes the winning 100
+    while another, offline, logs a
+    different 100. If "reopened" arrives
+    last, the challenge is active with a
+    100 in it until the next log that
+    reaches the goal.
+- Closing them means checking wins after a
+  sync, which needs the entry that won
+  stored: a new schema version and a
+  CloudKit deploy. Set aside; revisit if
+  either shows up.
+
 ## Signing (TestFlight)
 CI builds unsigned. The TestFlight
 workflow archives unsigned, signs the
@@ -241,24 +271,13 @@ means the app has synced at least once.
     it is (owner's call): rare, and
     nothing is lost but the newer
     number.
+- Done (TestFlight build 37, 1.5.0): a win
+  corrected on one device, with a second
+  run of the same built-in active, matched
+  on the other after sync and relaunch.
 - Not done: two separate entries for one
   day from two phones (each logging a day
   for the first time while one is
   offline; unit tested).
 - Not done: duplicates from a restored
   backup (unit tested).
-
-## History
-- #98: entitlements, signing in
-  TestFlight, the entitlements check.
-- #99: duplicates merge, `SchemaV2`
-  (`copyID`, `loggedAt`).
-- #100: sync on (1.1.0), `SyncWatcher`.
-- #101–#103: the CloudKit schema without
-  a Mac (device ID page, ad hoc schema
-  build, separate app ID).
-- #104: release docs (privacy page, App
-  Store text) and this file.
-- #105: Worker previews from CI.
-- #106: the fresh-install check and the
-  launch picture (1.1.1).
