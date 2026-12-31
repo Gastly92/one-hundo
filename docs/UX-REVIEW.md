@@ -1,13 +1,15 @@
 # One Hundo UX review and implementation plan
 
 **Status** — All seven A items are merged
-(A2 in 1.2.5, A4 in 1.2.6). Neither is
-on TestFlight yet, so their device checks
-are open. B and C are planned as three
-PRs under [Plan for the remaining
+(A2 in 1.2.5, A4 in 1.2.6). Their device
+checks are open. B and C are planned as
+three PRs under [Plan for the remaining
 work](#plan-for-the-remaining-work). PR 1
-(B2, B3) is built as 1.3.0, with D1 to D7
-decided. PR 2 and PR 3 remain, and D8 to
+(B2, B3) merged as 1.3.0 in
+[PR #163][27]. The maintainer approved a
+TestFlight upload of it on 2026-12-30.
+PR 2 (B1, B4) is built as 1.4.0, with D8
+to D12 decided. PR 3 remains, and D13 to
 D17 are open. See [PRODUCT.md][1] for
 current behavior.
 
@@ -167,34 +169,31 @@ Decided by the maintainer on 2026-12-30.
 
 #### PR 2 — dashboard and enrollment
 
-- [ ] **D8 Dashboard summary** (B1). Show
-  "2 of 4 challenges done today" above the
-  cards, counting active challenges only,
-  or not. Recommended — accept, hidden
-  with no active challenge.
-- [ ] **D9 Logged cards** (B1). How a
-  logged card differs beyond color. It
-  already shows a checkmark. Recommended —
-  keep the checkmark and strengthen the
-  progress text and bar. Skip a new
-  badge.
-- [ ] **D10 Add card** (B1). Soften the
-  dashed Add card, or leave it.
-  Recommended — soften once there is at
-  least one challenge. Keep it prominent
-  on an empty list.
-- [ ] **D11 Enrollment progress** (B4).
-  Four progress segments with a spoken
-  step count and a visible Cancel on every
-  step. Recommended — accept.
-- [ ] **D12 Onboarding copy.** The first
-  six rows of the table under B and "Daily
-  step". Recommended — accept "Start
-  wherever you are.", "Create your own
-  challenge." and "Daily increase". Keep
-  a line that says how the daily increase
-  works, which "Build your strength"
-  drops.
+Decided by the maintainer on 2026-12-30.
+
+- [x] **D8 Dashboard summary** (B1).
+  **Accepted** — "2 of 4 challenges done
+  today" above the cards. It counts active
+  challenges only and is hidden when there
+  are none.
+- [x] **D9 Logged cards** (B1).
+  **Accepted** — keep the checkmark, with
+  stronger progress text and a thicker
+  bar. No new badge.
+- [x] **D10 Add card** (B1). **Accepted**
+  — softer once there is a challenge. An
+  empty list keeps its big button.
+- [x] **D11 Enrollment progress** (B4).
+  **Accepted** — four progress segments
+  over the step count, which VoiceOver
+  reads, and Cancel on every step.
+- [x] **D12 Onboarding copy.**
+  **Accepted** — "Start wherever you
+  are.", "Create your own challenge." and
+  "Daily increase". "Do one more each day"
+  stays, as "Build your strength" drops
+  how the increase works. The other three
+  rows stay too.
 
 #### PR 3 — calendar, tips, celebrations
 
@@ -446,13 +445,12 @@ These are design proposals. Compare the named
 snapshots before and after. Keep only changes
 that help the task at hand.
 
-- [ ] **B1 Dashboard** — In `tabs`,
-  strengthen progress text and bars, soften
-  the dashed Add card and distinguish logged
-  cards beyond color. Try “2 of 4 challenges
-  done today.” Count active challenges only.
-  Verify the starting test, a missed target,
-  all done and zero active.
+- [x] **B1 Dashboard** — A summary counts
+  the active challenges done today.
+  Progress text and bars are stronger and
+  the Add card is softer. Unit tests cover
+  the starting test, a missed target, all
+  done and zero active. 1.4.0.
 - [x] **B2 Detail** — The ring is labeled
   "Latest result", or "Starting point"
   with an empty history, with the unit
@@ -470,19 +468,27 @@ that help the task at hand.
   be read, and VoiceOver reads the ring
   with its label. Repeat at the largest
   text size.
-- [ ] **B4 Enrollment** — In `enrollIntro`,
-  `enrollTest`, `enrollGoal` and
-  `customTimed`, try four progress segments
-  with an accessible step count. Provide a
-  visible exit throughout. Align custom and
-  built-in labels and controls. Verify Back
-  retains entries and Cancel creates no
-  challenge or reminder.
+- [x] **B4 Enrollment** — Four segments
+  show the step. Cancel closes the sheet
+  from every step and from the custom
+  form, and creates nothing. The bar's own
+  back arrow shows on the first step only.
+  Later it left the flow and dropped the
+  entries, next to a **Back** that keeps
+  them. The custom form and Settings now
+  explain the daily increase as the flow
+  does. 1.4.0.
+- [ ] On device, start a challenge with
+  VoiceOver and at the largest text size.
+  Check the step count is read, **Back**
+  keeps entries and Cancel creates
+  nothing. Check the summary and cards on
+  the list.
 
 ### Copy to try in context
 
 D7 settled the rows from "Try 11 today"
-down. The rows above them wait on D12.
+down, and D12 the rows above them.
 
 | Current English | Candidate |
 | --- | --- |
@@ -600,3 +606,5 @@ how the daily increase works.
   https://github.com/Gastly92/one-hundo/pull/159
 [26]:
   ../OneHundoTests/CorrectionTests.swift
+[27]:
+  https://github.com/Gastly92/one-hundo/pull/163

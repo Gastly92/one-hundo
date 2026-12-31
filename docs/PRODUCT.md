@@ -144,9 +144,14 @@ The app has two tabs at the bottom:
 
 - A grid of challenge cards, 2 columns,
   scrolling down as far as you have cards.
+- Above the cards, how many are done today:
+  "2 of 4 challenges done today". It counts
+  active challenges only, and hides when
+  there are none.
 - An **Add challenge** tile, the last card in
-  the grid, opens Add challenge. The title
-  bar stays plain.
+  the grid and quieter than the others,
+  opens Add challenge. The title bar stays
+  plain.
 - First launch, with no challenges yet: a
   welcome that explains the idea in three
   steps (test yourself, do one more each day,
@@ -167,7 +172,7 @@ The app has two tabs at the bottom:
   today. On the day you start, your test
   counts: "Done: 5" until tomorrow.
 - Progress toward the goal: "6 / 100" with a
-  thin progress bar.
+  progress bar.
 - Tapping the card opens the challenge
   screen.
 - Long-pressing the card opens a menu: **Log
@@ -194,7 +199,10 @@ Picking a built-in goes to the enroll flow.
 ### Enroll flow
 
 A short step-by-step flow (a few pages in the
-same sheet, with Back/Next):
+same sheet, with Back/Next). Four segments
+and "Step 1 of 4" show where you are. Back
+keeps what you entered. **Cancel**, on every
+step, closes the sheet and creates nothing:
 
 1. **Intro**: the challenge name and its
    form tips (open; images to come), so you
@@ -208,8 +216,8 @@ same sheet, with Back/Next):
    - Goal: number entry, defaulting to 100
      (must be above the starting count), with
      quick buttons for 50, 100, 150, and 200.
-   - Daily step: "1 more each day", with − /
-     + (1 to 10).
+   - Daily increase: "1 more each day", with
+     − / + (1 to 10).
    - A preview: "5 Today → 6 Tomorrow → 100
      Goal" and "At this pace you'd hit 100 in
      about 95 days."
@@ -224,7 +232,7 @@ same sheet, with Back/Next):
 ### Custom challenge form
 
 Opened from Add challenge. One scrolling
-form:
+form, with **Cancel** as in the enroll flow:
 
 - **Name** (required), e.g. "Plank" or
   "Burpees".
@@ -239,7 +247,7 @@ form:
   (today's test, default 1).
 - Then the same fields as the enroll flow:
   goal (default 100, with quick buttons),
-  daily step (default 1), and reminder.
+  daily increase (default 1), and reminder.
 - **Icon**, last as it's optional: color
   swatches (violet, the app's accent, by
   default), then shapes drawn in that color
