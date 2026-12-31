@@ -103,7 +103,7 @@ ColorSwatches.swift
 # Tap: Start.
 CustomChallengeView.swift
   draft.start(into: modelContext)
-  onStarted?()
+  onClose?()
   private func start() {
   start()
   saver.save(in: modelContext) {
@@ -132,7 +132,7 @@ EnrollFlowView.swift
   move(by: 1)
   name: builtIn.name,
   of: time
-  onStarted?()
+  onClose?()
   private func advance() {
   private func move(by offset: Int) {
   private func start() {

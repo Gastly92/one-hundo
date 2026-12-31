@@ -121,6 +121,26 @@
         }
       }
     },
+    "%lld of %lld challenges done today": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 챌린지 %2$lld개 중 %1$lld개 완료"
+          }
+        }
+      }
+    },
+    "%lld of 1 challenge done today": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 챌린지 1개 중 %lld개 완료"
+          }
+        }
+      }
+    },
     "%lld seconds": {
       "comment": "A count for a challenge measured in seconds.",
       "localizations": {
@@ -336,6 +356,16 @@
         }
       }
     },
+    "Create your own challenge.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "나만의 챌린지를 만들어 보세요."
+          }
+        }
+      }
+    },
     "Cross your arms over your chest; don't pull on your neck.": {
       "localizations": {
         "ko": {
@@ -356,22 +386,22 @@
         }
       }
     },
+    "Daily increase": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루 증가량"
+          }
+        }
+      }
+    },
     "Daily reminder": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "매일 알림"
-          }
-        }
-      }
-    },
-    "Daily step": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "하루 증가량"
           }
         }
       }
@@ -1386,12 +1416,12 @@
         }
       }
     },
-    "This is your starting point. Be honest; small steps add up.": {
+    "This is your starting point. Start wherever you are.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "여기가 출발점이에요. 솔직하게 적어 주세요. 작은 걸음이 모여요."
+            "value": "여기가 출발점이에요. 지금 할 수 있는 만큼에서 시작하세요."
           }
         }
       }
@@ -1422,16 +1452,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "내일은 6개에 도전해요. 목표치는 앱이 기억해요."
-          }
-        }
-      }
-    },
-    "Track anything else, like squats.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "스쿼트처럼 무엇이든 기록해 보세요."
           }
         }
       }

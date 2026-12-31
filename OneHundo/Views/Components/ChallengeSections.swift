@@ -99,7 +99,7 @@ struct IconSection: View {
   }
 }
 
-/// Goal, daily step and reminder, in the
+/// Goal, daily increase and reminder, in the
 /// custom challenge form and settings.
 struct PlanSections: View {
   @Environment(\.remindersBlocked)
@@ -144,7 +144,12 @@ struct PlanSections: View {
       }
       .testID("dailyIncreaseStepper")
     } header: {
-      SectionTitle("Daily step")
+      SectionTitle("Daily increase")
+    } footer: {
+      Text("""
+        Each day's target is your last \
+        result plus this.
+        """)
     }
     reminder
   }

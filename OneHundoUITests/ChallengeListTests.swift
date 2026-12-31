@@ -32,6 +32,11 @@ final class ChallengeListTests: XCTestCase {
     )
     let title = app.text("welcomeTitle")
     XCTAssertFalse(title.exists)
+    let summary = app.text("todaySummary")
+    XCTAssertEqual(
+      summary.label,
+      "2 of 4 challenges done today"
+    )
 
     let cards = [
       // Logged yesterday: target is

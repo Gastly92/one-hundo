@@ -99,6 +99,11 @@ struct ChallengeListView: View {
     }
   }
 
+  /// "2 of 4 challenges done today".
+  private var summary: String? {
+    TodaySummary.text(challenges, on: now)
+  }
+
   /// Active cards and Add challenge, then
   /// any completed ones. One `Grid` rather
   /// than `LazyVGrid`: its cells fill their
@@ -109,6 +114,14 @@ struct ChallengeListView: View {
       horizontalSpacing: 12,
       verticalSpacing: 12
     ) {
+      if let summary {
+        Text(summary)
+          .font(.headline)
+          .foregroundStyle(.secondary)
+          .wrapsText()
+          .fullWidth(.leading)
+          .testID("todaySummary")
+      }
       rows(active.map(Tile.card) + [.add])
       if !completed.isEmpty {
         Text("Completed")
@@ -210,7 +223,8 @@ struct ChallengeListView: View {
   /// challenge (the welcome screen has its
   /// own button). It sits in the grid rather
   /// than the title bar, which keeps the
-  /// title plain.
+  /// title plain. Quieter than the cards,
+  /// which come first.
   private var addTile: some View {
     Button {
       isAdding = true
@@ -227,7 +241,8 @@ struct ChallengeListView: View {
       )
       .overlay(
         Self.tile.strokeBorder(
-          .secondary, style: Self.dashes
+          Color(.systemGray4),
+          style: Self.dashes
         )
       )
       .contentShape(Self.tile)
@@ -237,12 +252,12 @@ struct ChallengeListView: View {
   }
 
   private var addLabel: some View {
-    VStack(spacing: 8) {
-      Image(systemName: "plus.circle.fill")
-        .font(.title)
+    VStack(spacing: 6) {
+      Image(systemName: "plus")
+        .font(.title3)
         .accessibilityHidden(true)
       Text("Add challenge")
-        .font(.headline)
+        .font(.subheadline)
     }
     .foregroundStyle(Color.accentColor)
     .padding()
