@@ -6,11 +6,14 @@ checks are open. B and C are planned as
 three PRs under [Plan for the remaining
 work](#plan-for-the-remaining-work). PR 1
 (B2, B3) merged as 1.3.0 in
-[PR #163][27]. The maintainer approved a
-TestFlight upload of it on 2026-12-30.
-PR 2 (B1, B4) is built as 1.4.0, with D8
-to D12 decided. PR 3 remains, and D13 to
-D17 are open. See [PRODUCT.md][1] for
+[PR #163][27] and is on TestFlight as
+[build 36][28]. PR 2 (B1, B4) merged as
+1.4.0 in [PR #165][29]. The maintainer
+chose no TestFlight build for it yet.
+PR 3 (C1 to C3) is built as 1.5.0. Every
+decision, D1 to D17, is settled. What
+remains is the device checks and form tip
+pictures (C2). See [PRODUCT.md][1] for
 current behavior.
 
 The original audit used [cf0a670][2] and
@@ -111,8 +114,8 @@ after PR 1 merges, which also puts 1.2.5
 and 1.2.6 on the phone. Then do the open
 device checks together: A2, A4 (one and
 two devices), A6's first prompt and PR 1's
-own. Upload again after PR 3, or after
-PR 2 if the maintainer wants it sooner.
+own. Build 36 has all of these. The next
+upload waits for the maintainer to ask.
 
 ### Decisions to settle
 
@@ -197,34 +200,28 @@ Decided by the maintainer on 2026-12-30.
 
 #### PR 3 — calendar, tips, celebrations
 
-- [ ] **D13 Calendar** (C1). A marker
-  legend and a monthly summary such as
-  "4 days logged". Recommended — accept
-  both, with a hint on empty months.
-- [ ] **D14 Form tip art** (C2). Who draws
-  the exercise illustrations. Nothing
-  here can draw them well. Recommended —
-  defer the art. Ship the concise
-  descriptions now and add images when
-  the maintainer supplies them.
-- [ ] **D15 Milestones** (C3). Celebrate
-  25%, 50% and 75%, and how to remember
-  them. Recommended — accept, with no new
-  stored state. A log that crosses a
-  milestone, judged from the best before
-  it, shows it on that result screen.
-  Storing "seen" flags needs a schema
-  version and a CloudKit deploy.
-- [ ] **D16 Repeats** (C3). What an edit
-  down and up again, or a new goal, does.
-  Recommended — milestones follow the
-  current goal, and crossing one again
-  after a correction shows it again. Rare,
-  and harmless next to stored state.
-- [ ] **D17 Reaching 100** (C3). A special
-  celebration at 100, or the same one for
-  every goal. Recommended — the same one,
-  so custom goals are celebrated equally.
+Decided by the maintainer on 2026-12-30.
+
+- [x] **D13 Calendar** (C1).
+  **Accepted** — a marker legend, a
+  monthly summary such as "4 days logged"
+  and a hint on empty months.
+- [x] **D14 Form tip art** (C2).
+  **Accepted** — written descriptions now.
+  Pictures wait until the maintainer
+  supplies them.
+- [x] **D15 Milestones** (C3).
+  **Accepted** — 25%, 50% and 75%, shown
+  on the result of the log that crosses
+  one, judged from the best before it.
+  Nothing new is stored.
+- [x] **D16 Repeats** (C3). **Accepted** —
+  milestones follow the current goal.
+  Crossing one again after a correction
+  shows it again.
+- [x] **D17 Reaching 100** (C3).
+  **Accepted** — the same celebration for
+  every goal.
 
 ## A. Protect the user's record
 
@@ -516,28 +513,35 @@ how the daily increase works.
 
 ## C. Calendar, form tips and celebrations
 
-- [ ] **C1 Calendar** — Compare `calendar`,
-  `calendarEmpty` and `calendarDay`. Add a
-  marker legend and a monthly summary such as
-  “4 days logged.” Count distinct days. Make
-  logged dates visibly tappable, separate
-  crowded large-text dates and give empty
-  months a useful hint. Test multiple
-  challenges on one day and month changes.
-- [ ] **C2 Form tips** — Try an exercise
-  illustration with a concise description.
-  Keep instructions readable without the
-  image and verify layout with large text and
-  in both appearances.
-- [ ] **C3 Results** — Compare `logResult`,
-  `logMissed` and `goalReached`. Emphasize
-  personal bests and improvement from the
-  start. Consider 25%, 50% and 75% milestones
-  and a special 100 celebration. Decide how
-  to handle crossed milestones, edits and new
-  goals before adding state. Avoid repeat
-  rewards or stacked dialogs. Respect Reduce
-  Motion and celebrate custom goals too.
+- [x] **C1 Calendar** — Under the month,
+  a count of distinct days logged and a
+  legend of the challenges logged in it.
+  Logged days sit on a tile, so they look
+  tappable. Dates stop growing before they
+  touch at large text. Empty months had a
+  hint already, which stays. 1.5.0.
+- [x] **C2 Form tips** — Each built-in
+  says in a sentence how the exercise is
+  done, above its tips. 1.5.0.
+- [ ] **C2 pictures** — Deferred (D14).
+  Next step, the maintainer supplies
+  them. The text must still read without
+  them, in both appearances and at large
+  text.
+- [x] **C3 Results** — A log that crosses
+  25%, 50% or 75% of the goal says so in
+  place of the usual title, so there is
+  never a second dialog. A new best also
+  says where you started. Every goal gets
+  the same confetti, which Reduce Motion
+  turns off. The result scrolls when large
+  text doesn't fit. 1.5.0.
+- [ ] On device, check the calendar with
+  VoiceOver and at the largest text size.
+  Cross a milestone and reach a goal with
+  Reduce Motion on and off. Check the
+  haptic, and that the result screen
+  scrolls at the largest text size.
 
 ## Verification for implementation PRs
 
@@ -608,3 +612,7 @@ how the daily increase works.
   ../OneHundoTests/CorrectionTests.swift
 [27]:
   https://github.com/Gastly92/one-hundo/pull/163
+[28]:
+  https://github.com/Gastly92/one-hundo/actions/runs/52890934832
+[29]:
+  https://github.com/Gastly92/one-hundo/pull/165
