@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// A challenge's settings, from the gear on
-/// its screen: goal, daily step and
+/// its screen: goal, daily increase and
 /// reminder (plus name and icon for
 /// custom ones, whose unit shows but can't
 /// change), and Delete challenge.

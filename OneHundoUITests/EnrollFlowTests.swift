@@ -76,4 +76,43 @@ final class EnrollFlowTests: XCTestCase {
     let sitUps = app.button("builtIn.situps")
     XCTAssertTrue(sitUps.isEnabled)
   }
+
+  /// Cancel closes the sheet from the last
+  /// step and from the custom form, and the
+  /// list stays empty.
+  @MainActor
+  func testCancelStartsNothing() {
+    let app = App.show(.tabsEmpty)
+    let first = app.button("welcomeStart")
+    XCTAssertTrue(first.appears(within: 10))
+    first.tap()
+    let pick = app.button("builtIn.pushups")
+    XCTAssertTrue(pick.appears())
+    pick.tap()
+
+    let next = app.button("enrollNext")
+    XCTAssertTrue(next.appears())
+    // Intro, test, goal.
+    for _ in 0..<3 { next.tap() }
+    let start = app.button("enrollStart")
+    XCTAssertTrue(start.appears())
+    // The bar's back arrow is gone: only
+    // Cancel is left.
+    let bar = app.bar("Push-ups")
+    XCTAssertEqual(bar.buttons.count, 1)
+    app.button("Cancel").tap()
+    XCTAssertTrue(start.disappears())
+    XCTAssertTrue(first.appears())
+
+    first.tap()
+    let custom =
+      app.button("customChallenge")
+    XCTAssertTrue(custom.appears())
+    custom.tap()
+    let form = app.button("customStart")
+    XCTAssertTrue(form.appears())
+    app.button("Cancel").tap()
+    XCTAssertTrue(form.disappears())
+    XCTAssertTrue(first.appears())
+  }
 }

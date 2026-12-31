@@ -3,11 +3,11 @@ import SwiftUI
 
 /// Starting a custom challenge, on one form:
 /// name, unit, today's test, goal, daily
-/// step, reminder and icon.
+/// increase, reminder and icon.
 struct CustomChallengeView: View {
-  /// Called after the challenge is saved, to
-  /// close the Add challenge sheet.
-  let onStarted: (() -> Void)?
+  /// Closes the Add challenge sheet: once
+  /// the challenge is saved, or on Cancel.
+  let onClose: (() -> Void)?
   /// The ID of a row to open scrolled to,
   /// e.g. `IconSection.shapes`.
   let scrollTo: String?
@@ -25,9 +25,9 @@ struct CustomChallengeView: View {
   init(
     unit: CountUnit = .reps,
     scrollTo: String? = nil,
-    onStarted: (() -> Void)? = nil
+    onClose: (() -> Void)? = nil
   ) {
-    self.onStarted = onStarted
+    self.onClose = onClose
     self.scrollTo = scrollTo
     var start = ChallengeDraft()
     start.unit = unit
@@ -68,6 +68,7 @@ struct CustomChallengeView: View {
     .navigationTitle("Custom challenge")
     .saveAlert(saver.alert)
     .navigationBarTitleDisplayMode(.inline)
+    .toolbar { CancelItem(action: onClose) }
   }
 
   private var test: some View {
@@ -120,7 +121,7 @@ struct CustomChallengeView: View {
     saver.save(in: modelContext) {
       draft.start(into: modelContext)
     } success: { _ in
-      onStarted?()
+      onClose?()
     }
   }
 }

@@ -79,23 +79,19 @@ struct ChallengeCard: View {
   }
 
   /// The progress text (or completion day)
-  /// over a thin bar.
+  /// over a bar.
   private static func detail(
     _ text: Text,
     progress: Double,
     color: Color
   ) -> some View {
-    LeadingStack(spacing: 4) {
+    LeadingStack(spacing: 6) {
       text
-        .font(.caption)
-        .foregroundStyle(.secondary)
+        .font(.subheadline.weight(.medium))
         .testID("cardDetail")
-      // The text above already says this;
-      // a 4-point bar isn't a useful
-      // target.
-      ProgressView(value: progress)
-        .tint(color)
-        .accessibilityHidden(true)
+      ProgressBar(
+        value: progress, color: color
+      )
     }
   }
 

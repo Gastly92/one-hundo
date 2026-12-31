@@ -6,9 +6,9 @@ import SwiftUI
 /// Start.
 struct EnrollFlowView: View {
   let builtIn: BuiltIn
-  /// Called after the challenge is saved, to
-  /// close the Add challenge sheet.
-  let onStarted: (() -> Void)?
+  /// Closes the Add challenge sheet: once
+  /// the challenge is saved, or on Cancel.
+  let onClose: (() -> Void)?
 
   @Environment(\.modelContext)
   private var modelContext
@@ -27,10 +27,10 @@ struct EnrollFlowView: View {
   init(
     _ builtIn: BuiltIn,
     startAt step: Step = .intro,
-    onStarted: (() -> Void)? = nil
+    onClose: (() -> Void)? = nil
   ) {
     self.builtIn = builtIn
-    self.onStarted = onStarted
+    self.onClose = onClose
     _step = State(initialValue: step)
   }
 
@@ -71,6 +71,12 @@ struct EnrollFlowView: View {
     .navigationTitle(builtIn.name)
     .saveAlert(saver.alert)
     .navigationBarTitleDisplayMode(.inline)
+    // Past the first step it would leave
+    // the flow and lose what was entered.
+    .navigationBarBackButtonHidden(
+      step != .intro
+    )
+    .toolbar { CancelItem(action: onClose) }
   }
 
   @ViewBuilder
@@ -95,6 +101,9 @@ struct EnrollFlowView: View {
     VStack(spacing: 10) {
       let number = step.rawValue + 1
       let total = Step.allCases.count
+      StepSegments(
+        step: number, total: total
+      )
       Text("Step \(number) of \(total)")
         .font(.subheadline.weight(.medium))
       HStack(spacing: 12) {
@@ -187,7 +196,7 @@ struct EnrollFlowView: View {
       modelContext.insert(challenge)
       challenge.logAttempt(count: count)
     } success: { _ in
-      onStarted?()
+      onClose?()
     }
   }
 }
@@ -220,8 +229,8 @@ extension EnrollFlowView {
         range: 0...999
       )
       Text("""
-        This is your starting point. Be \
-        honest; small steps add up.
+        This is your starting point. Start \
+        wherever you are.
         """)
         .foregroundStyle(.secondary)
     }
@@ -239,7 +248,7 @@ extension EnrollFlowView {
           .foregroundStyle(.secondary)
       }
       goalPicker
-      dailyStep
+      dailyIncrease
       planPreview
         .opacity(goalInvalid ? 0 : 1)
     }
@@ -263,9 +272,9 @@ extension EnrollFlowView {
     }
   }
 
-  private var dailyStep: some View {
+  private var dailyIncrease: some View {
     LeadingStack(spacing: 8) {
-      Text("Daily step")
+      Text("Daily increase")
         .font(.headline)
       Stepper(value: $increase, in: 1...10) {
         Text("\(increase) more each day")
