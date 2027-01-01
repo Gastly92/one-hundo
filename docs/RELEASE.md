@@ -39,10 +39,13 @@ Nothing in this repo is needed for it.
      context (wrong word for a button,
      odd tone, a number or name in the
      wrong place).
-3. Fix what's off in a PR (wording in
-   `OneHundo/Localizable.xcstrings`,
-   layout in the view); that PR's run
-   draws them again to check.
+3. Fix what's off in a PR. A wording fix
+   (`OneHundo/Localizable.xcstrings`)
+   changes the catalog, so that PR's run
+   draws them again. A layout fix in a
+   view doesn't, so its run draws
+   nothing: start `iOS` by hand on that
+   branch and look at its `screens`.
 4. Translations are a best effort; send
    anything uncertain to a native
    speaker.
