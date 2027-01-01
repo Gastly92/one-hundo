@@ -325,7 +325,9 @@ Opened from a card or from the calendar.
 - Date: today by default, written out
   ("Thursday, January 15"); tapping it
   opens a calendar to log a past day, and
-  tapping again closes it. (1.1.2)
+  tapping again closes it. (1.1.2) The
+  whole row takes the tap; the gap beside
+  a short day took none. (1.5.1)
 - Days read the same way everywhere (this
   sheet, History, a calendar day), in the
   phone's region format, with the year

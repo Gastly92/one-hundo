@@ -238,7 +238,8 @@ struct LogAttemptView: View {
   }
 
   /// The day; a tap opens or closes the
-  /// calendar below it.
+  /// calendar below it, anywhere on the
+  /// row (the gap took no tap before).
   private var dayButton: some View {
     Button {
       withAnimation { picking.toggle() }
@@ -254,6 +255,7 @@ struct LogAttemptView: View {
             .fill.tertiary, in: Capsule()
           )
       }
+      .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
     .testID("logDate")

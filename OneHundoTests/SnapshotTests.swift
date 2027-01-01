@@ -11,11 +11,10 @@ import XCTest
 /// different fails until its images are
 /// recorded again (see AGENTS.md).
 ///
-/// Run again in each translation before a
-/// release (`run-tests.sh test screens`,
-/// docs/RELEASE.md), light and large text
-/// are drawn to look at, not compared or
-/// committed.
+/// The template's CI runs it again in each
+/// translation, recording, to draw the
+/// screens to look over (docs/RELEASE.md);
+/// those are not compared or committed.
 ///
 /// Pictures are drawn in the app's window:
 /// iOS 26's glass bars only show their real
@@ -91,39 +90,6 @@ final class SnapshotTests: XCTestCase {
     ("duo", traits(.light), duo),
   ]
 
-  /// The app's language in this run:
-  /// English, or a translation when
-  /// run-tests.sh draws the screens with
-  /// the app launched in it.
-  private static let language = Bundle.main
-    .preferredLocalizations.first ?? "en"
-
-  /// The looks drawn in another language,
-  /// to see its text fit; the others only
-  /// change colors and width.
-  private static let translated: Set = [
-    "light", "large",
-  ]
-
-  /// Where another language's pictures
-  /// are saved (run-tests.sh sets it).
-  private static let previews = ProcessInfo
-    .processInfo
-    .environment["SCREEN_PREVIEWS"]
-
-  /// An image's name: "tabs-light", or
-  /// "tabs-ko-light" in Korean.
-  private static func name(
-    _ screen: ScreenID,
-    _ look: String
-  ) -> String {
-    let lang = language == "en"
-      ? nil : language
-    return [screen.rawValue, lang, look]
-      .compactMap(\.self)
-      .joined(separator: "-")
-  }
-
   /// sRGB color: in the app's window images
   /// are otherwise wide color (Display P3),
   /// which compares unreliably once saved.
@@ -148,23 +114,14 @@ final class SnapshotTests: XCTestCase {
     guard try SnapshotOS.matches() else {
       return
     }
-    // Launched in a language the app
-    // lacks, it falls back to English.
-    let asked = Locale.preferredLanguages
-      .first ?? "en"
-    XCTAssert(
-      asked.hasPrefix(Self.language),
-      "The app has no \(asked) strings"
-    )
     for screen in ScreenID.allCases {
       let view = try page(screen)
+      let id = screen.rawValue
       for (look, traits, layout)
-        in Self.looks
-        where Self.language == "en"
-          || Self.translated.contains(look) {
+        in Self.looks {
         draw(
           view,
-          named: Self.name(screen, look),
+          named: "\(id)-\(look)",
           layout: layout,
           traits: traits
         )
@@ -172,10 +129,11 @@ final class SnapshotTests: XCTestCase {
     }
   }
 
-  /// Draws one look of a screen: compared
-  /// with its committed image in English,
-  /// or saved to `previews` in another
-  /// language.
+  /// Draws one look of a screen and
+  /// compares it with its committed image.
+  /// In another language the template's CI
+  /// records them instead, to look over
+  /// (`screens.sh`); nothing here is for it.
   private func draw<Page: View>(
     _ view: Page,
     named name: String,
@@ -195,29 +153,11 @@ final class SnapshotTests: XCTestCase {
         layout: layout,
         traits: traits
       )
-    let test = "testEveryScreen"
-    guard Self.language != "en" else {
-      assertSnapshot(
-        of: view,
-        as: image,
-        named: name,
-        testName: test
-      )
-      return
-    }
-    guard let folder = Self.previews else {
-      XCTFail("No SCREEN_PREVIEWS folder")
-      return
-    }
-    // Always saved; its "recorded" note
-    // isn't a failure.
-    _ = verifySnapshot(
+    assertSnapshot(
       of: view,
       as: image,
       named: name,
-      record: .all,
-      snapshotDirectory: folder,
-      testName: test
+      testName: "testEveryScreen"
     )
   }
 

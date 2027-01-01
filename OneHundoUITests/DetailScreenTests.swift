@@ -193,7 +193,12 @@ final class DetailScreenTests: XCTestCase {
   }
 
   /// The log sheet's day opens a calendar
-  /// below it, and closes it again.
+  /// below it, and closes it again. The
+  /// first tap is a quarter across the
+  /// row, in the gap between "Date" and
+  /// the day on any date: the middle is
+  /// the day itself on a long date, and
+  /// the gap took no tap (Jan 1, 2027).
   @MainActor
   func testDayOpensCalendar() {
     let app = App.show(.logAttempt)
@@ -201,7 +206,10 @@ final class DetailScreenTests: XCTestCase {
     XCTAssertTrue(day.appears(within: 10))
     let calendar = app.datePickers.firstMatch
     XCTAssertFalse(calendar.exists)
-    day.tap()
+    let gap = CGVector(dx: 0.25, dy: 0.5)
+    let spot = day
+      .coordinate(withNormalizedOffset: gap)
+    spot.tap()
     XCTAssertTrue(calendar.appears())
     day.tap()
     XCTAssertTrue(calendar.disappears())

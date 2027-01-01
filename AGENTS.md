@@ -98,8 +98,6 @@ Before a release: `docs/RELEASE.md`.
   `schema-build.yml` calls the template's
   `app-schema.yml`, which supplies the Swift
   helper only for schema builds.
-  `translations.yml` runs the shared scripts
-  from `.ci` (the template's `actions/ci`).
   This app's own workflows' `runs-on` follow
   the template's runner image: change them
   with the release that moves Xcode, listing
@@ -196,13 +194,14 @@ Before a release: `docs/RELEASE.md`.
     in a pseudo-language that brackets
     translatable text, and fails on
     unbracketed text.
-  - Before a release, the `Translated
-    screens` workflow draws every screen
-    in each translation (light and large
-    text) for Claude to look over; see
-    `docs/RELEASE.md`. Not part of every
-    PR's CI, so languages don't add to
-    its time.
+  - The template's CI draws every screen
+    in each translation for Claude to
+    look over (the run's `screens`
+    artifact): in a PR that changes the
+    catalog and in an `iOS` run started
+    by hand; see `docs/RELEASE.md`.
+    Nothing in this repo is needed for
+    it.
 - SwiftLint runs in CI with `--strict`
   (warnings fail). Config: `.swiftlint.yml`.
   Every opt-in rule is on; the few turned
