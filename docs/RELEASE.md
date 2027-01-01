@@ -11,18 +11,24 @@ string has a translation in every
 language with matching placeholders
 (`check-strings.py`, `compiled-strings.py`).
 How the translations look on screen is
-checked here, once per release, so CI
-time doesn't grow with each language.
+checked from pictures the template's CI
+draws (its `docs/LANGUAGES.md`): the last
+step of `Build & Test`, `Translated
+screens`, draws every screen in each
+language the String Catalog has besides
+English, in every look, and uploads them
+as the run's `screens` artifact (a folder
+per language). It runs in a PR that
+changes the catalog and in an `iOS` run
+started by hand; other runs skip it, so
+CI time doesn't grow with each language.
+Nothing in this repo is needed for it.
 
-1. Run the `Translated screens` workflow
-   (`.github/workflows/translations.yml`)
-   on the release commit. It draws every
-   screen in each language the String
-   Catalog has besides English, in light
-   and large text, and uploads them as the
-   `screens` artifact (a folder per
-   language). It takes about 6 minutes a
-   language, plus the build.
+1. In a PR that changes the catalog, use
+   that PR's run. Before a release, start
+   the `iOS` workflow by hand on the
+   release commit (Actions → iOS → Run
+   workflow).
 2. Claude downloads the artifact and looks
    at every image for:
    - text cut off, overlapping, or
@@ -35,8 +41,8 @@ time doesn't grow with each language.
      wrong place).
 3. Fix what's off in a PR (wording in
    `OneHundo/Localizable.xcstrings`,
-   layout in the view), then run the
-   workflow again to check.
+   layout in the view); that PR's run
+   draws them again to check.
 4. Translations are a best effort; send
    anything uncertain to a native
    speaker.
