@@ -97,6 +97,9 @@ targets:
     dependencies:
       - target: OneHundo
       - package: TestSupport
+      # App Store screenshots (`Poster`).
+      - package: Screens
+        product: Posters
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER:

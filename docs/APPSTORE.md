@@ -35,8 +35,8 @@ the iOS 27.1 SDK or later (ours, since
 1.1.3); with them, the product page shows
 a "made for iPhone Duo" badge. Their
 screens are drawn at the inner screen's
-own size (669 × 951 points, `Duo` in
-`OneHundoTests`), with no Dynamic Island
+own size (669 × 951 points,
+`PosterPhone.duo`), with no Dynamic Island
 in the status bar (where the Duo's sits
 isn't known). The inner screen hasn't
 been seen on a real Duo.
@@ -46,7 +46,10 @@ down (the shapes differ by 0.07%). Each is a
 caption on the icon's violet-to-blue
 gradient over the screen in a phone frame
 (black bezel, grey rim), with a tidy 9:41
-status bar (`Poster`).
+status bar (`Poster`, from the template's
+`Screens` package, drawn with Core Graphics:
+SwiftUI's `ImageRenderer`, used until 1.5.1,
+now and then drew one all black on CI).
 They're drawn by `AppStoreTests` from a
 month of sample training (`Showcase`), in
 light mode (the last in dark), and saved

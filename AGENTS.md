@@ -392,9 +392,13 @@ Before a release: `docs/RELEASE.md`.
 - `AppStoreTests` draws the App Store
   screenshots the same way (large and
   medium iPhone sizes and the iPhone
-  Duo's inner screen, `Duo`; light,
-  `Showcase` data, framed and captioned
-  by `Poster`); the listing's text is in
+  Duo's inner screen; light, `Showcase`
+  data, drawn by `AppStoreShots`, the
+  template's file taken unchanged, and
+  framed and captioned by the `Screens`
+  package's `Poster`, in Core Graphics,
+  on each `PosterPhone`); the listing's
+  text is in
   `docs/APPSTORE.md`, and
   `.github/art/app-header.sh` draws
   the product page header. Update
